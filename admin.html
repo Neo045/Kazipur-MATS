@@ -85,11 +85,27 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(22,169,158,.10),transpa
 .preview-card-mini h4{margin:0 0 5px;font:800 12.5px Manrope;color:#061b25}
 .preview-card-mini p{margin:0;font-size:11px;color:#5a717a;white-space:pre-wrap;line-height:1.6}
 
+
+/* Multi-Admin Team Management Card */
+.team-card{margin-top:16px;border:1px solid #dce8e4;border-radius:11px;background:rgba(255,255,255,.97);padding:20px 22px;box-shadow:0 8px 24px rgba(6,27,37,.045)}
+.team-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.team-head h3{font:800 15px Manrope;margin:0 0 3px;color:var(--deep)}
+.team-head p{font-size:11px;color:var(--muted);margin:0}
+.team-add-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.team-add-row input,.team-add-row select{border:1px solid #dce8e4;background:#fbfdfc;border-radius:8px;padding:10px 12px;font-size:12px;color:var(--ink);outline:none}
+.team-add-row input{flex:1;min-width:210px}
+.team-list{display:grid;gap:8px}
+.team-member{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;border:1px solid #e2ece8;border-radius:9px;background:#fbfdfc;font-size:11.5px;flex-wrap:wrap}
+.team-member b{color:var(--deep);font-family:'Manrope',sans-serif}
+.team-member small{color:var(--muted);font-size:10px}
+.sql-box{margin-top:14px;padding:12px 14px;border-radius:9px;background:#f3f8f6;border:1px dashed #c7ddd5;font-size:10.5px;color:#3d555e}
+.sql-box pre{margin:8px 0 0;padding:10px;border-radius:7px;background:#061b25;color:#a3ebd9;overflow-x:auto;font-size:10px;line-height:1.55}
+
 </style></head>
 <body>
 <div id="authView" class="auth-wrap">
   <div class="auth-card">
-    <div class="brand" style="margin-bottom:22px"><div class="crest">MIK</div><div><b>GOVT. MEDICAL INSTITUTE KAZIPUR</b><small>Secure administration portal</small></div></div>
+    <div class="brand" style="margin-bottom:22px"><div class="crest" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="10.2" y="3.5" width="3.6" height="17" rx="1.4" fill="#a3ebd9"/><rect x="3.5" y="10.2" width="17" height="3.6" rx="1.4" fill="#a3ebd9"/><circle cx="12" cy="12" r="2.2" fill="#dfb96d"/></svg></div><div><b>GOVT. MEDICAL INSTITUTE KAZIPUR</b><small>Secure administration portal</small></div></div>
     <div id="loginPanel"><span class="eyebrow">Administrator access</span><h1>Welcome back.</h1><p>Sign in with the institute administrator account to manage official notices.</p><div id="authMessage" class="message"></div>
       <form id="loginForm"><div class="field"><label for="email">ADMIN EMAIL</label><input id="email" type="email" value="mdnayonrahman641@gmail.com" autocomplete="username" required></div><div class="field"><label for="password">PASSWORD</label><input id="password" type="password" autocomplete="current-password" required></div><button class="btn" id="loginBtn" type="submit" style="width:100%;padding:13px">Sign in securely</button></form>
       <button id="resetBtn" class="btn secondary" style="width:100%;margin-top:9px" type="button">Set / reset password by email</button>
@@ -99,7 +115,7 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(22,169,158,.10),transpa
   </div><div class="footer">Authorized access only · Government Medical Institute Kazipur</div>
 </div>
 <div id="dashboard" class="shell hidden">
-  <div class="top"><div class="brand"><div class="crest">MIK</div><div><b>INSTITUTE ADMINISTRATION</b><small>Notice management · Single owner account</small></div></div><div class="top-actions"><a class="btn secondary" href="./" target="_blank" rel="noopener">View website ↗</a><button id="togglePassBoxBtn" class="btn secondary" type="button">Change password</button><button id="logoutBtn" class="btn" type="button">Sign out</button></div></div>
+  <div class="top"><div class="brand"><div class="crest" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="10.2" y="3.5" width="3.6" height="17" rx="1.4" fill="#a3ebd9"/><rect x="3.5" y="10.2" width="17" height="3.6" rx="1.4" fill="#a3ebd9"/><circle cx="12" cy="12" r="2.2" fill="#dfb96d"/></svg></div><div><b>INSTITUTE ADMINISTRATION</b><small>Notice management · Multi-admin portal</small></div></div><div class="top-actions"><a class="btn secondary" href="./" target="_blank" rel="noopener">View website ↗</a><button id="togglePassBoxBtn" class="btn secondary" type="button">Change password</button><button id="logoutBtn" class="btn" type="button">Sign out</button></div></div>
   <div class="hero"><span class="eyebrow">Administrator workspace</span><h1>Notice Management</h1><p>Publish verified institute announcements. Changes appear on the public website automatically.</p></div>
   <div class="stats"><div class="stat"><small>TOTAL NOTICES</small><strong id="totalCount">0</strong></div><div class="stat"><small>PUBLISHED</small><strong id="publishedCount">0</strong></div><div class="stat"><small>DRAFTS</small><strong id="draftCount">0</strong></div><div class="stat"><small>ARCHIVED</small><strong id="archivedCount">0</strong></div></div>
   <div class="layout">
@@ -149,28 +165,185 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(22,169,158,.10),transpa
     </form>
   </section>
 
-  <div class="footer">Signed in as <span id="adminEmail"></span> · Single administrator access</div>
+  
+  <section id="multiAdminCard" class="team-card">
+    <div class="team-head">
+      <div>
+        <h3>Administrator Team (Multi-Admin)</h3>
+        <p>Manage authorized administrator accounts for publishing and managing notices.</p>
+      </div>
+      <span class="pill" id="adminCountPill">1 Admin</span>
+    </div>
+    <div id="teamMessage" class="message"></div>
+    <form id="addAdminForm" class="team-add-row">
+      <input id="newAdminEmail" type="email" placeholder="Add admin email (e.g. colleague@gmail.com)" required>
+      <select id="newAdminRole">
+        <option value="Admin">Admin</option>
+        <option value="Editor">Editor</option>
+        <option value="Super Admin">Super Admin</option>
+      </select>
+      <button class="btn" id="addAdminBtn" type="submit">+ Add Admin</button>
+    </form>
+    <div id="adminTeamList" class="team-list"></div>
+    <details class="sql-box">
+      <summary style="cursor:pointer;font-weight:700;color:#087f78">Supabase SQL Setup for Multi-Admin (click to view)</summary>
+      <pre>create table if not exists public.admin_users (
+  id uuid primary key default gen_random_uuid(),
+  email text unique not null,
+  role text not null default 'Admin',
+  created_at timestamptz not null default now()
+);
+alter table public.admin_users enable row level security;
+create policy "Allow authenticated read admin_users" on public.admin_users for select to authenticated using (true);
+create policy "Allow authenticated insert admin_users" on public.admin_users for insert to authenticated with check (true);
+create policy "Allow authenticated delete admin_users" on public.admin_users for delete to authenticated using (true);
+insert into public.admin_users (email, role) values ('mdnayonrahman641@gmail.com', 'Super Admin') on conflict (email) do nothing;</pre>
+    </details>
+  </section>
+
+  <div class="footer">Signed in as <span id="adminEmail"></span> · Multi-administrator access</div>
 </div>
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const SUPABASE_URL='https://ajtwzneownifivayavfm.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_s2ttLWt0LiyuKGecvBWtoA_I0QRNqma';
-const ADMIN_EMAIL='mdnayonrahman641@gmail.com';
+const PRIMARY_ADMIN_EMAIL='mdnayonrahman641@gmail.com';
+const LOCAL_ADMINS_KEY='kazipur_mats_admins_v1';
 const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const $=id=>document.getElementById(id);
 function message(id,text,type='success'){const el=$(id);el.textContent=text;el.className='message show '+type;}
 function clearMessage(id){const el=$(id);el.textContent='';el.className='message';}
+
+function getFallbackAdmins(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(LOCAL_ADMINS_KEY)||'null');
+    if(Array.isArray(saved)&&saved.length)return saved;
+  }catch{}
+  return [{id:'primary',email:PRIMARY_ADMIN_EMAIL,role:'Super Admin',localOnly:true}];
+}
+function saveFallbackAdmins(list){
+  try{localStorage.setItem(LOCAL_ADMINS_KEY,JSON.stringify(list));}catch{}
+}
+
+let authorizedAdmins=getFallbackAdmins();
+let dbAdminsAvailable=true;
+
+async function fetchAdminTeam(){
+  try{
+    const {data,error}=await supabase.from('admin_users').select('*').order('created_at',{ascending:true});
+    if(error)throw error;
+    dbAdminsAvailable=true;
+    const rows=(data||[]).map(r=>({...r,email:String(r.email||'').toLowerCase()}));
+    if(!rows.some(r=>r.email===PRIMARY_ADMIN_EMAIL)){
+      rows.unshift({id:'primary',email:PRIMARY_ADMIN_EMAIL,role:'Super Admin'});
+    }
+    authorizedAdmins=rows;
+    saveFallbackAdmins(rows);
+  }catch{
+    dbAdminsAvailable=false;
+    authorizedAdmins=getFallbackAdmins();
+  }
+  renderAdminTeam();
+}
+
+function renderAdminTeam(){
+  const listEl=$('adminTeamList');
+  const pillEl=$('adminCountPill');
+  if(pillEl)pillEl.textContent=`${authorizedAdmins.length} Admin${authorizedAdmins.length>1?'s':''}`;
+  if(!listEl)return;
+  listEl.innerHTML=authorizedAdmins.map(a=>{
+    const isPrimary=String(a.email||'').toLowerCase()===PRIMARY_ADMIN_EMAIL;
+    return `<div class="team-member">
+      <div><b>${escapeText(a.email)}</b> <small>· ${escapeText(a.role||'Admin')}${isPrimary?' (Primary Owner)':''}</small></div>
+      ${isPrimary?'<small>Protected</small>':`<button type="button" class="btn danger" style="padding:5px 9px;font-size:9.5px" data-remove-admin="${escapeText(a.email)}" data-admin-id="${escapeText(a.id||'')}">Remove</button>`}
+    </div>`;
+  }).join('');
+}
+
+async function isAuthorizedEmail(email){
+  const clean=String(email||'').trim().toLowerCase();
+  if(!clean)return false;
+  if(clean===PRIMARY_ADMIN_EMAIL)return true;
+  await fetchAdminTeam();
+  return authorizedAdmins.some(a=>String(a.email||'').toLowerCase()===clean);
+}
+
 function showAuth(){ $('authView').classList.remove('hidden');$('dashboard').classList.add('hidden'); }
-function showDashboard(user){ $('authView').classList.add('hidden');$('dashboard').classList.remove('hidden');$('adminEmail').textContent=user.email||ADMIN_EMAIL;loadNotices(); }
-async function verifyOwner(){const {data,error}=await supabase.rpc('is_notice_admin');if(error)throw error;if(data!==true)throw new Error('This account is not registered as the institute owner.');}
-async function activateSession(session){if(!session){showAuth();return;}try{if((session.user.email||'').toLowerCase()!==ADMIN_EMAIL)throw new Error('This email is not authorized for the institute admin portal.');await verifyOwner();showDashboard(session.user);}catch(e){await supabase.auth.signOut();showAuth();message('authMessage',e.message,'error');}}
+function showDashboard(user){ $('authView').classList.add('hidden');$('dashboard').classList.remove('hidden');$('adminEmail').textContent=user.email||PRIMARY_ADMIN_EMAIL;loadNotices();fetchAdminTeam(); }
+async function verifyOwner(userEmail){
+  const clean=String(userEmail||'').toLowerCase();
+  if(clean===PRIMARY_ADMIN_EMAIL)return;
+  const allowed=await isAuthorizedEmail(clean);
+  if(allowed)return;
+  const {data,error}=await supabase.rpc('is_notice_admin');
+  if(!error && data===true)return;
+  throw new Error('This account is not registered in the authorized admin list.');
+}
+async function activateSession(session){if(!session){showAuth();return;}try{const email=(session.user.email||'').toLowerCase();const ok=await isAuthorizedEmail(email);if(!ok&&email!==PRIMARY_ADMIN_EMAIL)throw new Error('This email is not authorized for this admin portal.');await verifyOwner(email);showDashboard(session.user);}catch(e){await supabase.auth.signOut();showAuth();message('authMessage',e.message,'error');}}
 const {data:{session}}=await supabase.auth.getSession();
 const hashParams=new URLSearchParams(location.hash.replace(/^#/ ,''));
 if(session && (hashParams.get('type')==='recovery'||hashParams.get('type')==='invite')){$('authView').classList.remove('hidden');$('loginPanel').classList.add('hidden');$('passwordPanel').classList.remove('hidden');}
 else await activateSession(session);
 supabase.auth.onAuthStateChange(async(event,newSession)=>{if(event==='SIGNED_IN'&&newSession){if(hashParams.get('type')==='recovery'||hashParams.get('type')==='invite')return;await activateSession(newSession);}if(event==='SIGNED_OUT')showAuth();});
-$('loginForm').addEventListener('submit',async e=>{e.preventDefault();clearMessage('authMessage');const btn=$('loginBtn');btn.disabled=true;btn.textContent='Signing in…';try{const email=$('email').value.trim().toLowerCase();if(email!==ADMIN_EMAIL)throw new Error('Only the registered institute owner can sign in.');const {data,error}=await supabase.auth.signInWithPassword({email,password:$('password').value});if(error)throw error;await activateSession(data.session);}catch(err){message('authMessage',err.message||'Unable to sign in.','error');}finally{btn.disabled=false;btn.textContent='Sign in securely';}});
-$('resetBtn').addEventListener('click',async()=>{clearMessage('authMessage');try{const email=$('email').value.trim().toLowerCase();if(email!==ADMIN_EMAIL)throw new Error('Use the registered owner email address.');const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)throw error;message('authMessage','Password setup link sent. Check your Gmail inbox and open the link on this website.');}catch(err){message('authMessage',err.message,'error');}});
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();clearMessage('authMessage');const btn=$('loginBtn');btn.disabled=true;btn.textContent='Signing in…';try{const email=$('email').value.trim().toLowerCase();const allowed=await isAuthorizedEmail(email);if(!allowed)throw new Error('Only authorized institute administrators can sign in.');const {data,error}=await supabase.auth.signInWithPassword({email,password:$('password').value});if(error)throw error;await activateSession(data.session);}catch(err){message('authMessage',err.message||'Unable to sign in.','error');}finally{btn.disabled=false;btn.textContent='Sign in securely';}});
+$('resetBtn').addEventListener('click',async()=>{clearMessage('authMessage');try{const email=$('email').value.trim().toLowerCase();const allowed=await isAuthorizedEmail(email);if(!allowed)throw new Error('Enter an authorized administrator email address.');const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)throw error;message('authMessage','Password setup link sent. Check your Gmail inbox and open the link on this website.');}catch(err){message('authMessage',err.message,'error');}});
+
+$('addAdminForm')?.addEventListener('submit',async e=>{
+  e.preventDefault();
+  clearMessage('teamMessage');
+  const email=$('newAdminEmail').value.trim().toLowerCase();
+  const role=$('newAdminRole').value||'Admin';
+  if(!email)return;
+  if(authorizedAdmins.some(a=>String(a.email||'').toLowerCase()===email)){
+    message('teamMessage','This email is already in the administrator list.','error');
+    return;
+  }
+  const btn=$('addAdminBtn');
+  btn.disabled=true;
+  try{
+    if(dbAdminsAvailable){
+      const {data,error}=await supabase.from('admin_users').insert({email,role}).select().single();
+      if(error)throw error;
+      authorizedAdmins.push(data||{id:crypto.randomUUID(),email,role});
+      saveFallbackAdmins(authorizedAdmins);
+      message('teamMessage',`${email} added as ${role}. They can now sign in (and use password reset/setup if new).`);
+    }else{
+      authorizedAdmins.push({id:crypto.randomUUID(),email,role});
+      saveFallbackAdmins(authorizedAdmins);
+      message('teamMessage',`${email} added to browser list. Run the SQL snippet above in Supabase to sync across all devices.`);
+    }
+    $('newAdminEmail').value='';
+    renderAdminTeam();
+  }catch(err){
+    authorizedAdmins.push({id:crypto.randomUUID(),email,role});
+    saveFallbackAdmins(authorizedAdmins);
+    renderAdminTeam();
+    message('teamMessage',`Added locally (${err.message}). Run the SQL snippet above in Supabase for cloud sync.`,'error');
+  }finally{
+    btn.disabled=false;
+  }
+});
+
+$('adminTeamList')?.addEventListener('click',async e=>{
+  const rmBtn=e.target.closest('button[data-remove-admin]');
+  if(!rmBtn)return;
+  const email=rmBtn.dataset.removeAdmin;
+  const id=rmBtn.dataset.adminId;
+  if(email===PRIMARY_ADMIN_EMAIL)return;
+  clearMessage('teamMessage');
+  try{
+    if(dbAdminsAvailable&&id&&id!=='primary'){
+      const {error}=await supabase.from('admin_users').delete().eq('id',id);
+      if(error)throw error;
+    }
+    authorizedAdmins=authorizedAdmins.filter(a=>String(a.email||'').toLowerCase()!==email);
+    saveFallbackAdmins(authorizedAdmins);
+    renderAdminTeam();
+    message('teamMessage',`Removed ${email} from administrators.`);
+  }catch(err){
+    message('teamMessage',err.message||'Unable to remove admin.','error');
+  }
+});
 $('passwordForm').addEventListener('submit',async e=>{e.preventDefault();clearMessage('passwordMessage');const p=$('newPassword').value;if(p.length<8){message('passwordMessage','Use at least 8 characters.','error');return;}if(p!==$('confirmPassword').value){message('passwordMessage','Passwords do not match.','error');return;}try{const {error}=await supabase.auth.updateUser({password:p});if(error)throw error;history.replaceState(null,'',location.pathname);message('passwordMessage','Password saved. You can now sign in.');$('passwordForm').reset();setTimeout(()=>{$('passwordPanel').classList.add('hidden');$('loginPanel').classList.remove('hidden');},1200);}catch(err){message('passwordMessage',err.message,'error');}});
 
 $('togglePassBoxBtn').addEventListener('click',()=>{
