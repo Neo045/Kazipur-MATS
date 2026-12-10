@@ -552,6 +552,187 @@ footer{background:#03121a}
 .public-notice.highlight{outline:3px solid #d9b66f;outline-offset:4px;box-shadow:0 0 0 8px rgba(217,182,111,.13),0 15px 40px rgba(0,0,0,.18)}
 @media(max-width:560px){.notice-tools{align-items:flex-start}.notice-reset{white-space:nowrap;padding:8px 10px}}
 
+
+/* More dropdown in navigation & mobile drawer */
+.nav-dropdown{position:relative;display:inline-flex;align-items:center}
+.dropdown-trigger{display:inline-flex;align-items:center;gap:5px;background:transparent;border:0;padding:0;font:700 12px "DM Sans",sans-serif;color:#455d66;cursor:pointer;transition:.22s;white-space:nowrap}
+.dropdown-trigger:hover,.dropdown-trigger[aria-expanded="true"]{color:var(--teal)}
+.dropdown-menu{position:absolute;right:0;top:calc(100% + 12px);min-width:200px;padding:6px;border-radius:11px;background:#fff;border:1px solid var(--line);box-shadow:0 18px 42px rgba(6,25,34,.14);display:none;z-index:80}
+.dropdown-menu.open{display:block}
+.dropdown-item{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:8px;font:700 11.5px Manrope;color:var(--deep);transition:.18s}
+.dropdown-item:hover{background:#eaf5f1;color:var(--teal)}
+.dropdown-item small{font-size:9px;color:var(--muted);font-weight:600}
+.mobile-admin-item{display:none;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);color:var(--teal)!important;font-weight:800}
+@media(max-width:680px){
+  .links .nav-dropdown{display:none}
+  .links .mobile-admin-item{display:flex}
+}
+
+/* Compact campus banner right above notice board */
+.hero.campus-banner-only{min-height:auto;background:radial-gradient(ellipse at 50% -10%,rgba(22,169,158,.16),transparent 60%),linear-gradient(135deg,#04141c 0%,#082936 60%,#051d27 100%);border-bottom:1px solid rgba(163,235,217,.14)}
+.hero.campus-banner-only:before{display:none}
+.campus-banner-wrap{padding:18px 0 8px}
+.campus-banner-box{position:relative;max-width:760px;margin:0 auto;border-radius:14px;overflow:hidden;border:1px solid rgba(163,235,217,.26);box-shadow:0 18px 44px rgba(0,0,0,.28)}
+.campus-banner-img{width:100%;height:245px;object-fit:cover}
+.campus-banner-box .image-caption{position:static;padding:11px 15px;border-radius:0;border:0;border-top:1px solid #e1ede9;box-shadow:none;background:rgba(255,255,255,.97)}
+.priority-notices{padding-top:14px}
+@media(max-width:680px){
+  .campus-banner-wrap{padding:12px 0 4px}
+  .campus-banner-box{max-width:100%;border-radius:12px}
+  .campus-banner-img{height:155px}
+  .campus-banner-box .image-caption{padding:9px 12px}
+  .priority-notices{padding-top:10px}
+}
+
+
+/* Compact modern icon links beside developer credit */
+.dev-credit{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dev-links{display:inline-flex;align-items:center;gap:6px}
+.dev-links a{width:22px;height:22px;border-radius:6px;display:inline-grid;place-items:center;color:#9ab2b8;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);transition:.2s}
+.dev-links a:hover{color:var(--mint);background:rgba(163,235,217,.12);border-color:rgba(163,235,217,.35);transform:translateY(-1px)}
+
+
+/* Balanced proportions across sections, headings, cards, and notice board */
+.section{padding:52px 0}
+.section-tag{font-size:8.5px;letter-spacing:.18em}
+.section-title{font:800 clamp(22px,2.5vw,30px)/1.2 Manrope;letter-spacing:-.03em;margin:7px 0 9px}
+.section-lead{font-size:12px;line-height:1.75;max-width:560px}
+
+.priority-notices{padding:24px 0 12px}
+.notice-board{border-radius:15px;padding:20px 22px}
+.notice-top-bar{margin-bottom:12px;gap:12px}
+.notice-board h2{font:800 clamp(18px,2.1vw,22px) Manrope;margin:2px 0 4px}
+.notice-board .board-sub{font-size:11px;line-height:1.6}
+.status-note{padding:5px 10px;font-size:9px}
+.notice-controls{gap:9px}
+.notice-search{padding:10px 13px;font-size:11.5px;border-radius:8px}
+.filter-btn{padding:5.5px 10px;font-size:9.5px;border-radius:7px}
+.notice-tools{font-size:10px;margin-top:2px}
+.notice-reset{padding:5px 9px;font-size:9.5px}
+.notice-live-list{gap:10px;margin-top:12px}
+.public-notice{padding:14px 16px;border-radius:10px}
+.public-notice h4{font:800 12.5px Manrope;margin:0 0 5px}
+.public-notice p{font-size:11px;line-height:1.68}
+.public-notice-meta{font-size:9px;margin-top:8px;gap:10px}
+.notice-footer-actions{margin-top:10px;padding-top:8px;gap:7px}
+.notice-action-btn{padding:5.5px 9.5px;font-size:9.5px}
+
+.trustbar{margin-top:18px}
+.trust-item{padding:14px 18px;gap:11px}
+.trust-icon{width:34px;height:34px;flex:0 0 34px;font-size:15px;border-radius:9px}
+.trust-item b{font:800 12px Manrope}
+.trust-item small{font-size:9.5px}
+
+.about-grid{gap:36px}
+.about-image{height:280px;border-radius:12px 12px 42px 12px}
+.image-accent{border-radius:12px 12px 42px 12px}
+.established{padding:10px 14px;top:16px;right:-4px}
+.established b{font:800 17px Manrope}
+.established small{font-size:8px}
+.about-copy p{font-size:11.5px;line-height:1.75;margin:0 0 10px}
+.mission{margin-top:14px;padding:12px 15px;font:700 11px/1.65 Manrope}
+
+.academic-head{margin-bottom:20px}
+.academic-grid{gap:12px}
+.academic-card{padding:16px 18px;gap:13px;border-radius:11px}
+.academic-icon{width:36px;height:36px;flex:0 0 36px;font-size:15px;border-radius:9px}
+.academic-card h3{font:800 12.5px Manrope;margin:0 0 4px}
+.academic-card p{font-size:10.5px;line-height:1.6}
+.duration-card{padding:16px 20px;border-radius:12px}
+.duration-card h3{font:800 14px Manrope;margin:4px 0 0}
+.duration-number{font:800 clamp(18px,2.4vw,24px) Manrope}
+
+.gallery-head{margin-bottom:20px}
+.gallery-grid{grid-template-rows:145px 145px;gap:10px}
+.gallery-item{border-radius:10px}
+.gallery-label{font:700 9.5px Manrope;bottom:10px;left:12px}
+
+.leader-grid{gap:36px}
+.principal-photo{height:260px;max-width:250px;border-radius:12px 12px 42px 12px}
+.leader-copy p{font-size:11.5px;line-height:1.78}
+.leader-name{padding:9px 12px;margin-top:11px;font-size:10px}
+
+.module-heading{margin-bottom:18px}
+.admission-panel{padding:20px 22px;border-radius:12px;gap:16px}
+.admission-panel h3{font:800 15.5px Manrope;margin:4px 0 6px}
+.admission-panel p{font-size:11px;line-height:1.7}
+.admission-actions a{padding:9px 13px;font-size:10px}
+
+.faculty-feature{padding:14px 16px;gap:14px;grid-template-columns:64px 1fr;border-radius:11px}
+.faculty-feature img{width:64px;height:74px;border-radius:8px}
+.faculty-feature h3{font:800 12.5px Manrope;margin:0 0 3px}
+.faculty-feature p{font-size:10px;line-height:1.55}
+
+.resource-list{gap:10px}
+.resource-item{padding:13px 15px;gap:11px;border-radius:10px}
+.resource-item>span:first-child{width:32px;height:32px;flex:0 0 32px;font-size:14px;border-radius:8px}
+.resource-item b{font:800 11px Manrope}
+.resource-item small{font-size:9px;margin-top:2px}
+.resource-item a{font-size:10px}
+
+.schedule-grid{gap:12px}
+.schedule-card{padding:16px 18px;border-radius:11px}
+.schedule-badge{font:800 8px Manrope;padding:3px 8px;margin-bottom:7px}
+.schedule-card h3{font:800 13px Manrope;margin:0 0 4px}
+.schedule-card p{font-size:11px;line-height:1.6}
+.schedule-meta{margin-top:8px;font:700 10px Manrope}
+
+.faq-layout{gap:36px}
+.faq-contact{margin-top:12px;padding:9px 13px;font-size:10.5px}
+.faq-item summary{padding:13px 24px 13px 0;font:700 11.5px Manrope}
+.faq-item summary:after{top:10px;font-size:18px}
+.faq-item p{padding:0 18px 13px 0;font-size:11px;line-height:1.65}
+
+.contact{padding:46px 0}
+.contact-panel{padding:22px 24px;border-radius:13px;gap:16px}
+.contact-panel h2{font:800 clamp(20px,2.4vw,25px) Manrope;margin:4px 0}
+.contact-panel p{font-size:11px}
+.contact-actions a{padding:9px 13px;font-size:10px}
+
+footer{padding:28px 0 16px}
+.footer-main{padding-bottom:16px;gap:18px}
+.footer-title{font:800 13px Manrope}
+.footer-main p{font-size:10px;line-height:1.65}
+.footer-bottom{padding-top:12px;font-size:9px}
+
+@media(max-width:680px){
+  .section{padding:38px 0}
+  .section-title{font:800 clamp(20px,5.6vw,25px)/1.2 Manrope}
+  .section-lead{font-size:11px;line-height:1.68}
+  .notice-board{padding:15px 14px;border-radius:12px}
+  .notice-board h2{font:800 17px Manrope}
+  .notice-search{padding:9px 12px;font-size:11px}
+  .filter-btn{padding:5px 8.5px;font-size:9px}
+  .public-notice{padding:12px 14px}
+  .public-notice h4{font:800 12px Manrope}
+  .public-notice p{font-size:10.5px;line-height:1.62}
+  .about-grid,.leader-grid,.faq-layout{gap:22px}
+  .about-image{height:215px;border-radius:10px 10px 32px 10px}
+  .image-accent{border-radius:10px 10px 32px 10px}
+  .established{padding:8px 11px;top:10px;right:0}
+  .established b{font:800 14px Manrope}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:125px 95px 95px;gap:8px}
+  .principal-photo{height:210px;max-width:210px;border-radius:10px 10px 32px 10px}
+  .admission-panel,.contact-panel{padding:16px 15px}
+  .admission-panel h3{font:800 14px Manrope}
+  .contact-panel h2{font:800 19px Manrope}
+}
+
+
+/* PDF Viewer & Print Modal for Visitors */
+.pdf-modal{position:fixed;inset:0;background:rgba(4,20,28,.82);backdrop-filter:blur(8px);z-index:260;display:none;align-items:center;justify-content:center;padding:18px}
+.pdf-modal.open{display:flex}
+.pdf-dialog{width:min(980px,100%);height:min(88vh,760px);background:#fff;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 28px 80px rgba(0,0,0,.45);border:1px solid #d5e6df}
+.pdf-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:#f4f9f7;border-bottom:1px solid #dce9e4;flex-wrap:wrap}
+.pdf-head-title{font:800 13px Manrope;color:#061b25;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:440px}
+.pdf-head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pdf-frame{flex:1;width:100%;border:0;background:#eef3f1}
+@media(max-width:680px){
+  .pdf-modal{padding:10px}
+  .pdf-dialog{height:90vh;border-radius:12px}
+  .pdf-head-title{max-width:100%;font-size:12px}
+}
+
 </style>
 <meta name="application-name" content="Government Medical Institute Kazipur">
 </head>
@@ -569,7 +750,7 @@ footer{background:#03121a}
 </div>
 
 <header><div class="container nav">
-<a class="identity" href="#main-content"><span class="crest">GM</span><span><b>Medical Institute Kazipur</b><small>Healthcare Education</small></span></a>
+<a class="identity" href="#main-content"><span class="crest" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="10.2" y="3.5" width="3.6" height="17" rx="1.4" fill="#a3ebd9"/><rect x="3.5" y="10.2" width="17" height="3.6" rx="1.4" fill="#a3ebd9"/><circle cx="12" cy="12" r="2.2" fill="#dfb96d"/></svg></span><span><b>Medical Institute Kazipur</b><small>Healthcare Education</small></span></a>
 <button class="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
 <nav class="links" aria-label="Main navigation">
   <a href="#notices">Notices</a>
@@ -578,25 +759,22 @@ footer{background:#03121a}
   <a href="#admission">Admission</a>
   <a href="#gallery">Campus</a>
   <a href="#principal">Leadership</a>
+  <div class="nav-dropdown">
+    <button type="button" class="dropdown-trigger" id="moreDropdownBtn" aria-expanded="false" aria-controls="moreDropdownMenu">More ▾</button>
+    <div class="dropdown-menu" id="moreDropdownMenu" role="menu">
+      <a class="dropdown-item" role="menuitem" href="./admin.html"><span>🔐 Admin Access</span><small>Portal ↗</small></a>
+    </div>
+  </div>
+  <a class="mobile-admin-item" href="./admin.html"><span>🔐 Admin Access</span><small>Portal ↗</small></a>
   <a class="contact-link" href="#contact">Contact ↗</a>
 </nav>
 </div></header>
 
 <main id="main-content">
-<section class="hero"><div class="container hero-grid">
-<div class="hero-copy reveal">
-  <div class="overline">A commitment to better healthcare</div>
-  <h1>Knowledge to heal.<br><span>Skills to serve.</span></h1>
-  <p>Preparing the next generation of skilled and compassionate healthcare professionals through focused academic learning and practical clinical training.</p>
-  <div class="actions">
-    <a class="btn btn-main" href="#notices">Latest notices <span>↓</span></a>
-    <a class="btn btn-line" href="#course">Explore programme <span>↗</span></a>
-  </div>
-</div>
-<div class="hero-media reveal">
-  <img class="hero-img" src="https://i.postimg.cc/mk4GDRFB/IMG-20250501-213354-957.jpg" alt="Medical Institute Kazipur">
-  <div class="hero-outline"></div>
-  <div class="image-caption"><span class="cross">✚</span><span><b>Medical Assistant Training</b><small>LEARN · PRACTISE · MAKE A DIFFERENCE</small></span></div>
+<section class="hero campus-banner-only"><div class="container campus-banner-wrap">
+<div class="campus-banner-box reveal">
+  <img class="campus-banner-img" src="https://i.postimg.cc/mk4GDRFB/IMG-20250501-213354-957.jpg" alt="Government Medical Institute Kazipur campus banner">
+  <div class="image-caption"><span class="cross">✚</span><span><b>Government Medical Institute Kazipur</b><small>KAZIPUR, SIRAJGANJ · MEDICAL ASSISTANT TRAINING COURSE</small></span></div>
 </div>
 </div></section>
 
@@ -610,7 +788,7 @@ footer{background:#03121a}
           <h2><span class="live-dot" aria-hidden="true"></span> Institute Notice Board</h2>
           <p class="board-sub">All official circulars, exam routines, holidays, and urgent notices in one place. Search, filter, share, or print easily.</p>
         </div>
-        <span id="noticeStatusBadge" class="status-note">Live Notice Board</span>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span id="noticeStatusBadge" class="status-note">Live Notice Board</span><button type="button" id="refreshNoticesBtn" class="notice-reset" title="Reload latest notices from server">↻ Refresh</button></div>
       </div>
 
       <div class="notice-controls">
@@ -675,17 +853,17 @@ footer{background:#03121a}
 
 <section class="section" id="admission"><div class="container">
 <div class="module-heading"><div><span class="section-tag">Start your journey</span><h2 class="section-title">Admission Information</h2><p class="section-lead">Find out how to request the latest admission information for the Medical Assistant Training Course.</p></div></div>
-<div class="admission-panel reveal"><div><span class="section-tag">MATS · Medical Assistant Training Course</span><h3>Interested in joining the programme?</h3><p>Admission circulars, eligibility requirements, application dates, fees and seat information should be confirmed from the institute. Contact the institute directly for the latest verified details.</p></div><div class="admission-actions"><a href="https://wa.me/8801789868416?text=Hello%2C%20please%20share%20the%20latest%20admission%20information%20for%20the%20Medical%20Assistant%20Training%20Course." target="_blank" rel="noopener">Ask about admission ↗</a><a class="secondary" href="https://www.facebook.com/share/1APiJeyPFZ/" target="_blank" rel="noopener">Facebook page ↗</a></div></div>
+<div class="admission-panel reveal"><div><span class="section-tag">MATS · Medical Assistant Training Course</span><h3>Interested in joining the programme?</h3><p>Admission circulars, eligibility requirements, application dates, fees and seat information should be confirmed from the institute. Contact the institute directly for the latest verified details.</p></div><div class="admission-actions"><a href="https://wa.me/8801763279954?text=Hello%2C%20please%20share%20the%20latest%20admission%20information%20for%20the%20Medical%20Assistant%20Training%20Course." target="_blank" rel="noopener">Ask about admission ↗</a><a class="secondary" href="https://www.facebook.com/share/1APiJeyPFZ/" target="_blank" rel="noopener">Facebook page ↗</a></div></div>
 </div></section>
 
 <section class="section info-section" id="faculty"><div class="container">
-<div class="module-heading"><div><span class="section-tag">Our people</span><h2 class="section-title">Faculty &amp; Staff</h2><p class="section-lead">Meet the people supporting education and institute life. The directory will be expanded as verified profiles become available.</p></div><span class="status-note">Directory in progress</span></div>
-<div class="faculty-feature reveal"><img src="https://i.postimg.cc/nrPLXYCY/FB-IMG-1746127663511.jpg" alt="Dr. Amaat Ul Hasin Jhimlee"><div><h3>Dr. Amaat Ul Hasin Jhimlee</h3><p>Principal · Government Medical Institute Kazipur</p><p style="margin-top:7px">Additional faculty and staff profiles will be added when official details are provided.</p></div></div>
+<div class="module-heading"><div><span class="section-tag">Principal</span><h2 class="section-title">Principal</h2><p class="section-lead">Head of Government Medical Institute Kazipur.</p></div></div>
+<div class="faculty-feature reveal"><img src="https://i.postimg.cc/nrPLXYCY/FB-IMG-1746127663511.jpg" alt="Dr. Amaat Ul Hasin Jhimlee"><div><h3>Dr. Amaat Ul Hasin Jhimlee</h3><p>Principal · Government Medical Institute Kazipur</p></div></div>
 </div></section>
 
 <section class="section" id="resources"><div class="container">
 <div class="module-heading"><div><span class="section-tag">Student corner</span><h2 class="section-title">Student Resources</h2><p class="section-lead">Useful starting points for students and prospective applicants.</p></div></div>
-<div class="resource-list"><div class="resource-item"><span>▤</span><div><b>Admission information</b><small>Request current admission details</small></div><a href="https://wa.me/8801789868416?text=Please%20share%20admission%20information." target="_blank" rel="noopener">Enquire ↗</a></div><div class="resource-item"><span>✚</span><div><b>Course information</b><small>Ask about MATS programme details</small></div><a href="https://wa.me/8801789868416?text=Please%20share%20course%20information." target="_blank" rel="noopener">Enquire ↗</a></div><div class="resource-item"><span>▧</span><div><b>Institute notices</b><small>Check the notice board for updates</small></div><a href="#notices">View ↗</a></div><div class="resource-item"><span>☎</span><div><b>Contact directory</b><small>Reach the institute directly</small></div><a href="#contact">Contact ↗</a></div></div>
+<div class="resource-list"><div class="resource-item"><span>▤</span><div><b>Admission information</b><small>Request current admission details</small></div><a href="https://wa.me/8801763279954?text=Please%20share%20admission%20information." target="_blank" rel="noopener">Enquire ↗</a></div><div class="resource-item"><span>✚</span><div><b>Course information</b><small>Ask about MATS programme details</small></div><a href="https://wa.me/8801763279954?text=Please%20share%20course%20information." target="_blank" rel="noopener">Enquire ↗</a></div><div class="resource-item"><span>▧</span><div><b>Institute notices</b><small>Check the notice board for updates</small></div><a href="#notices">View ↗</a></div><div class="resource-item"><span>☎</span><div><b>Contact directory</b><small>Reach the institute directly</small></div><a href="#contact">Contact ↗</a></div></div>
 </div></section>
 
 <section class="section info-section" id="calendar"><div class="container">
@@ -714,7 +892,7 @@ footer{background:#03121a}
 </div></section>
 
 <section class="section faq-section" id="faq"><div class="container faq-layout">
-<div><span class="section-tag">Helpful information</span><h2 class="section-title">Questions, answered.</h2><p class="section-lead">A few quick details about the institute and its Medical Assistant Training Course.</p><a class="faq-contact" href="https://wa.me/8801789868416?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20the%20Medical%20Assistant%20Training%20Course." target="_blank" rel="noopener">Ask us a question ↗</a></div>
+<div><span class="section-tag">Helpful information</span><h2 class="section-title">Questions, answered.</h2><p class="section-lead">A few quick details about the institute and its Medical Assistant Training Course.</p><a class="faq-contact" href="https://wa.me/8801763279954?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20the%20Medical%20Assistant%20Training%20Course." target="_blank" rel="noopener">Ask us a question ↗</a></div>
 <div class="faq-list">
 <details class="faq-item"><summary>Which course does the institute offer?</summary><p>The institute offers the Medical Assistant Training Course (MATS).</p></details>
 <details class="faq-item"><summary>What is the programme duration?</summary><p>The course information provided by the institute lists 4 years of study and a 6-month internship.</p></details>
@@ -722,19 +900,39 @@ footer{background:#03121a}
 <details class="faq-item"><summary>How can I ask about admission or course details?</summary><p>Contact the institute through its listed Facebook page or WhatsApp/phone number for current information.</p></details>
 </div></div></section>
 
-<section class="contact" id="contact"><div class="container"><div class="contact-panel reveal"><div><span class="section-tag">Connect with us</span><h2>Start a conversation.</h2><p>Get in touch with Govt. Medical Institute Kazipur.</p></div><div class="contact-actions"><a href="https://www.facebook.com/share/1APiJeyPFZ/" target="_blank" rel="noopener">Facebook ↗</a><a href="https://wa.me/+8801789868416" target="_blank" rel="noopener">WhatsApp ↗</a><a href="tel:+8801789868416">Call us ↗</a><a href="https://www.google.com/maps/search/?api=1&query=Government+Medical+Institute+Kazipur+Sirajganj+Bangladesh" target="_blank" rel="noopener">Find us ↗</a></div></div></div></section>
+<section class="contact" id="contact"><div class="container"><div class="contact-panel reveal"><div><span class="section-tag">Connect with us</span><h2>Start a conversation.</h2><p>Get in touch with Govt. Medical Institute Kazipur.</p></div><div class="contact-actions"><a href="https://www.facebook.com/share/1APiJeyPFZ/" target="_blank" rel="noopener">Facebook ↗</a><a href="https://wa.me/+8801763279954" target="_blank" rel="noopener">WhatsApp ↗</a><a href="tel:+8801763279954">Call us ↗</a><a href="https://www.google.com/maps/search/?api=1&query=Government+Medical+Institute+Kazipur+Sirajganj+Bangladesh" target="_blank" rel="noopener">Find us ↗</a></div></div></div></section>
 </main>
+
+
+<div class="pdf-modal" id="pdfViewerModal" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle" aria-hidden="true">
+  <div class="pdf-dialog">
+    <div class="pdf-head">
+      <h3 class="pdf-head-title" id="pdfModalTitle">Official PDF Document</h3>
+      <div class="pdf-head-actions">
+        <button type="button" class="notice-action-btn" id="pdfModalPrintBtn">🖨️ Print PDF</button>
+        <a class="notice-action-btn" id="pdfModalDownloadBtn" href="#" download>⬇ Download</a>
+        <a class="notice-action-btn pdf-btn" id="pdfModalTabBtn" href="#" target="_blank" rel="noopener">Open Tab ↗</a>
+        <button type="button" class="notice-action-btn" id="pdfModalCloseBtn" aria-label="Close PDF viewer">✕ Close</button>
+      </div>
+    </div>
+    <iframe class="pdf-frame" id="pdfViewerFrame" title="PDF document preview"></iframe>
+  </div>
+</div>
 
 <div class="lightbox" role="dialog" aria-modal="true" aria-label="Campus photo viewer" aria-hidden="true"><button class="lightbox-close" aria-label="Close image viewer">×</button><button class="lightbox-prev" aria-label="Previous image">‹</button><img alt=""><button class="lightbox-next" aria-label="Next image">›</button><div class="lightbox-caption"></div></div><button class="back-top" aria-label="Back to top">↑</button>
 
-<footer><div class="container"><div class="footer-main"><div><div class="footer-title">Government Medical Institute Kazipur</div><p>Kazipur, Sirajganj, Bangladesh. Committed to producing skilled and compassionate healthcare professionals to serve the community and the nation.</p></div><div class="socials">
-<a href="https://www.facebook.com/ShihabRahman.056" target="_blank" rel="noopener" aria-label="Developer Facebook">f</a><a href="https://www.instagram.com/shihabrahman.056/" target="_blank" rel="noopener" aria-label="Developer Instagram">ig</a><a href="https://twitter.com/ShihabRahman056" target="_blank" rel="noopener" aria-label="Developer X">𝕏</a><a href="https://t.me/ShihabRahman04" target="_blank" rel="noopener" aria-label="Developer Telegram">tg</a>
-</div></div><div class="footer-bottom"><span>© <span id="year">2026</span> Govt. Medical Institute Kazipur. All rights reserved.</span><span>Developed by <strong>Shihab Rahman</strong> · <a class="admin-access" href="./admin.html">Admin access</a></span></div></div></footer>
+<footer><div class="container"><div class="footer-main"><div><div class="footer-title">Government Medical Institute Kazipur</div><p>Kazipur, Sirajganj, Bangladesh. Committed to producing skilled and compassionate healthcare professionals to serve the community and the nation.</p></div></div><div class="footer-bottom"><span>© <span id="year">2026</span> Govt. Medical Institute Kazipur. All rights reserved.</span><span class="dev-credit">Developed by <strong>Shihab Rahman</strong> · <span class="dev-links" aria-label="Developer social links"><a href="https://www.facebook.com/ShihabRahman.056" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H6.1v3.2h2.8V22h4.6z"/></svg></a><a href="https://www.instagram.com/shihabrahman.056/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://twitter.com/ShihabRahman056" target="_blank" rel="noopener" aria-label="X" title="X"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.2 3h3.1l-6.8 7.8L22.5 21h-6.3l-4.9-6.4L5.7 21H2.6l7.3-8.4L2 3h6.4l4.4 5.8L18.2 3zm-1.1 16.1h1.7L7.5 4.8H5.7l11.4 14.3z"/></svg></a><a href="https://t.me/ShihabRahman04" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M21.2 4.4L2.8 11.5c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 10.9-6.9c.5-.3 1-.1.6.2l-8.8 8-.3 4.8c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.5-1.7-1.9-1.1z"/></svg></a></span></span></div></div></footer>
 
 <script>
 const menu=document.querySelector('.menu'),nav=document.querySelector('.links');
-menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
+const dropdownBtn=document.getElementById('moreDropdownBtn'),dropdownMenu=document.getElementById('moreDropdownMenu');
+menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰';if(!open&&dropdownMenu){dropdownMenu.classList.remove('open');dropdownBtn.setAttribute('aria-expanded','false')}});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰';if(dropdownMenu){dropdownMenu.classList.remove('open');dropdownBtn.setAttribute('aria-expanded','false')}}));
+if(dropdownBtn&&dropdownMenu){
+  dropdownBtn.addEventListener('click',e=>{e.stopPropagation();const open=dropdownMenu.classList.toggle('open');dropdownBtn.setAttribute('aria-expanded',String(open))});
+  document.addEventListener('click',e=>{if(!e.target.closest('.nav-dropdown')){dropdownMenu.classList.remove('open');dropdownBtn.setAttribute('aria-expanded','false')}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dropdownMenu.classList.contains('open')){dropdownMenu.classList.remove('open');dropdownBtn.setAttribute('aria-expanded','false')}});
+}
 document.getElementById('year').textContent=new Date().getFullYear();
 if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'))}
 const progress=document.querySelector('.reading-progress'),topButton=document.querySelector('.back-top');
@@ -805,7 +1003,7 @@ function renderNotices(){
       <h4>${n.is_pinned?'<span class="badge-pin">📌 PINNED</span>':''}${safe(n.title)} <span class="badge-cat">${safe(n.category||'General')}</span>${isExpired?'<span class="badge-arch">Archived</span>':''}</h4>
       <p>${safe(n.body||'')}</p>
       <div class="public-notice-meta"><span>Published: ${safe(n.notice_date||'')}</span>${n.expires_at?`<span>Valid until: ${safe(n.expires_at)}</span>`:''}</div>
-      <div class="notice-footer-actions">${pdf?`<a class="notice-action-btn pdf-btn" href="${safe(pdf)}" target="_blank" rel="noopener">📄 View / Download PDF ↗</a>`:''}<button class="notice-action-btn" data-share="${n.id}">🔗 Share Link</button><button class="notice-action-btn" data-print="${n.id}">🖨️ Print / Save PDF</button></div>
+      <div class="notice-footer-actions">${pdf?`<button type="button" class="notice-action-btn pdf-btn" data-view-pdf="${safe(pdf)}" data-pdf-title="${safe(n.title||'Notice PDF')}">👁 View PDF</button><a class="notice-action-btn" href="${safe(pdf)}" download>⬇ Download PDF</a><button type="button" class="notice-action-btn" data-print-pdf="${safe(pdf)}" data-pdf-title="${safe(n.title||'Notice PDF')}">🖨️ Print PDF</button>`:''}<button type="button" class="notice-action-btn" data-share="${n.id}">🔗 Share Link</button><button type="button" class="notice-action-btn" data-print="${n.id}">🖨️ Print Notice</button></div>
     </article>`;
   }).join('');
 }
@@ -843,13 +1041,25 @@ target.addEventListener('click',async e=>{
     }
   }
 
+  const viewPdfBtn=e.target.closest('button[data-view-pdf]');
+  if(viewPdfBtn){
+    openPdfViewer(viewPdfBtn.dataset.viewPdf, viewPdfBtn.dataset.pdfTitle || 'Official Notice PDF');
+    return;
+  }
+
+  const printPdfBtn=e.target.closest('button[data-print-pdf]');
+  if(printPdfBtn){
+    printPdfUrl(printPdfBtn.dataset.printPdf, printPdfBtn.dataset.pdfTitle || 'Official Notice PDF');
+    return;
+  }
+
   const printBtn=e.target.closest('button[data-print]');
   if(printBtn){
     const id=printBtn.dataset.print;
     const n=allNotices.find(x=>String(x.id)===String(id));
     if(!n)return;
-    const w=window.open('','','width=800,height=650');
-    w.document.write(`<!doctype html><html><head><title>${safe(n.title)}</title><style>body{font-family:Arial,sans-serif;padding:40px;color:#102d39;line-height:1.7}.header{border-bottom:2px solid #071f2b;padding-bottom:15px;margin-bottom:25px}.header h2{margin:0;color:#071f2b}.header small{color:#555}.meta{font-size:12px;color:#666;margin-bottom:20px}h1{font-size:20px;margin-bottom:15px}.body{white-space:pre-wrap;font-size:14px}</style></head><body><div class="header"><h2>Government Medical Institute Kazipur</h2><small>Kazipur, Sirajganj, Bangladesh · Official Notice</small></div><div class="meta">Category: <strong>${safe(n.category)}</strong> | Date: <strong>${safe(n.notice_date)}</strong></div><h1>${safe(n.title)}</h1><div class="body">${safe(n.body||'')}</div><script>window.onload=()=>{window.print();window.close();}<\/script></body></html>`);
+    const w=window.open('','','width=820,height=680');
+    w.document.write(`<!doctype html><html><head><title>${safe(n.title)}</title><style>body{font-family:Arial,sans-serif;padding:40px;color:#102d39;line-height:1.7}.header{border-bottom:2px solid #071f2b;padding-bottom:14px;margin-bottom:22px}.header h2{margin:0;color:#071f2b}.header small{color:#555;display:block;margin-top:4px}.meta{font-size:12px;color:#555;margin-bottom:18px}h1{font-size:20px;margin-bottom:14px}.body{white-space:pre-wrap;font-size:14px}.foot{margin-top:32px;padding-top:12px;border-top:1px solid #ddd;font-size:11px;color:#666}</style></head><body><div class="header"><h2>Government Medical Institute Kazipur</h2><small>Kazipur, Sirajganj, Bangladesh · Contact: +8801763279954</small></div><div class="meta">Category: <strong>${safe(n.category)}</strong> | Published: <strong>${safe(n.notice_date)}</strong>${n.expires_at?` | Valid until: <strong>${safe(n.expires_at)}</strong>`:''}</div><h1>${safe(n.title)}</h1><div class="body">${safe(n.body||'')}</div><div class="foot">Official Notice Bulletin · Government Medical Institute Kazipur</div><script>window.onload=()=>{window.print();window.close();}<\/script></body></html>`);
     w.document.close();
   }
 });
@@ -887,6 +1097,82 @@ async function loadPublicNotices(){
     console.error('Notice Board:',e);
   }
 }
+
+const pdfModal=document.getElementById('pdfViewerModal');
+const pdfFrame=document.getElementById('pdfViewerFrame');
+const pdfTitleEl=document.getElementById('pdfModalTitle');
+const pdfDownloadBtn=document.getElementById('pdfModalDownloadBtn');
+const pdfTabBtn=document.getElementById('pdfModalTabBtn');
+const pdfPrintBtn=document.getElementById('pdfModalPrintBtn');
+const pdfCloseBtn=document.getElementById('pdfModalCloseBtn');
+let currentPdfUrl='';
+
+function openPdfViewer(url,title){
+  currentPdfUrl=url;
+  pdfTitleEl.textContent=title||'Official Notice PDF';
+  pdfDownloadBtn.href=url;
+  pdfTabBtn.href=url;
+  pdfFrame.src=url;
+  pdfModal.classList.add('open');
+  pdfModal.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+}
+
+function closePdfViewer(){
+  pdfModal.classList.remove('open');
+  pdfModal.setAttribute('aria-hidden','true');
+  pdfFrame.src='';
+  currentPdfUrl='';
+  if(!box.classList.contains('open'))document.body.style.overflow='';
+}
+
+function printPdfUrl(url,title){
+  const w=window.open(url,'_blank','noopener');
+  if(w){
+    const timer=setInterval(()=>{
+      try{
+        if(w.document && w.document.readyState==='complete'){
+          clearInterval(timer);
+          w.focus();
+          w.print();
+        }
+      }catch{
+        clearInterval(timer);
+      }
+    },400);
+    setTimeout(()=>clearInterval(timer),5000);
+  }else{
+    openPdfViewer(url,title);
+  }
+}
+
+pdfCloseBtn.addEventListener('click',closePdfViewer);
+pdfModal.addEventListener('click',e=>{if(e.target===pdfModal)closePdfViewer()});
+pdfPrintBtn.addEventListener('click',()=>{
+  if(!currentPdfUrl)return;
+  try{
+    if(pdfFrame.contentWindow){
+      pdfFrame.contentWindow.focus();
+      pdfFrame.contentWindow.print();
+      return;
+    }
+  }catch{}
+  printPdfUrl(currentPdfUrl,pdfTitleEl.textContent);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pdfModal.classList.contains('open'))closePdfViewer()});
+
+const refreshNoticesBtn=document.getElementById('refreshNoticesBtn');
+if(refreshNoticesBtn){
+  refreshNoticesBtn.addEventListener('click',async()=>{
+    const oldTxt=refreshNoticesBtn.textContent;
+    refreshNoticesBtn.disabled=true;
+    refreshNoticesBtn.textContent='↻ Refreshing…';
+    await loadPublicNotices();
+    refreshNoticesBtn.disabled=false;
+    refreshNoticesBtn.textContent=oldTxt;
+  });
+}
+
 loadPublicNotices();
 </script>
 </body>

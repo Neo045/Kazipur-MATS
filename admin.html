@@ -60,6 +60,31 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(22,169,158,.10),transpa
 .security-head p{font-size:11px;color:var(--muted);margin:0}
 .security-form{margin-top:16px;padding-top:16px;border-top:1px solid #e7f0ed}
 @media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Polished web action buttons while keeping the original admin theme */
+.btn{border-radius:8px;font-family:'Manrope',sans-serif;letter-spacing:.01em;box-shadow:0 4px 14px rgba(6,27,37,.12);transition:all .18s ease}
+.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 7px 18px rgba(6,27,37,.18)}
+.btn:active:not(:disabled){transform:translateY(0)}
+.btn.secondary{background:#e7f2ee;color:#061b25;border:1px solid #cfe2da;box-shadow:none}
+.btn.secondary:hover:not(:disabled){background:#d9ece4;border-color:#b3d4c7}
+.btn.danger{background:#fff0ef;color:#b94141;border:1px solid #f3d2cf;box-shadow:none}
+.btn.danger:hover:not(:disabled){background:#ffe3e1;border-color:#e8b8b3}
+
+
+/* Smart Admin Upgrades: Filter Bar, Quick Pin & Live Preview */
+.admin-filter-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.admin-search{flex:1;min-width:180px;border:1px solid #dce8e4;background:#fbfdfc;border-radius:8px;padding:9px 12px;font-size:11.5px;color:var(--ink);outline:none}
+.admin-search:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(8,127,120,.11)}
+.admin-chip{border:1px solid #dce8e4;background:#f4f9f7;color:var(--ink);border-radius:20px;padding:6px 11px;font:700 10px Manrope;transition:.16s}
+.admin-chip:hover{border-color:var(--teal);color:var(--teal)}
+.admin-chip.active{background:#061b25;color:#fff;border-color:#061b25}
+.draft-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;padding:8px 12px;border-radius:8px;background:#f3f9f7;border:1px dashed #c8ded6;font-size:10.5px;color:#4a636a}
+.preview-box{margin-top:14px;padding:14px 16px;border-radius:10px;background:#f8fbfa;border:1px solid #dce8e4}
+.preview-box small{display:block;font:800 9px Manrope;letter-spacing:.1em;text-transform:uppercase;color:#087f78;margin-bottom:6px}
+.preview-card-mini{background:#fff;border:1px solid #e0ebe7;border-radius:9px;padding:12px 14px}
+.preview-card-mini h4{margin:0 0 5px;font:800 12.5px Manrope;color:#061b25}
+.preview-card-mini p{margin:0;font-size:11px;color:#5a717a;white-space:pre-wrap;line-height:1.6}
+
 </style></head>
 <body>
 <div id="authView" class="auth-wrap">
@@ -89,10 +114,21 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(22,169,158,.10),transpa
         </div>
         <div class="field"><label for="pdf">ATTACH PDF (OPTIONAL · MAX 20 MB)</label><input id="pdf" type="file" accept="application/pdf,.pdf"><small style="display:block;color:#849497;font-size:9px;margin-top:5px">Only PDF files are accepted. Leave empty to keep the existing attachment.</small><div id="attachmentPreview" class="attachment-preview hidden"></div></div>
         <div class="checkrow"><label><input id="published" type="checkbox"> Publish immediately</label><label><input id="pinned" type="checkbox"> Pin as important (Breaking Ticker)</label></div>
+        <div class="draft-bar"><span id="localDraftStatus">Local auto-draft ready</span><button type="button" class="btn secondary hidden" id="restoreDraftBtn" style="padding:6px 10px;font-size:10px">Restore saved draft</button></div>
         <div class="actions"><button class="btn" id="saveBtn" type="submit">Save notice</button><button class="btn secondary" id="clearBtn" type="button">Clear form</button><button class="btn secondary hidden" id="cancelEditBtn" type="button">Cancel edit</button></div>
+        <div class="preview-box"><small>Live Card Preview</small><div class="preview-card-mini"><h4 id="livePreviewTitle">Notice title preview</h4><p id="livePreviewBody">Notice details will appear here as you type…</p></div></div>
       </form>
     </section>
-    <section class="panel"><h2>All notices</h2><p class="sub">Edit, publish, unpublish or remove an announcement.</p><div id="listMessage" class="message"></div><div id="noticeList" class="notice-list"><div class="empty">Loading notices…</div></div></section>
+    <section class="panel"><h2>All notices</h2><p class="sub">Search, filter, pin, edit, publish, unpublish or remove an announcement.</p>
+      <div class="admin-filter-bar">
+        <input type="search" id="adminSearchInput" class="admin-search" placeholder="Search notice title or details…">
+        <button type="button" class="admin-chip active" data-adm-filter="all">All</button>
+        <button type="button" class="admin-chip" data-adm-filter="published">Published</button>
+        <button type="button" class="admin-chip" data-adm-filter="draft">Drafts</button>
+        <button type="button" class="admin-chip" data-adm-filter="pinned">Pinned</button>
+        <button type="button" class="admin-chip" data-adm-filter="archived">Archived</button>
+      </div>
+      <div id="listMessage" class="message"></div><div id="noticeList" class="notice-list"><div class="empty">Loading notices…</div></div></section>
   </div>
 
   <section id="directPasswordBox" class="security-card hidden">
@@ -184,8 +220,86 @@ let previousAttachment=null;
 function renderAttachmentPreview(path){const box=$('attachmentPreview');if(!path){box.classList.add('hidden');box.innerHTML='';return;}const url=supabase.storage.from('notice-files').getPublicUrl(path).data.publicUrl;box.classList.remove('hidden');box.innerHTML=`<a href="${escapeText(url)}" target="_blank" rel="noopener">📄 View current PDF attachment ↗</a><button type="button" id="removeAttachmentBtn">Remove PDF</button>`;$('removeAttachmentBtn').addEventListener('click',()=>{$('existingAttachment').value='';renderAttachmentPreview(null);message('formMessage','PDF will be removed when you save this notice.');});}
 function resetForm(){ $('noticeForm').reset();$('noticeId').value='';$('existingAttachment').value='';previousAttachment=null;renderAttachmentPreview(null);$('noticeDate').value=dateToday();$('expiresAt').value='';$('formHeading').textContent='Create a notice';$('saveBtn').textContent='Save notice';$('cancelEditBtn').classList.add('hidden');clearMessage('formMessage');}
 $('noticeDate').value=dateToday();$('clearBtn').addEventListener('click',resetForm);$('cancelEditBtn').addEventListener('click',resetForm);
-async function loadNotices(){const {data,error}=await supabase.from('notices').select('*').order('is_pinned',{ascending:false}).order('notice_date',{ascending:false}).order('created_at',{ascending:false});if(error){message('listMessage',error.message,'error');$('noticeList').innerHTML='<div class="empty">Could not load notices.</div>';return;}const rows=data||[];const today=dateToday();$('totalCount').textContent=rows.length;$('publishedCount').textContent=rows.filter(x=>x.is_published).length;$('draftCount').textContent=rows.filter(x=>!x.is_published).length;$('archivedCount').textContent=rows.filter(x=>x.expires_at&&x.expires_at<today).length;if(!rows.length){$('noticeList').innerHTML='<div class="empty">No notices yet. Create your first notice.</div>';return;}$('noticeList').innerHTML=rows.map(n=>{const isExpired=n.expires_at&&n.expires_at<today;const pdf=n.attachment_path?supabase.storage.from('notice-files').getPublicUrl(n.attachment_path).data.publicUrl:'';return `<article class="notice"><div class="notice-head"><div><h3>${escapeText(n.title)}</h3><p>${escapeText(n.body||'')}</p></div></div><div class="meta">${escapeText(n.category||'General')} · Date: ${escapeText(n.notice_date||'')}${n.expires_at?` · Expires: ${escapeText(n.expires_at)}`:''}</div><div class="pills"><span class="pill ${n.is_published?'':'draft'}">${n.is_published?'PUBLISHED':'DRAFT'}</span>${n.is_pinned?'<span class="pill">PINNED</span>':''}${isExpired?'<span class="pill expired">ARCHIVED</span>':''}${pdf?'<span class="pill">PDF ATTACHED</span>':''}</div>${pdf?`<div class="meta"><a href="${escapeText(pdf)}" target="_blank" rel="noopener">View attached PDF ↗</a></div>`:''}<div class="actions"><button class="btn secondary" data-action="edit" data-id="${n.id}">Edit</button><button class="btn secondary" data-action="toggle" data-id="${n.id}">${n.is_published?'Unpublish':'Publish'}</button><button class="btn danger" data-action="delete" data-id="${n.id}">Delete</button></div></article>`;}).join('');}
-$('noticeList').addEventListener('click',async e=>{const b=e.target.closest('button[data-action]');if(!b)return;const id=b.dataset.id,action=b.dataset.action;const {data:n,error}=await supabase.from('notices').select('*').eq('id',id).single();if(error){message('listMessage',error.message,'error');return;}if(action==='edit'){$('noticeId').value=n.id;$('title').value=n.title;$('body').value=n.body||'';$('category').value=n.category||'General';$('noticeDate').value=n.notice_date;$('expiresAt').value=n.expires_at||'';$('existingAttachment').value=n.attachment_path||'';previousAttachment=n.attachment_path||null;renderAttachmentPreview(previousAttachment);$('cancelEditBtn').classList.remove('hidden');$('published').checked=n.is_published;$('pinned').checked=n.is_pinned;$('formHeading').textContent='Edit notice';$('saveBtn').textContent='Update notice';window.scrollTo({top:0,behavior:'smooth'});}if(action==='toggle'){const {error:upErr}=await supabase.from('notices').update({is_published:!n.is_published}).eq('id',id);if(upErr)message('listMessage',upErr.message,'error');else{message('listMessage',n.is_published?'Notice unpublished.':'Notice published.');loadNotices();}}if(action==='delete'){if(!confirm('Delete this notice permanently?'))return;const {error:delErr}=await supabase.from('notices').delete().eq('id',id);if(delErr)message('listMessage',delErr.message,'error');else{if(n.attachment_path)await supabase.storage.from('notice-files').remove([n.attachment_path]);message('listMessage','Notice deleted.');loadNotices();}}});
-$('noticeForm').addEventListener('submit',async e=>{e.preventDefault();clearMessage('formMessage');const btn=$('saveBtn');btn.disabled=true;const originalLabel=btn.textContent;btn.textContent='Saving…';let uploadedPath=null;try{const {data:{user}}=await supabase.auth.getUser();if(!user)throw new Error('Your session expired. Please sign in again.');const id=$('noticeId').value;let attachment=$('existingAttachment').value||null;const file=$('pdf').files[0];if(file){if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf'))throw new Error('Please choose a PDF file.');if(file.size>20*1024*1024)throw new Error('PDF must be 20 MB or smaller.');const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');uploadedPath=`${Date.now()}-${crypto.randomUUID()}-${safe}`;const {error:upErr}=await supabase.storage.from('notice-files').upload(uploadedPath,file,{contentType:'application/pdf',upsert:false});if(upErr)throw upErr;attachment=uploadedPath;}const payload={title:$('title').value.trim(),body:$('body').value.trim(),category:$('category').value,notice_date:$('noticeDate').value,expires_at:$('expiresAt').value||null,attachment_path:attachment,is_published:$('published').checked,is_pinned:$('pinned').checked,created_by:user.id,updated_at:new Date().toISOString()};if(!payload.title)throw new Error('Notice title is required.');const result=id?await supabase.from('notices').update(payload).eq('id',id):await supabase.from('notices').insert(payload);if(result.error)throw result.error;if(previousAttachment&&previousAttachment!==attachment){const {error:removeErr}=await supabase.storage.from('notice-files').remove([previousAttachment]);if(removeErr)message('formMessage','Notice saved, but the previous PDF could not be removed from storage: '+removeErr.message,'error');}message('formMessage',id?'Notice updated successfully.':'Notice saved successfully.');resetForm();await loadNotices();}catch(err){if(uploadedPath)await supabase.storage.from('notice-files').remove([uploadedPath]);message('formMessage',err.message||'Unable to save notice.','error');}finally{btn.disabled=false;btn.textContent=$('noticeId').value?'Update notice':originalLabel;}});
+let adminAllRows=[];
+let adminFilterMode='all';
+
+function renderAdminNoticeList(){
+  const today=dateToday();
+  const q=($('adminSearchInput')?.value||'').trim().toLowerCase();
+  const filtered=adminAllRows.filter(n=>{
+    const isExpired=Boolean(n.expires_at&&n.expires_at<today);
+    const matchFilter=
+      adminFilterMode==='all' ||
+      (adminFilterMode==='published' && n.is_published) ||
+      (adminFilterMode==='draft' && !n.is_published) ||
+      (adminFilterMode==='pinned' && n.is_pinned) ||
+      (adminFilterMode==='archived' && isExpired);
+    const matchSearch=!q || (n.title||'').toLowerCase().includes(q) || (n.body||'').toLowerCase().includes(q) || (n.category||'').toLowerCase().includes(q);
+    return matchFilter && matchSearch;
+  });
+  if(!filtered.length){$('noticeList').innerHTML='<div class="empty">No matching notices found.</div>';return;}
+  $('noticeList').innerHTML=filtered.map(n=>{
+    const isExpired=Boolean(n.expires_at&&n.expires_at<today);
+    const pdf=n.attachment_path?supabase.storage.from('notice-files').getPublicUrl(n.attachment_path).data.publicUrl:'';
+    return `<article class="notice"><div class="notice-head"><div><h3>${escapeText(n.title)}</h3><p>${escapeText(n.body||'')}</p></div></div><div class="meta">${escapeText(n.category||'General')} · Date: ${escapeText(n.notice_date||'')}${n.expires_at?` · Expires: ${escapeText(n.expires_at)}`:''}</div><div class="pills"><span class="pill ${n.is_published?'':'draft'}">${n.is_published?'PUBLISHED':'DRAFT'}</span>${n.is_pinned?'<span class="pill">PINNED</span>':''}${isExpired?'<span class="pill expired">ARCHIVED</span>':''}${pdf?'<span class="pill">PDF ATTACHED</span>':''}</div>${pdf?`<div class="meta"><a href="${escapeText(pdf)}" target="_blank" rel="noopener">View attached PDF ↗</a></div>`:''}<div class="actions"><button class="btn secondary" data-action="edit" data-id="${n.id}" type="button">Edit</button><button class="btn secondary" data-action="pin" data-id="${n.id}" type="button">${n.is_pinned?'Unpin':'Pin'}</button><button class="btn secondary" data-action="toggle" data-id="${n.id}" type="button">${n.is_published?'Unpublish':'Publish'}</button><button class="btn danger" data-action="delete" data-id="${n.id}" type="button">Delete</button></div></article>`;
+  }).join('');
+}
+
+async function loadNotices(){const {data,error}=await supabase.from('notices').select('*').order('is_pinned',{ascending:false}).order('notice_date',{ascending:false}).order('created_at',{ascending:false});if(error){message('listMessage',error.message,'error');$('noticeList').innerHTML='<div class="empty">Could not load notices.</div>';return;}const rows=data||[];adminAllRows=rows;const today=dateToday();$('totalCount').textContent=rows.length;$('publishedCount').textContent=rows.filter(x=>x.is_published).length;$('draftCount').textContent=rows.filter(x=>!x.is_published).length;$('archivedCount').textContent=rows.filter(x=>x.expires_at&&x.expires_at<today).length;if(!rows.length){$('noticeList').innerHTML='<div class="empty">No notices yet. Create your first notice.</div>';return;}renderAdminNoticeList();}
+
+$('adminSearchInput')?.addEventListener('input',renderAdminNoticeList);
+document.querySelectorAll('[data-adm-filter]').forEach(chip=>chip.addEventListener('click',()=>{
+  document.querySelectorAll('[data-adm-filter]').forEach(c=>c.classList.remove('active'));
+  chip.classList.add('active');
+  adminFilterMode=chip.dataset.admFilter;
+  renderAdminNoticeList();
+}));
+
+function updateLivePreview(){
+  const t=$('title').value.trim();
+  const b=$('body').value.trim();
+  $('livePreviewTitle').textContent=t||'Notice title preview';
+  $('livePreviewBody').textContent=b||'Notice details will appear here as you type…';
+}
+const DRAFT_KEY='kazipur_mats_admin_draft_v1';
+function saveLocalDraft(){
+  if($('noticeId').value)return;
+  const payload={title:$('title').value,body:$('body').value,category:$('category').value,noticeDate:$('noticeDate').value,expiresAt:$('expiresAt').value,published:$('published').checked,pinned:$('pinned').checked};
+  if(!payload.title.trim() && !payload.body.trim()){localStorage.removeItem(DRAFT_KEY);$('restoreDraftBtn')?.classList.add('hidden');$('localDraftStatus').textContent='Local auto-draft ready';return;}
+  localStorage.setItem(DRAFT_KEY,JSON.stringify(payload));
+  $('localDraftStatus').textContent='Auto-saved locally';
+}
+function checkSavedDraft(){
+  if($('noticeId').value){$('restoreDraftBtn')?.classList.add('hidden');return;}
+  try{
+    const raw=localStorage.getItem(DRAFT_KEY);
+    if(!raw)return;
+    const d=JSON.parse(raw);
+    if(d && (d.title||d.body)){$('restoreDraftBtn')?.classList.remove('hidden');$('localDraftStatus').textContent='Saved local draft available';}
+  }catch{}
+}
+$('restoreDraftBtn')?.addEventListener('click',()=>{
+  try{
+    const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||'{}');
+    if(d.title)$('title').value=d.title;
+    if(d.body)$('body').value=d.body;
+    if(d.category)$('category').value=d.category;
+    if(d.noticeDate)$('noticeDate').value=d.noticeDate;
+    if(d.expiresAt)$('expiresAt').value=d.expiresAt;
+    $('published').checked=Boolean(d.published);
+    $('pinned').checked=Boolean(d.pinned);
+    updateLivePreview();
+    message('formMessage','Restored local draft.');
+  }catch{}
+});
+['title','body','category','noticeDate','expiresAt','published','pinned'].forEach(id=>{
+  $(id)?.addEventListener('input',()=>{updateLivePreview();saveLocalDraft();});
+  $(id)?.addEventListener('change',()=>{updateLivePreview();saveLocalDraft();});
+});
+checkSavedDraft();
+updateLivePreview();
+
+$('noticeList').addEventListener('click',async e=>{const b=e.target.closest('button[data-action]');if(!b)return;const id=b.dataset.id,action=b.dataset.action;const {data:n,error}=await supabase.from('notices').select('*').eq('id',id).single();if(error){message('listMessage',error.message,'error');return;}if(action==='edit'){$('noticeId').value=n.id;$('title').value=n.title;$('body').value=n.body||'';$('category').value=n.category||'General';$('noticeDate').value=n.notice_date;$('expiresAt').value=n.expires_at||'';$('existingAttachment').value=n.attachment_path||'';previousAttachment=n.attachment_path||null;renderAttachmentPreview(previousAttachment);$('cancelEditBtn').classList.remove('hidden');$('published').checked=n.is_published;$('pinned').checked=n.is_pinned;$('formHeading').textContent='Edit notice';$('saveBtn').textContent='Update notice';updateLivePreview();window.scrollTo({top:0,behavior:'smooth'});}if(action==='pin'){const {error:pinErr}=await supabase.from('notices').update({is_pinned:!n.is_pinned}).eq('id',id);if(pinErr)message('listMessage',pinErr.message,'error');else{message('listMessage',n.is_pinned?'Notice unpinned.':'Notice pinned.');loadNotices();}}if(action==='toggle'){const {error:upErr}=await supabase.from('notices').update({is_published:!n.is_published}).eq('id',id);if(upErr)message('listMessage',upErr.message,'error');else{message('listMessage',n.is_published?'Notice unpublished.':'Notice published.');loadNotices();}}if(action==='delete'){if(!confirm('Delete this notice permanently?'))return;const {error:delErr}=await supabase.from('notices').delete().eq('id',id);if(delErr)message('listMessage',delErr.message,'error');else{if(n.attachment_path)await supabase.storage.from('notice-files').remove([n.attachment_path]);message('listMessage','Notice deleted.');loadNotices();}}});
+$('noticeForm').addEventListener('submit',async e=>{e.preventDefault();clearMessage('formMessage');const btn=$('saveBtn');btn.disabled=true;const originalLabel=btn.textContent;btn.textContent='Saving…';let uploadedPath=null;try{const {data:{user}}=await supabase.auth.getUser();if(!user)throw new Error('Your session expired. Please sign in again.');const id=$('noticeId').value;let attachment=$('existingAttachment').value||null;const file=$('pdf').files[0];if(file){if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf'))throw new Error('Please choose a PDF file.');if(file.size>20*1024*1024)throw new Error('PDF must be 20 MB or smaller.');const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');uploadedPath=`${Date.now()}-${crypto.randomUUID()}-${safe}`;const {error:upErr}=await supabase.storage.from('notice-files').upload(uploadedPath,file,{contentType:'application/pdf',upsert:false});if(upErr)throw upErr;attachment=uploadedPath;}const payload={title:$('title').value.trim(),body:$('body').value.trim(),category:$('category').value,notice_date:$('noticeDate').value,expires_at:$('expiresAt').value||null,attachment_path:attachment,is_published:$('published').checked,is_pinned:$('pinned').checked,created_by:user.id,updated_at:new Date().toISOString()};if(!payload.title)throw new Error('Notice title is required.');const result=id?await supabase.from('notices').update(payload).eq('id',id):await supabase.from('notices').insert(payload);if(result.error)throw result.error;if(previousAttachment&&previousAttachment!==attachment){const {error:removeErr}=await supabase.storage.from('notice-files').remove([previousAttachment]);if(removeErr)message('formMessage','Notice saved, but the previous PDF could not be removed from storage: '+removeErr.message,'error');}if(!id){localStorage.removeItem(DRAFT_KEY);$('restoreDraftBtn')?.classList.add('hidden');$('localDraftStatus').textContent='Local auto-draft ready';}updateLivePreview();message('formMessage',id?'Notice updated successfully.':'Notice saved successfully.');resetForm();await loadNotices();}catch(err){if(uploadedPath)await supabase.storage.from('notice-files').remove([uploadedPath]);message('formMessage',err.message||'Unable to save notice.','error');}finally{btn.disabled=false;btn.textContent=$('noticeId').value?'Update notice':originalLabel;}});
 </script>
 </body></html>
