@@ -733,6 +733,27 @@ footer{padding:28px 0 16px}
   .pdf-head-title{max-width:100%;font-size:12px}
 }
 
+
+/* Compact Notice Preview & Article Reader Modal */
+.notice-title-link{background:none;border:0;padding:0;margin:0;text-align:left;font:inherit;color:inherit;cursor:pointer;display:inline;transition:color .18s}
+.notice-title-link:hover{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.article-modal{position:fixed;inset:0;background:rgba(4,20,28,.82);backdrop-filter:blur(8px);z-index:270;display:none;align-items:center;justify-content:center;padding:16px}
+.article-modal.open{display:flex}
+.article-dialog{width:min(760px,100%);max-height:90vh;background:#fff;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 28px 80px rgba(0,0,0,.45);border:1px solid #d5e6df}
+.article-head{padding:16px 20px;background:#f4f9f7;border-bottom:1px solid #dce9e4;display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.article-head-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px;font-size:10px;color:#5a717a}
+.article-head h3{margin:0;font:800 clamp(16px,2.4vw,20px)/1.35 Manrope;color:#061b25}
+.article-close{flex:none;border:1px solid #d2e3dd;background:#fff;color:#061b25;width:34px;height:34px;border-radius:8px;font-size:16px;cursor:pointer;display:grid;place-items:center}
+.article-close:hover{background:#e7f2ee;color:var(--teal)}
+.article-body{padding:22px 24px;overflow-y:auto;font-size:13.5px;line-height:1.88;color:#1e3640;white-space:pre-wrap;overflow-wrap:anywhere}
+.article-foot{padding:12px 20px;background:#f8fbfa;border-top:1px solid #dce9e4;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:680px){
+  .article-modal{padding:10px}
+  .article-dialog{max-height:92vh;border-radius:13px}
+  .article-head{padding:14px 16px}
+  .article-body{padding:18px 16px;font-size:13px}
+}
+
 </style>
 <meta name="application-name" content="Government Medical Institute Kazipur">
 </head>
@@ -919,6 +940,21 @@ footer{padding:28px 0 16px}
   </div>
 </div>
 
+
+<div class="article-modal" id="articleReaderModal" role="dialog" aria-modal="true" aria-labelledby="articleModalTitle" aria-hidden="true">
+  <div class="article-dialog">
+    <div class="article-head">
+      <div>
+        <div class="article-head-meta" id="articleModalMeta"></div>
+        <h3 id="articleModalTitle">Notice Title</h3>
+      </div>
+      <button type="button" class="article-close" id="articleModalCloseBtn" aria-label="Close post reader">✕</button>
+    </div>
+    <div class="article-body" id="articleModalBody"></div>
+    <div class="article-foot" id="articleModalFoot"></div>
+  </div>
+</div>
+
 <div class="lightbox" role="dialog" aria-modal="true" aria-label="Campus photo viewer" aria-hidden="true"><button class="lightbox-close" aria-label="Close image viewer">×</button><button class="lightbox-prev" aria-label="Previous image">‹</button><img alt=""><button class="lightbox-next" aria-label="Next image">›</button><div class="lightbox-caption"></div></div><button class="back-top" aria-label="Back to top">↑</button>
 
 <footer><div class="container"><div class="footer-main"><div><div class="footer-title">Government Medical Institute Kazipur</div><p>Kazipur, Sirajganj, Bangladesh. Committed to producing skilled and compassionate healthcare professionals to serve the community and the nation.</p></div></div><div class="footer-bottom"><span>© <span id="year">2026</span> Govt. Medical Institute Kazipur. All rights reserved.</span><span class="dev-credit">Developed by <strong>Shihab Rahman</strong> · <span class="dev-links" aria-label="Developer social links"><a href="https://www.facebook.com/ShihabRahman.056" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H6.1v3.2h2.8V22h4.6z"/></svg></a><a href="https://www.instagram.com/shihabrahman.056/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://twitter.com/ShihabRahman056" target="_blank" rel="noopener" aria-label="X" title="X"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.2 3h3.1l-6.8 7.8L22.5 21h-6.3l-4.9-6.4L5.7 21H2.6l7.3-8.4L2 3h6.4l4.4 5.8L18.2 3zm-1.1 16.1h1.7L7.5 4.8H5.7l11.4 14.3z"/></svg></a><a href="https://t.me/ShihabRahman04" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M21.2 4.4L2.8 11.5c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 10.9-6.9c.5-.3 1-.1.6.2l-8.8 8-.3 4.8c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.5-1.7-1.9-1.1z"/></svg></a></span></span></div></div></footer>
@@ -999,11 +1035,14 @@ function renderNotices(){
   target.innerHTML=filtered.map(n=>{
     const pdf=n.attachment_path?sb.storage.from('notice-files').getPublicUrl(n.attachment_path).data.publicUrl:'';
     const isExpired=Boolean(n.expires_at && n.expires_at < today);
+    const rawBody=String(n.body||'');
+    const isLong=rawBody.length>200 || rawBody.split(/\r?\n/).length>3;
+    const previewBody=isLong?rawBody.slice(0,200).trimEnd()+'…':rawBody;
     return `<article class="public-notice ${n.is_pinned?'pinned-card':''}" id="notice-${n.id}">
-      <h4>${n.is_pinned?'<span class="badge-pin">📌 PINNED</span>':''}${safe(n.title)} <span class="badge-cat">${safe(n.category||'General')}</span>${isExpired?'<span class="badge-arch">Archived</span>':''}</h4>
-      <p>${safe(n.body||'')}</p>
+      <h4>${n.is_pinned?'<span class="badge-pin">📌 PINNED</span>':''}<button type="button" class="notice-title-link" data-read="${n.id}">${safe(n.title)}</button> <span class="badge-cat">${safe(n.category||'General')}</span>${isExpired?'<span class="badge-arch">Archived</span>':''}</h4>
+      <p>${safe(previewBody)}</p>
       <div class="public-notice-meta"><span>Published: ${safe(n.notice_date||'')}</span>${n.expires_at?`<span>Valid until: ${safe(n.expires_at)}</span>`:''}</div>
-      <div class="notice-footer-actions">${pdf?`<button type="button" class="notice-action-btn pdf-btn" data-view-pdf="${safe(pdf)}" data-pdf-title="${safe(n.title||'Notice PDF')}">👁 View PDF</button><a class="notice-action-btn" href="${safe(pdf)}" download>⬇ Download PDF</a><button type="button" class="notice-action-btn" data-print-pdf="${safe(pdf)}" data-pdf-title="${safe(n.title||'Notice PDF')}">🖨️ Print PDF</button>`:''}<button type="button" class="notice-action-btn" data-share="${n.id}">🔗 Share Link</button><button type="button" class="notice-action-btn" data-print="${n.id}">🖨️ Print Notice</button></div>
+      <div class="notice-footer-actions">${isLong?`<button type="button" class="notice-action-btn pdf-btn" data-read="${n.id}">📖 Read Full Post</button>`:''}${pdf?`<button type="button" class="notice-action-btn pdf-btn" data-view-pdf="${safe(pdf)}" data-pdf-title="${safe(n.title||'Notice PDF')}">👁 View PDF</button><a class="notice-action-btn" href="${safe(pdf)}" download>⬇ Download PDF</a><button type="button" class="notice-action-btn" data-print-pdf="${safe(pdf)}" data-pdf-title="${safe(n.title||'Notice PDF')}">🖨️ Print PDF</button>`:''}<button type="button" class="notice-action-btn" data-share="${n.id}">🔗 Share Link</button><button type="button" class="notice-action-btn" data-print="${n.id}">🖨️ Print Notice</button></div>
     </article>`;
   }).join('');
 }
@@ -1027,6 +1066,12 @@ document.getElementById('resetNoticeFilters').addEventListener('click',()=>{
 });
 
 target.addEventListener('click',async e=>{
+  const readBtn=e.target.closest('button[data-read]');
+  if(readBtn){
+    openArticleReader(readBtn.dataset.read);
+    return;
+  }
+
   const shareBtn=e.target.closest('button[data-share]');
   if(shareBtn){
     const id=shareBtn.dataset.share;
@@ -1154,7 +1199,50 @@ if(refreshNoticesBtn){
     const oldTxt=refreshNoticesBtn.textContent;
     refreshNoticesBtn.disabled=true;
     refreshNoticesBtn.textContent='↻ Refreshing…';
-    await loadPublicNotices();
+    await 
+const articleModal=document.getElementById('articleReaderModal');
+const articleTitleEl=document.getElementById('articleModalTitle');
+const articleMetaEl=document.getElementById('articleModalMeta');
+const articleBodyEl=document.getElementById('articleModalBody');
+const articleFootEl=document.getElementById('articleModalFoot');
+const articleCloseBtn=document.getElementById('articleModalCloseBtn');
+
+function openArticleReader(id){
+  const n=allNotices.find(x=>String(x.id)===String(id));
+  if(!n)return;
+  const pdf=n.attachment_path?sb.storage.from('notice-files').getPublicUrl(n.attachment_path).data.publicUrl:'';
+  articleTitleEl.textContent=n.title||'Notice';
+  articleMetaEl.innerHTML=`<span class="badge-cat">${safe(n.category||'General')}</span><span>Published: ${safe(n.notice_date||'')}</span>${n.expires_at?`<span>Valid until: ${safe(n.expires_at)}</span>`:''}`;
+  articleBodyEl.textContent=n.body||'';
+  articleFootEl.innerHTML=`${pdf?`<button type="button" class="notice-action-btn pdf-btn" id="artViewPdf">👁 View PDF</button>`:''}<button type="button" class="notice-action-btn" id="artShareBtn">🔗 Share Link</button><button type="button" class="notice-action-btn" id="artPrintBtn">🖨️ Print</button><button type="button" class="notice-action-btn" id="artCloseFootBtn">Close</button>`;
+  articleFootEl.querySelector('#artCloseFootBtn').addEventListener('click',closeArticleReader);
+  articleFootEl.querySelector('#artShareBtn').addEventListener('click',async()=>{
+    const url=`${location.origin}${location.pathname}?notice=${n.id}#notice-${n.id}`;
+    try{await navigator.clipboard.writeText(url);articleFootEl.querySelector('#artShareBtn').textContent='✓ Copied!';}catch{prompt('Copy this notice link:',url);}
+  });
+  articleFootEl.querySelector('#artPrintBtn').addEventListener('click',()=>{
+    const w=window.open('','','width=820,height=680');
+    w.document.write(`<!doctype html><html><head><title>${safe(n.title)}</title><style>body{font-family:Arial,sans-serif;padding:40px;color:#102d39;line-height:1.7}.header{border-bottom:2px solid #071f2b;padding-bottom:14px;margin-bottom:22px}.header h2{margin:0;color:#071f2b}.header small{color:#555;display:block;margin-top:4px}.meta{font-size:12px;color:#555;margin-bottom:18px}h1{font-size:20px;margin-bottom:14px}.body{white-space:pre-wrap;font-size:14px}.foot{margin-top:32px;padding-top:12px;border-top:1px solid #ddd;font-size:11px;color:#666}</style></head><body><div class="header"><h2>Government Medical Institute Kazipur</h2><small>Kazipur, Sirajganj, Bangladesh · Contact: +8801763279954</small></div><div class="meta">Category: <strong>${safe(n.category)}</strong> | Published: <strong>${safe(n.notice_date)}</strong>${n.expires_at?` | Valid until: <strong>${safe(n.expires_at)}</strong>`:''}</div><h1>${safe(n.title)}</h1><div class="body">${safe(n.body||'')}</div><div class="foot">Official Notice Bulletin · Government Medical Institute Kazipur</div><script>window.onload=()=>{window.print();window.close();}<\/script></body></html>`);
+    w.document.close();
+  });
+  const artViewPdf=articleFootEl.querySelector('#artViewPdf');
+  if(artViewPdf){artViewPdf.addEventListener('click',()=>{closeArticleReader();openPdfViewer(pdf,n.title||'Notice PDF');});}
+  articleModal.classList.add('open');
+  articleModal.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+}
+
+function closeArticleReader(){
+  articleModal.classList.remove('open');
+  articleModal.setAttribute('aria-hidden','true');
+  if(!pdfModal.classList.contains('open') && !box.classList.contains('open'))document.body.style.overflow='';
+}
+
+articleCloseBtn.addEventListener('click',closeArticleReader);
+articleModal.addEventListener('click',e=>{if(e.target===articleModal)closeArticleReader()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&articleModal.classList.contains('open'))closeArticleReader()});
+
+loadPublicNotices();
     refreshNoticesBtn.disabled=false;
     refreshNoticesBtn.textContent=oldTxt;
   });
