@@ -1199,7 +1199,12 @@ if(refreshNoticesBtn){
     const oldTxt=refreshNoticesBtn.textContent;
     refreshNoticesBtn.disabled=true;
     refreshNoticesBtn.textContent='↻ Refreshing…';
-    await 
+    await loadPublicNotices();
+    refreshNoticesBtn.disabled=false;
+    refreshNoticesBtn.textContent=oldTxt;
+  });
+}
+
 const articleModal=document.getElementById('articleReaderModal');
 const articleTitleEl=document.getElementById('articleModalTitle');
 const articleMetaEl=document.getElementById('articleModalMeta');
@@ -1242,11 +1247,6 @@ articleCloseBtn.addEventListener('click',closeArticleReader);
 articleModal.addEventListener('click',e=>{if(e.target===articleModal)closeArticleReader()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&articleModal.classList.contains('open'))closeArticleReader()});
 
-loadPublicNotices();
-    refreshNoticesBtn.disabled=false;
-    refreshNoticesBtn.textContent=oldTxt;
-  });
-}
 
 loadPublicNotices();
 </script>
