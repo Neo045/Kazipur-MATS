@@ -818,7 +818,7 @@ footer{padding:28px 0 16px}
 </div></div>
 
 <section class="section" id="about"><div class="container about-grid">
-<div class="about-image-wrap reveal"><img class="about-image" src="https://i.postimg.cc/MG2mc1BS/Photo-4.webp" alt="Medical Institute Kazipur campus"><div class="image-accent"></div><div class="established"><b>2017</b><small>Established</small></div></div>
+<div class="about-image-wrap reveal"><img class="about-image" loading="lazy" decoding="async" src="https://i.postimg.cc/MG2mc1BS/Photo-4.webp" alt="Medical Institute Kazipur campus"><div class="image-accent"></div><div class="established"><b>2017</b><small>Established</small></div></div>
 <div class="about-copy reveal"><span class="section-tag">About the institute</span><h2 class="section-title">Education with a purpose. Care with compassion.</h2><p class="section-lead">Govt. Medical Institute Kazipur is a well-known healthcare education center situated in Kazipur, Sirajganj.</p>
 <p>Since its establishment in 2017, the institute has been committed to producing skilled and compassionate healthcare professionals to serve the community and the nation.</p>
 <p>The institute currently offers the Medical Assistant Training Course (MATS), designed to provide students with both theoretical knowledge and practical skills necessary to succeed in the medical field. Our experienced faculty members and well-structured academic programs ensure quality education and hands-on clinical training for every student.</p>
@@ -836,18 +836,18 @@ footer{padding:28px 0 16px}
 
 <section class="section" id="gallery"><div class="container"><div class="gallery-head"><div><span class="section-tag">Campus &amp; community</span><h2 class="section-title">A closer look at institute life.</h2><p class="section-lead">Moments and views from Government Medical Institute Kazipur.</p></div></div>
 <div class="gallery-grid reveal">
-<div class="gallery-item"><img src="https://i.postimg.cc/mk4GDRFB/IMG-20250501-213354-957.jpg" alt="Institute campus"><span class="gallery-label">Our institute</span></div>
-<div class="gallery-item"><img src="https://i.postimg.cc/MG2mc1BS/Photo-4.webp" alt="Campus view"><span class="gallery-label">Campus view</span></div>
-<div class="gallery-item"><img src="https://i.postimg.cc/zXQjrsX3/Photo-2.webp" alt="Institute photograph"><span class="gallery-label">Institute moments</span></div>
-<div class="gallery-item"><img src="https://i.postimg.cc/3xDZJtd1/Photo-3.webp" alt="Campus photograph"><span class="gallery-label">Campus life</span></div>
-<div class="gallery-item"><img src="https://i.postimg.cc/bvtVWzxz/FB-IMG-1746127682233.jpg" alt="Institute activity"><span class="gallery-label">Learning environment</span></div>
-<div class="gallery-item"><img src="https://i.postimg.cc/Jn367PYv/FB-IMG-1746127673865.jpg" alt="Institute campus"><span class="gallery-label">Our community</span></div>
-<div class="gallery-item"><img src="https://i.postimg.cc/wTMVnqzS/Photo.webp" alt="Institute photograph"><span class="gallery-label">Campus gallery</span></div>
-<div class="gallery-item"><img src="https://i.postimg.cc/MTJ38h51/FB-IMG-1746127718183.jpg" alt="Institute gallery photograph"><span class="gallery-label">Institute moments</span></div>
+<div class="gallery-item"><img loading="lazy" decoding="async" src="https://i.postimg.cc/mk4GDRFB/IMG-20250501-213354-957.jpg" alt="Institute campus"><span class="gallery-label">Our institute</span></div>
+<div class="gallery-item"><img loading="lazy" decoding="async" src="https://i.postimg.cc/MG2mc1BS/Photo-4.webp" alt="Campus view"><span class="gallery-label">Campus view</span></div>
+<div class="gallery-item"><img loading="lazy" decoding="async" src="https://i.postimg.cc/zXQjrsX3/Photo-2.webp" alt="Institute photograph"><span class="gallery-label">Institute moments</span></div>
+<div class="gallery-item"><img loading="lazy" decoding="async" src="https://i.postimg.cc/3xDZJtd1/Photo-3.webp" alt="Campus photograph"><span class="gallery-label">Campus life</span></div>
+<div class="gallery-item"><img loading="lazy" decoding="async" src="https://i.postimg.cc/bvtVWzxz/FB-IMG-1746127682233.jpg" alt="Institute activity"><span class="gallery-label">Learning environment</span></div>
+<div class="gallery-item"><img loading="lazy" decoding="async" src="https://i.postimg.cc/Jn367PYv/FB-IMG-1746127673865.jpg" alt="Institute campus"><span class="gallery-label">Our community</span></div>
+<div class="gallery-item"><img loading="lazy" decoding="async" src="https://i.postimg.cc/wTMVnqzS/Photo.webp" alt="Institute photograph"><span class="gallery-label">Campus gallery</span></div>
+<div class="gallery-item"><img loading="lazy" decoding="async" src="https://i.postimg.cc/MTJ38h51/FB-IMG-1746127718183.jpg" alt="Institute gallery photograph"><span class="gallery-label">Institute moments</span></div>
 </div></div></section>
 
 <section class="section leadership" id="principal"><div class="container leader-grid">
-<img class="principal-photo reveal" src="https://i.postimg.cc/nrPLXYCY/FB-IMG-1746127663511.jpg" alt="Dr. Amaat Ul Hasin Jhimlee, Principal">
+<img class="principal-photo reveal" loading="lazy" decoding="async" src="https://i.postimg.cc/nrPLXYCY/FB-IMG-1746127663511.jpg" alt="Dr. Amaat Ul Hasin Jhimlee, Principal">
 <div class="leader-copy reveal"><span class="section-tag">Institute leadership</span><h2 class="section-title">Leadership that inspires learning.</h2><p>Strong educational leadership helps create an environment where students can develop their knowledge, strengthen their skills and prepare for meaningful service in healthcare.</p><div class="leader-name">Dr. Amaat Ul Hasin Jhimlee · Principal, Govt. Medical Institute Kazipur</div></div>
 </div></section>
 
@@ -959,7 +959,7 @@ const catBtns=document.querySelectorAll('.filter-btn[data-cat]');
 let allNotices=[];
 let selectedCat='All';
 let showArchived=false;
-const today=new Date().toLocaleDateString('en-CA');
+const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dhaka'}).format(new Date());
 
 const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -1127,21 +1127,8 @@ function closePdfViewer(){
 }
 
 function printPdfUrl(url,title){
-  const w=window.open(url,'_blank','noopener');
-  if(w){
-    const timer=setInterval(()=>{
-      try{
-        if(w.document && w.document.readyState==='complete'){
-          clearInterval(timer);
-          w.focus();
-          w.print();
-        }
-      }catch{
-        clearInterval(timer);
-      }
-    },400);
-    setTimeout(()=>clearInterval(timer),5000);
-  }else{
+  const w=window.open(url,'_blank','noopener,noreferrer');
+  if(!w){
     openPdfViewer(url,title);
   }
 }
