@@ -348,7 +348,6 @@ $('logoutBtn').addEventListener('click',async()=>{await supabase.auth.signOut();
 function escapeText(v=''){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function dateToday(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dhaka'}).format(new Date());}
 let previousAttachment=null;
-  editingCreatedBy=null;
 let editingCreatedBy=null;
 $('pdf').addEventListener('change',()=>{
   const file=$('pdf').files[0];
