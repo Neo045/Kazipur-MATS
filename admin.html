@@ -86,12 +86,21 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(22,169,158,.10),transpa
 .preview-card-mini p{margin:0;font-size:11px;color:#5a717a;white-space:pre-wrap;line-height:1.6}
 
 
+
+.admin-mgmt-card{margin-top:18px;border:1px solid #dce8e4;border-radius:11px;background:rgba(255,255,255,.97);padding:20px 22px;box-shadow:0 8px 24px rgba(6,27,37,.045)}
+.admin-mgmt-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:11.5px}
+.admin-mgmt-table th,.admin-mgmt-table td{padding:10px 8px;border-bottom:1px solid #e7f0ed;text-align:left;vertical-align:middle}
+.admin-mgmt-table th{font:800 10px Manrope;color:#526b72;text-transform:uppercase;letter-spacing:.05em}
+.role-pill{display:inline-block;padding:3px 8px;border-radius:20px;font-size:9.5px;font-weight:800;background:#e6f4ef;color:#08766f}
+.role-pill.super{background:#fff3da;color:#8a5d12}
+.role-pill.off{background:#fff0ef;color:#b94141}
+
 </style></head>
 <body>
 <div id="authView" class="auth-wrap">
   <div class="auth-card">
     <div class="brand" style="margin-bottom:22px"><div class="crest" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="10.2" y="3.5" width="3.6" height="17" rx="1.4" fill="#a3ebd9"/><rect x="3.5" y="10.2" width="17" height="3.6" rx="1.4" fill="#a3ebd9"/><circle cx="12" cy="12" r="2.2" fill="#dfb96d"/></svg></div><div><b>GOVT. MEDICAL INSTITUTE KAZIPUR</b><small>Secure administration portal</small></div></div>
-    <div id="loginPanel"><span class="eyebrow">Administrator access</span><h1>Welcome back.</h1><p>Sign in with the authorized institute administrator Gmail account.</p><div id="authMessage" class="message"></div>
+    <div id="loginPanel"><span class="eyebrow">Administrator access</span><h1>Welcome back.</h1><p>Sign in with your authorized institute administrator account.</p><div id="authMessage" class="message"></div>
       <form id="loginForm"><div class="field"><label for="email">ADMIN EMAIL</label><input id="email" type="email" value="mdnayonrahman641@gmail.com" autocomplete="username" required></div><div class="field"><label for="password">PASSWORD</label><input id="password" type="password" autocomplete="current-password" required></div><button class="btn" id="loginBtn" type="submit" style="width:100%;padding:13px">Sign in securely</button></form>
       <button id="resetBtn" class="btn secondary" style="width:100%;margin-top:9px" type="button">Set / reset password by email</button>
     </div>
@@ -100,7 +109,7 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(22,169,158,.10),transpa
   </div><div class="footer">Authorized access only · Government Medical Institute Kazipur</div>
 </div>
 <div id="dashboard" class="shell hidden">
-  <div class="top"><div class="brand"><div class="crest" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="10.2" y="3.5" width="3.6" height="17" rx="1.4" fill="#a3ebd9"/><rect x="3.5" y="10.2" width="17" height="3.6" rx="1.4" fill="#a3ebd9"/><circle cx="12" cy="12" r="2.2" fill="#dfb96d"/></svg></div><div><b>INSTITUTE ADMINISTRATION</b><small>Notice management · Single administrator portal</small></div></div><div class="top-actions"><a class="btn secondary" href="./" target="_blank" rel="noopener">View website ↗</a><button id="togglePassBoxBtn" class="btn secondary" type="button">Change password</button><button id="logoutBtn" class="btn" type="button">Sign out</button></div></div>
+  <div class="top"><div class="brand"><div class="crest" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="10.2" y="3.5" width="3.6" height="17" rx="1.4" fill="#a3ebd9"/><rect x="3.5" y="10.2" width="17" height="3.6" rx="1.4" fill="#a3ebd9"/><circle cx="12" cy="12" r="2.2" fill="#dfb96d"/></svg></div><div><b>INSTITUTE ADMINISTRATION</b><small>Notice management · Multi-administrator portal</small></div></div><div class="top-actions"><a class="btn secondary" href="./" target="_blank" rel="noopener">View website ↗</a><button id="togglePassBoxBtn" class="btn secondary" type="button">Change password</button><button id="logoutBtn" class="btn" type="button">Sign out</button></div></div>
   <div class="hero"><span class="eyebrow">Administrator workspace</span><h1>Notice Management</h1><p>Publish verified institute announcements. Changes appear on the public website automatically.</p></div>
   <div class="stats"><div class="stat"><small>TOTAL NOTICES</small><strong id="totalCount">0</strong></div><div class="stat"><small>PUBLISHED</small><strong id="publishedCount">0</strong></div><div class="stat"><small>DRAFTS</small><strong id="draftCount">0</strong></div><div class="stat"><small>ARCHIVED</small><strong id="archivedCount">0</strong></div></div>
   <div class="layout">
@@ -132,6 +141,31 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(22,169,158,.10),transpa
       <div id="listMessage" class="message"></div><div id="noticeList" class="notice-list"><div class="empty">Loading notices…</div></div></section>
   </div>
 
+  
+  <section id="manageAdminsBox" class="admin-mgmt-card hidden">
+    <div class="security-head">
+      <div>
+        <h3>Manage Administrators (Super Admin)</h3>
+        <p>Invite new admins by email, update roles, or enable/disable access.</p>
+      </div>
+      <button id="reloadAdminsBtn" class="btn secondary" type="button">↻ Refresh list</button>
+    </div>
+    <div id="adminMgmtMessage" class="message" style="margin-top:12px"></div>
+    <form id="inviteAdminForm" class="security-form">
+      <div class="three">
+        <div class="field" style="grid-column:span 2"><label for="inviteEmail">NEW ADMIN EMAIL</label><input id="inviteEmail" type="email" required placeholder="teacher@example.com"></div>
+        <div class="field"><label for="inviteRole">ROLE</label><select id="inviteRole"><option value="admin">Admin</option><option value="super_admin">Super Admin</option></select></div>
+      </div>
+      <div class="actions"><button class="btn" id="inviteAdminBtn" type="submit">Send invite</button></div>
+    </form>
+    <div style="overflow-x:auto">
+      <table class="admin-mgmt-table">
+        <thead><tr><th>Email</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="adminUsersTbody"><tr><td colspan="4" class="empty">Loading…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
   <section id="directPasswordBox" class="security-card hidden">
     <div class="security-head">
       <div>
@@ -151,39 +185,64 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(22,169,158,.10),transpa
   </section>
 
   
-    <div class="footer">Signed in as <span id="adminEmail"></span> · Single administrator access</div>
+    <div class="footer">Signed in as <span id="adminEmail"></span> · Role: <strong id="adminRoleBadge">admin</strong></div>
 </div>
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const SUPABASE_URL='https://ajtwzneownifivayavfm.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_s2ttLWt0LiyuKGecvBWtoA_I0QRNqma';
-const PRIMARY_ADMIN_EMAIL='mdnayonrahman641@gmail.com';
 const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const $=id=>document.getElementById(id);
+let currentAdminProfile=null;
 function message(id,text,type='success'){const el=$(id);el.textContent=text;el.className='message show '+type;}
 function clearMessage(id){const el=$(id);el.textContent='';el.className='message';}
 function showAuth(){
+  currentAdminProfile=null;
   $('authView').classList.remove('hidden');
   $('dashboard').classList.add('hidden');
+  $('manageAdminsBox')?.classList.add('hidden');
 }
 
-function showDashboard(user){
+async function fetchAdminProfile(userId){
+  const {data,error}=await supabase
+    .from('admin_users')
+    .select('user_id,email,role,is_active')
+    .eq('user_id',userId)
+    .maybeSingle();
+  if(error)throw error;
+  return data;
+}
+
+function showDashboard(user,profile){
+  currentAdminProfile=profile;
   $('authView').classList.add('hidden');
   $('dashboard').classList.remove('hidden');
   $('adminEmail').textContent=user.email||'';
+  $('adminRoleBadge').textContent=profile.role==='super_admin'?'Super Admin':'Admin';
+  if(profile.role==='super_admin'){
+    $('manageAdminsBox')?.classList.remove('hidden');
+    loadAdminUsers();
+  }else{
+    $('manageAdminsBox')?.classList.add('hidden');
+  }
   loadNotices();
 }
 
 async function activateSession(session){
   if(!session){showAuth();return;}
-  const email=String(session.user.email||'').trim().toLowerCase();
-  if(email!==PRIMARY_ADMIN_EMAIL){
-    await supabase.auth.signOut();
+  try{
+    const profile=await fetchAdminProfile(session.user.id);
+    if(!profile || !profile.is_active){
+      await supabase.auth.signOut();
+      showAuth();
+      message('authMessage','This account is not an active institute administrator.','error');
+      return;
+    }
+    showDashboard(session.user,profile);
+  }catch(err){
     showAuth();
-    message('authMessage','This Gmail account is not authorized to access the institute administrator portal.','error');
-    return;
+    message('authMessage',err.message||'Unable to verify administrator role.','error');
   }
-  showDashboard(session.user);
 }
 
 const {data:{session}}=await supabase.auth.getSession();
@@ -218,7 +277,7 @@ $('loginForm').addEventListener('submit',async e=>{
   btn.textContent='Signing in…';
   try{
     const email=$('email').value.trim().toLowerCase();
-    if(email!==PRIMARY_ADMIN_EMAIL)throw new Error('This Gmail account is not authorized to access the institute administrator portal.');
+    if(!email)throw new Error('Enter your administrator email address.');
     const {data,error}=await supabase.auth.signInWithPassword({email,password:$('password').value});
     if(error)throw error;
     await activateSession(data.session);
@@ -234,7 +293,7 @@ $('resetBtn').addEventListener('click',async()=>{
   clearMessage('authMessage');
   try{
     const email=$('email').value.trim().toLowerCase();
-    if(email!==PRIMARY_ADMIN_EMAIL)throw new Error('Enter the authorized administrator Gmail address.');
+    if(!email)throw new Error('Enter your administrator email address.');
     const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
     if(error)throw error;
     message('authMessage','Password setup link sent. Check your Gmail inbox and open the link on this website.');
@@ -381,6 +440,88 @@ checkSavedDraft();
 updateLivePreview();
 
 $('noticeList').addEventListener('click',async e=>{const b=e.target.closest('button[data-action]');if(!b)return;const id=b.dataset.id,action=b.dataset.action;const {data:n,error}=await supabase.from('notices').select('*').eq('id',id).single();if(error){message('listMessage',error.message,'error');return;}if(action==='edit'){$('noticeId').value=n.id;$('title').value=n.title;$('body').value=n.body||'';$('category').value=n.category||'General';$('noticeDate').value=n.notice_date;$('expiresAt').value=n.expires_at||'';$('existingAttachment').value=n.attachment_path||'';previousAttachment=n.attachment_path||null;renderAttachmentPreview(previousAttachment);$('cancelEditBtn').classList.remove('hidden');$('published').checked=n.is_published;$('pinned').checked=n.is_pinned;$('formHeading').textContent='Edit notice';$('saveBtn').textContent='Update notice';updateLivePreview();window.scrollTo({top:0,behavior:'smooth'});}if(action==='pin'){const {error:pinErr}=await supabase.from('notices').update({is_pinned:!n.is_pinned}).eq('id',id);if(pinErr)message('listMessage',pinErr.message,'error');else{message('listMessage',n.is_pinned?'Notice unpinned.':'Notice pinned.');loadNotices();}}if(action==='toggle'){const {error:upErr}=await supabase.from('notices').update({is_published:!n.is_published}).eq('id',id);if(upErr)message('listMessage',upErr.message,'error');else{message('listMessage',n.is_published?'Notice unpublished.':'Notice published.');loadNotices();}}if(action==='delete'){if(!confirm('Delete this notice permanently?'))return;const {error:delErr}=await supabase.from('notices').delete().eq('id',id);if(delErr)message('listMessage',delErr.message,'error');else{if(n.attachment_path)await supabase.storage.from('notice-files').remove([n.attachment_path]);message('listMessage','Notice deleted.');loadNotices();}}});
-$('noticeForm').addEventListener('submit',async e=>{e.preventDefault();clearMessage('formMessage');const btn=$('saveBtn');btn.disabled=true;const originalLabel=btn.textContent;btn.textContent='Saving…';let uploadedPath=null;try{const {data:{user}}=await supabase.auth.getUser();if(!user)throw new Error('Your session expired. Please sign in again.');const id=$('noticeId').value;let attachment=$('existingAttachment').value||null;const file=$('pdf').files[0];if(file){if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf'))throw new Error('Please choose a PDF file.');if(file.size>20*1024*1024)throw new Error('PDF must be 20 MB or smaller.');const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');uploadedPath=`${Date.now()}-${crypto.randomUUID()}-${safe}`;const {error:upErr}=await supabase.storage.from('notice-files').upload(uploadedPath,file,{contentType:'application/pdf',upsert:false});if(upErr)throw upErr;attachment=uploadedPath;}const payload={title:$('title').value.trim(),body:$('body').value.trim(),category:$('category').value,notice_date:$('noticeDate').value,expires_at:$('expiresAt').value||null,attachment_path:attachment,is_published:$('published').checked,is_pinned:$('pinned').checked,created_by:user.id,updated_at:new Date().toISOString()};if(!payload.title)throw new Error('Notice title is required.');const result=id?await supabase.from('notices').update(payload).eq('id',id):await supabase.from('notices').insert(payload);if(result.error)throw result.error;if(previousAttachment&&previousAttachment!==attachment){const {error:removeErr}=await supabase.storage.from('notice-files').remove([previousAttachment]);if(removeErr)message('formMessage','Notice saved, but the previous PDF could not be removed from storage: '+removeErr.message,'error');}if(!id){localStorage.removeItem(DRAFT_KEY);$('restoreDraftBtn')?.classList.add('hidden');$('localDraftStatus').textContent='Local auto-draft ready';}updateLivePreview();resetForm();message('formMessage',id?'Notice updated successfully.':'Notice saved successfully.');await loadNotices();}catch(err){if(uploadedPath)await supabase.storage.from('notice-files').remove([uploadedPath]);message('formMessage',err.message||'Unable to save notice.','error');}finally{btn.disabled=false;btn.textContent=$('noticeId').value?'Update notice':originalLabel;}});
+$('noticeForm').addEventListener('submit',async e=>{e.preventDefault();clearMessage('formMessage');const btn=$('saveBtn');btn.disabled=true;const originalLabel=btn.textContent;btn.textContent='Saving…';let uploadedPath=null;try{const {data:{user}}=await supabase.auth.getUser();if(!user)throw new Error('Your session expired. Please sign in again.');const id=$('noticeId').value;let attachment=$('existingAttachment').value||null;const file=$('pdf').files[0];if(file){if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf'))throw new Error('Please choose a PDF file.');if(file.size>20*1024*1024)throw new Error('PDF must be 20 MB or smaller.');const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');uploadedPath=`${Date.now()}-${crypto.randomUUID()}-${safe}`;const {error:upErr}=await supabase.storage.from('notice-files').upload(uploadedPath,file,{contentType:'application/pdf',upsert:false});if(upErr)throw upErr;attachment=uploadedPath;}const payload={title:$('title').value.trim(),body:$('body').value.trim(),category:$('category').value,notice_date:$('noticeDate').value,expires_at:$('expiresAt').value||null,attachment_path:attachment,is_published:$('published').checked,is_pinned:$('pinned').checked,created_by:user.id,updated_by:user.id,updated_at:new Date().toISOString()};if(!payload.title)throw new Error('Notice title is required.');const result=id?await supabase.from('notices').update(payload).eq('id',id):await supabase.from('notices').insert(payload);if(result.error)throw result.error;if(previousAttachment&&previousAttachment!==attachment){const {error:removeErr}=await supabase.storage.from('notice-files').remove([previousAttachment]);if(removeErr)message('formMessage','Notice saved, but the previous PDF could not be removed from storage: '+removeErr.message,'error');}if(!id){localStorage.removeItem(DRAFT_KEY);$('restoreDraftBtn')?.classList.add('hidden');$('localDraftStatus').textContent='Local auto-draft ready';}updateLivePreview();resetForm();message('formMessage',id?'Notice updated successfully.':'Notice saved successfully.');await loadNotices();}catch(err){if(uploadedPath)await supabase.storage.from('notice-files').remove([uploadedPath]);message('formMessage',err.message||'Unable to save notice.','error');}finally{btn.disabled=false;btn.textContent=$('noticeId').value?'Update notice':originalLabel;}});
+
+async function loadAdminUsers(){
+  const tbody=$('adminUsersTbody');
+  if(!tbody)return;
+  tbody.innerHTML='<tr><td colspan="4" class="empty">Loading administrators…</td></tr>';
+  const {data,error}=await supabase.from('admin_users').select('user_id,email,role,is_active,created_at').order('created_at',{ascending:true});
+  if(error){message('adminMgmtMessage',error.message,'error');tbody.innerHTML='<tr><td colspan="4" class="empty">Could not load list.</td></tr>';return;}
+  const rows=data||[];
+  if(!rows.length){tbody.innerHTML='<tr><td colspan="4" class="empty">No administrators found.</td></tr>';return;}
+  tbody.innerHTML=rows.map(r=>{
+    const isSelf=currentAdminProfile && r.user_id===currentAdminProfile.user_id;
+    const roleLabel=r.role==='super_admin'?'<span class="role-pill super">Super Admin</span>':'<span class="role-pill">Admin</span>';
+    const statusLabel=r.is_active?'<span class="role-pill">Active</span>':'<span class="role-pill off">Disabled</span>';
+    return `<tr>
+      <td>${escapeText(r.email)}</td>
+      <td>${roleLabel}</td>
+      <td>${statusLabel}</td>
+      <td>
+        <div class="actions" style="margin-top:0">
+          <button type="button" class="btn secondary" data-adm-role="${r.user_id}" data-next-role="${r.role==='super_admin'?'admin':'super_admin'}" ${isSelf?'disabled':''}>${r.role==='super_admin'?'Make Admin':'Make Super'}</button>
+          <button type="button" class="btn ${r.is_active?'danger':'secondary'}" data-adm-toggle="${r.user_id}" data-next-active="${r.is_active?'false':'true'}" ${isSelf?'disabled':''}>${r.is_active?'Disable':'Enable'}</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+$('reloadAdminsBtn')?.addEventListener('click',loadAdminUsers);
+
+$('inviteAdminForm')?.addEventListener('submit',async e=>{
+  e.preventDefault();
+  clearMessage('adminMgmtMessage');
+  const btn=$('inviteAdminBtn');
+  btn.disabled=true;
+  btn.textContent='Sending…';
+  try{
+    const {data:{session}}=await supabase.auth.getSession();
+    if(!session)throw new Error('Session expired.');
+    const res=await fetch(`${SUPABASE_URL}/functions/v1/invite-admin`,{
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        'Authorization':`Bearer ${session.access_token}`,
+        'apikey':SUPABASE_PUBLISHABLE_KEY
+      },
+      body:JSON.stringify({
+        email:$('inviteEmail').value.trim().toLowerCase(),
+        role:$('inviteRole').value,
+        redirectTo:location.origin+location.pathname
+      })
+    });
+    const out=await res.json().catch(()=>({}));
+    if(!res.ok)throw new Error(out.error||'Failed to invite administrator.');
+    $('inviteAdminForm').reset();
+    message('adminMgmtMessage',`Invitation sent to ${out.email} (${out.role}).`);
+    await loadAdminUsers();
+  }catch(err){
+    message('adminMgmtMessage',err.message,'error');
+  }finally{
+    btn.disabled=false;
+    btn.textContent='Send invite';
+  }
+});
+
+$('adminUsersTbody')?.addEventListener('click',async e=>{
+  clearMessage('adminMgmtMessage');
+  const roleBtn=e.target.closest('button[data-adm-role]');
+  if(roleBtn){
+    const {error}=await supabase.from('admin_users').update({role:roleBtn.dataset.nextRole}).eq('user_id',roleBtn.dataset.admRole);
+    if(error)message('adminMgmtMessage',error.message,'error');
+    else{message('adminMgmtMessage','Administrator role updated.');await loadAdminUsers();}
+    return;
+  }
+  const toggleBtn=e.target.closest('button[data-adm-toggle]');
+  if(toggleBtn){
+    const nextActive=toggleBtn.dataset.nextActive==='true';
+    const {error}=await supabase.from('admin_users').update({is_active:nextActive}).eq('user_id',toggleBtn.dataset.admToggle);
+    if(error)message('adminMgmtMessage',error.message,'error');
+    else{message('adminMgmtMessage',nextActive?'Administrator enabled.':'Administrator disabled.');await loadAdminUsers();}
+  }
+});
+
 </script>
 </body></html>
