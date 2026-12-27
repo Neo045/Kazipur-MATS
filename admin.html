@@ -95,6 +95,29 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(22,169,158,.10),transpa
 .role-pill.super{background:#fff3da;color:#8a5d12}
 .role-pill.off{background:#fff0ef;color:#b94141}
 
+
+/* Premium Admin Management UI */
+.admin-mgmt-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.adm-mini-stat{background:#f7fbf9;border:1px solid #e0ebe7;border-radius:10px;padding:11px 13px}
+.adm-mini-stat small{display:block;font:800 9px Manrope;letter-spacing:.07em;text-transform:uppercase;color:#627b82}
+.adm-mini-stat strong{display:block;font:800 20px Manrope;color:#061b25;margin-top:2px}
+.adm-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0 12px}
+.adm-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:12px}
+.adm-card{border:1px solid #dce8e4;border-radius:12px;padding:14px 15px;background:linear-gradient(155deg,#fff,#f9fcfa);display:flex;flex-direction:column;gap:12px;transition:border-color .18s,box-shadow .18s}
+.adm-card:hover{border-color:#b8d6cc;box-shadow:0 8px 22px rgba(6,27,37,.06)}
+.adm-card.self{border-color:#b5d7cd;background:linear-gradient(155deg,#ffffff,#f1faf6)}
+.adm-card.disabled{opacity:.82;background:#fbfbfa}
+.adm-card-top{display:flex;align-items:center;gap:12px;min-width:0}
+.adm-avatar{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font:800 15px Manrope;color:#b7f0e2;background:linear-gradient(135deg,#0d4a56,#061b25);flex:none;text-transform:uppercase;box-shadow:0 5px 12px rgba(6,27,37,.14)}
+.adm-card.self .adm-avatar{background:linear-gradient(135deg,#087f78,#063b42)}
+.adm-info{min-width:0;flex:1}
+.adm-email{font:700 12.5px Manrope;color:#061b25;overflow-wrap:anywhere;line-height:1.35}
+.adm-badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.role-pill.you{background:#e7eefc;color:#274c8e}
+.adm-card-actions{display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid #e7f0ed}
+.adm-card-actions .btn{flex:1;min-width:110px;padding:8px 11px;font-size:10.5px}
+.adm-self-note{font-size:10px;color:#6f858a;font-weight:600;align-self:center}
+@media(max-width:520px){.admin-mgmt-stats{gap:7px}.adm-mini-stat{padding:10px}.adm-mini-stat strong{font-size:18px}.adm-cards{grid-template-columns:1fr}}
 </style></head>
 <body>
 <div id="authView" class="auth-wrap">
@@ -158,12 +181,20 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(22,169,158,.10),transpa
       </div>
       <div class="actions"><button class="btn" id="inviteAdminBtn" type="submit">Send invite</button></div>
     </form>
-    <div style="overflow-x:auto">
-      <table class="admin-mgmt-table">
-        <thead><tr><th>Email</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
-        <tbody id="adminUsersTbody"><tr><td colspan="4" class="empty">Loading…</td></tr></tbody>
-      </table>
+    <div class="admin-mgmt-stats">
+      <div class="adm-mini-stat"><small>Total Admins</small><strong id="admTotalStat">0</strong></div>
+      <div class="adm-mini-stat"><small>Super Admins</small><strong id="admSuperStat">0</strong></div>
+      <div class="adm-mini-stat"><small>Active</small><strong id="admActiveStat">0</strong></div>
     </div>
+    <div class="adm-toolbar">
+      <input type="search" id="admUserSearch" class="admin-search" placeholder="Search admin email…">
+      <button type="button" class="admin-chip active" data-adm-ufilter="all">All</button>
+      <button type="button" class="admin-chip" data-adm-ufilter="super_admin">Super</button>
+      <button type="button" class="admin-chip" data-adm-ufilter="admin">Admin</button>
+      <button type="button" class="admin-chip" data-adm-ufilter="active">Active</button>
+      <button type="button" class="admin-chip" data-adm-ufilter="disabled">Disabled</button>
+    </div>
+    <div id="adminUsersGrid" class="adm-cards"><div class="empty">Loading administrators…</div></div>
   </section>
 
   <section id="directPasswordBox" class="security-card hidden">
@@ -469,31 +500,68 @@ $('noticeList').addEventListener('click',async e=>{const b=e.target.closest('but
   editingCreatedBy=n.created_by||null;renderAttachmentPreview(previousAttachment);$('cancelEditBtn').classList.remove('hidden');$('published').checked=n.is_published;$('pinned').checked=n.is_pinned;$('formHeading').textContent='Edit notice';$('saveBtn').textContent='Update notice';updateLivePreview();window.scrollTo({top:0,behavior:'smooth'});}if(action==='pin'){const {data:{user:u}}=await supabase.auth.getUser();const {error:pinErr}=await supabase.from('notices').update({is_pinned:!n.is_pinned,updated_by:u?.id||null,updated_at:new Date().toISOString()}).eq('id',id);if(pinErr)message('listMessage',pinErr.message,'error');else{message('listMessage',n.is_pinned?'Notice unpinned.':'Notice pinned.');loadNotices();}}if(action==='toggle'){const {data:{user:u}}=await supabase.auth.getUser();const {error:upErr}=await supabase.from('notices').update({is_published:!n.is_published,updated_by:u?.id||null,updated_at:new Date().toISOString()}).eq('id',id);if(upErr)message('listMessage',upErr.message,'error');else{message('listMessage',n.is_published?'Notice unpublished.':'Notice published.');loadNotices();}}if(action==='delete'){if(!confirm('Delete this notice permanently?'))return;const {error:delErr}=await supabase.from('notices').delete().eq('id',id);if(delErr)message('listMessage',delErr.message,'error');else{if(n.attachment_path)await supabase.storage.from('notice-files').remove([n.attachment_path]);message('listMessage','Notice deleted.');loadNotices();}}});
 $('noticeForm').addEventListener('submit',async e=>{e.preventDefault();clearMessage('formMessage');const btn=$('saveBtn');btn.disabled=true;const originalLabel=btn.textContent;btn.textContent='Saving…';let uploadedPath=null;try{const {data:{user}}=await supabase.auth.getUser();if(!user)throw new Error('Your session expired. Please sign in again.');const id=$('noticeId').value;let attachment=$('existingAttachment').value||null;const file=$('pdf').files[0];if(file){if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf'))throw new Error('Please choose a PDF file.');if(file.size>20*1024*1024)throw new Error('PDF must be 20 MB or smaller.');const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');uploadedPath=`${Date.now()}-${crypto.randomUUID()}-${safe}`;const {error:upErr}=await supabase.storage.from('notice-files').upload(uploadedPath,file,{contentType:'application/pdf',upsert:false});if(upErr)throw upErr;attachment=uploadedPath;}const payload={title:$('title').value.trim(),body:$('body').value.trim(),category:$('category').value,notice_date:$('noticeDate').value,expires_at:$('expiresAt').value||null,attachment_path:attachment,is_published:$('published').checked,is_pinned:$('pinned').checked,updated_by:user.id,updated_at:new Date().toISOString()};if(!id)payload.created_by=user.id;if(!payload.title)throw new Error('Notice title is required.');const result=id?await supabase.from('notices').update(payload).eq('id',id):await supabase.from('notices').insert(payload);if(result.error)throw result.error;if(previousAttachment&&previousAttachment!==attachment){const {error:removeErr}=await supabase.storage.from('notice-files').remove([previousAttachment]);if(removeErr)message('formMessage','Notice saved, but the previous PDF could not be removed from storage: '+removeErr.message,'error');}if(!id){localStorage.removeItem(DRAFT_KEY);$('restoreDraftBtn')?.classList.add('hidden');$('localDraftStatus').textContent='Local auto-draft ready';}updateLivePreview();resetForm();message('formMessage',id?'Notice updated successfully.':'Notice saved successfully.');await loadNotices();}catch(err){if(uploadedPath)await supabase.storage.from('notice-files').remove([uploadedPath]);message('formMessage',err.message||'Unable to save notice.','error');}finally{btn.disabled=false;btn.textContent=$('noticeId').value?'Update notice':originalLabel;}});
 
-async function loadAdminUsers(){
-  const tbody=$('adminUsersTbody');
-  if(!tbody)return;
-  tbody.innerHTML='<tr><td colspan="4" class="empty">Loading administrators…</td></tr>';
-  const {data,error}=await supabase.from('admin_users').select('user_id,email,role,is_active,created_at').order('created_at',{ascending:true});
-  if(error){message('adminMgmtMessage',error.message,'error');tbody.innerHTML='<tr><td colspan="4" class="empty">Could not load list.</td></tr>';return;}
-  const rows=data||[];
-  if(!rows.length){tbody.innerHTML='<tr><td colspan="4" class="empty">No administrators found.</td></tr>';return;}
-  tbody.innerHTML=rows.map(r=>{
+let allAdminUsers=[];
+let admUserFilter='all';
+
+function renderAdminUsers(){
+  const grid=$('adminUsersGrid');
+  if(!grid)return;
+  const q=($('admUserSearch')?.value||'').trim().toLowerCase();
+  const filtered=allAdminUsers.filter(r=>{
+    const matchFilter=
+      admUserFilter==='all' ||
+      (admUserFilter==='super_admin' && r.role==='super_admin') ||
+      (admUserFilter==='admin' && r.role!=='super_admin') ||
+      (admUserFilter==='active' && r.is_active) ||
+      (admUserFilter==='disabled' && !r.is_active);
+    const matchSearch=!q || (r.email||'').toLowerCase().includes(q);
+    return matchFilter && matchSearch;
+  });
+  if(!filtered.length){grid.innerHTML='<div class="empty">No matching administrators found.</div>';return;}
+  grid.innerHTML=filtered.map(r=>{
     const isSelf=currentAdminProfile && r.user_id===currentAdminProfile.user_id;
+    const initial=(r.email||'A').trim().charAt(0).toUpperCase();
     const roleLabel=r.role==='super_admin'?'<span class="role-pill super">Super Admin</span>':'<span class="role-pill">Admin</span>';
     const statusLabel=r.is_active?'<span class="role-pill">Active</span>':'<span class="role-pill off">Disabled</span>';
-    return `<tr>
-      <td>${escapeText(r.email)}</td>
-      <td>${roleLabel}</td>
-      <td>${statusLabel}</td>
-      <td>
-        <div class="actions" style="margin-top:0">
-          <button type="button" class="btn secondary" data-adm-role="${r.user_id}" data-next-role="${r.role==='super_admin'?'admin':'super_admin'}" ${isSelf?'disabled':''}>${r.role==='super_admin'?'Make Admin':'Make Super'}</button>
-          <button type="button" class="btn ${r.is_active?'danger':'secondary'}" data-adm-toggle="${r.user_id}" data-next-active="${r.is_active?'false':'true'}" ${isSelf?'disabled':''}>${r.is_active?'Disable':'Enable'}</button>
+    const youBadge=isSelf?'<span class="role-pill you">You</span>':'';
+    const actionsHtml=isSelf
+      ? '<span class="adm-self-note">Your current Super Admin session</span>'
+      : `<button type="button" class="btn secondary" data-adm-role="${r.user_id}" data-next-role="${r.role==='super_admin'?'admin':'super_admin'}">${r.role==='super_admin'?'Make Admin':'Make Super'}</button>
+         <button type="button" class="btn ${r.is_active?'danger':'secondary'}" data-adm-toggle="${r.user_id}" data-next-active="${r.is_active?'false':'true'}">${r.is_active?'Disable':'Enable'}</button>`;
+    return `<div class="adm-card ${isSelf?'self':''} ${r.is_active?'':'disabled'}">
+      <div class="adm-card-top">
+        <div class="adm-avatar">${escapeText(initial)}</div>
+        <div class="adm-info">
+          <div class="adm-email">${escapeText(r.email)}</div>
+          <div class="adm-badges">${roleLabel}${statusLabel}${youBadge}</div>
         </div>
-      </td>
-    </tr>`;
+      </div>
+      <div class="adm-card-actions">${actionsHtml}</div>
+    </div>`;
   }).join('');
 }
+
+async function loadAdminUsers(){
+  const grid=$('adminUsersGrid');
+  if(!grid)return;
+  grid.innerHTML='<div class="empty">Loading administrators…</div>';
+  const {data,error}=await supabase.from('admin_users').select('user_id,email,role,is_active,created_at').order('created_at',{ascending:true});
+  if(error){message('adminMgmtMessage',error.message,'error');grid.innerHTML='<div class="empty">Could not load list.</div>';return;}
+  allAdminUsers=data||[];
+  if($('admTotalStat'))$('admTotalStat').textContent=allAdminUsers.length;
+  if($('admSuperStat'))$('admSuperStat').textContent=allAdminUsers.filter(x=>x.role==='super_admin').length;
+  if($('admActiveStat'))$('admActiveStat').textContent=allAdminUsers.filter(x=>x.is_active).length;
+  if(!allAdminUsers.length){grid.innerHTML='<div class="empty">No administrators found.</div>';return;}
+  renderAdminUsers();
+}
+
+$('admUserSearch')?.addEventListener('input',renderAdminUsers);
+document.querySelectorAll('[data-adm-ufilter]').forEach(chip=>chip.addEventListener('click',()=>{
+  document.querySelectorAll('[data-adm-ufilter]').forEach(c=>c.classList.remove('active'));
+  chip.classList.add('active');
+  admUserFilter=chip.dataset.admUfilter;
+  renderAdminUsers();
+}));
 
 $('reloadAdminsBtn')?.addEventListener('click',loadAdminUsers);
 
@@ -532,7 +600,7 @@ $('inviteAdminForm')?.addEventListener('submit',async e=>{
   }
 });
 
-$('adminUsersTbody')?.addEventListener('click',async e=>{
+$('adminUsersGrid')?.addEventListener('click',async e=>{
   clearMessage('adminMgmtMessage');
   const roleBtn=e.target.closest('button[data-adm-role]');
   if(roleBtn){
