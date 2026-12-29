@@ -7,51 +7,310 @@
 <title>ঘুরে দেখুন Kazipur MATS | World Gallery</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#04131a;--card:#092430;--ink:#eef7f5;--muted:#9ab4bb;--mint:#a3ebd9;--gold:#dfb96d;--line:rgba(163,235,217,.18)}
+  :root{
+    --bg:#04131a;
+    --bg-2:#071c26;
+    --card:#092430;
+    --ink:#eef7f5;
+    --muted:#9ab4bb;
+    --mint:#a3ebd9;
+    --mint-2:#5fd4be;
+    --gold:#dfb96d;
+    --line:rgba(163,235,217,.16);
+    --line-strong:rgba(163,235,217,.38);
+    --glass:rgba(8,30,40,.68);
+  }
   *{box-sizing:border-box}
-  body{margin:0;background:radial-gradient(ellipse 80% 50% at 20% 0%,rgba(18,168,158,.20),transparent 60%),radial-gradient(circle at 88% 12%,rgba(223,185,109,.12),transparent 42%),var(--bg);color:var(--ink);font-family:"Hind Siliguri","DM Sans",sans-serif;min-height:100vh}
-  .wrap{width:min(1220px,calc(100% - 32px));margin:auto;padding:22px 0 64px}
-  .top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 20px;border-radius:16px;background:rgba(9,36,48,.78);backdrop-filter:blur(14px);border:1px solid var(--line);margin-bottom:22px}
-  .brand h1{margin:0;font:700 clamp(20px,3vw,30px) "Hind Siliguri",Manrope,sans-serif;color:#fff}
-  .brand p{margin:4px 0 0;color:var(--muted);font-size:12.5px}
-  .top-actions{display:flex;gap:8px;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--mint);font:700 12px Manrope;text-decoration:none;transition:.2s}
-  .btn:hover{background:rgba(163,235,217,.14);transform:translateY(-1px)}
-  .btn.primary{background:linear-gradient(135deg,var(--mint),#74d8c3);color:#04131a;border-color:transparent}
-  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:20px}
-  .filters{display:flex;gap:8px;flex-wrap:wrap}
-  .chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:700 11.5px Manrope;cursor:pointer;transition:.2s}
-  .chip:hover{border-color:var(--mint);color:var(--mint)}
-  .chip.active{background:var(--mint);color:#04131a;border-color:transparent}
-  .search{min-width:220px;flex:1;max-width:300px;padding:9px 13px;border-radius:10px;border:1px solid var(--line);background:rgba(3,16,22,.82);color:#fff;font:inherit;font-size:12.5px;outline:none}
-  .search:focus{border-color:var(--mint)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:14px}
-  .card{position:relative;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);aspect-ratio:4/3;cursor:zoom-in;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
-  .card:hover{transform:translateY(-3px);border-color:rgba(163,235,217,.5);box-shadow:0 18px 40px rgba(0,0,0,.4)}
-  .card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease}
-  .card:hover img{transform:scale(1.05)}
-  .meta{position:absolute;inset:auto 0 0;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(3,14,20,.94));pointer-events:none}
-  .meta .cat{display:inline-block;font:800 9px Manrope;letter-spacing:.08em;text-transform:uppercase;color:#04131a;background:var(--mint);padding:3px 7px;border-radius:99px;margin-bottom:6px}
-  .meta b{display:block;font:700 14px Manrope;color:#fff;line-height:1.35}
-  .meta small{display:block;color:#c0d4d8;font-size:11px;margin-top:3px;line-height:1.4}
-  .empty{grid-column:1/-1;text-align:center;padding:42px 20px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:13px}
-  .lightbox{position:fixed;inset:0;background:rgba(2,12,18,.94);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:20px;z-index:99}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    color:var(--ink);
+    font-family:"Hind Siliguri","DM Sans",sans-serif;
+    min-height:100vh;
+    background:
+      radial-gradient(ellipse 75% 45% at 12% -5%, rgba(28,186,168,.24), transparent 62%),
+      radial-gradient(circle at 90% 8%, rgba(223,185,109,.16), transparent 40%),
+      radial-gradient(circle at 50% 100%, rgba(16,110,120,.18), transparent 55%),
+      var(--bg);
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:
+      linear-gradient(to right, rgba(163,235,217,.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(163,235,217,.035) 1px, transparent 1px);
+    background-size:44px 44px;
+    mask-image:radial-gradient(ellipse 80% 70% at 50% 20%, #000 35%, transparent 100%);
+  }
+
+  .wrap{position:relative;z-index:1;width:min(1260px,calc(100% - 32px));margin:auto;padding:24px 0 80px}
+
+  /* Top Bar */
+  .top{
+    display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+    padding:18px 22px;border-radius:20px;
+    background:linear-gradient(135deg, rgba(11,42,56,.82), rgba(6,24,33,.78));
+    backdrop-filter:blur(18px);
+    border:1px solid var(--line);
+    box-shadow:0 24px 60px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08);
+    margin-bottom:16px;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:7px;
+    font:700 10.5px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:6px;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint);animation:pulse 2.2s infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+  .brand h1{
+    margin:0;font:700 clamp(22px,3.4vw,34px)/1.15 "Hind Siliguri",Manrope,sans-serif;
+    background:linear-gradient(120deg,#ffffff 25%, var(--mint) 78%, var(--gold) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .brand p{margin:6px 0 0;color:var(--muted);font-size:13px}
+
+  .top-actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:7px;padding:10px 15px;border-radius:12px;
+    background:rgba(255,255,255,.06);border:1px solid var(--line);
+    color:var(--mint);font:700 12px Manrope,sans-serif;text-decoration:none;cursor:pointer;
+    transition:transform .22s ease, background .22s ease, border-color .22s ease;
+  }
+  .btn:hover{background:rgba(163,235,217,.14);border-color:var(--line-strong);transform:translateY(-2px)}
+  .btn.primary{
+    background:linear-gradient(135deg,var(--mint),var(--mint-2));
+    color:#04131a;border-color:transparent;box-shadow:0 10px 26px rgba(116,216,195,.25);
+  }
+  .btn.gold{
+    background:linear-gradient(135deg,rgba(223,185,109,.22),rgba(223,185,109,.08));
+    border-color:rgba(223,185,109,.45);color:#f9e6b8;
+  }
+
+  /* Stats Strip */
+  .stats{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px;
+  }
+  .stat{
+    padding:13px 16px;border-radius:15px;
+    background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--line);
+    display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  }
+  .stat span{color:var(--muted);font-size:12.5px}
+  .stat strong{font:800 19px Manrope,sans-serif;color:#fff}
+  .stat strong.gold{color:var(--gold)}
+
+  .notice-banner{
+    display:none;margin-bottom:16px;padding:12px 16px;border-radius:13px;
+    border:1px solid rgba(223,185,109,.38);background:rgba(223,185,109,.12);
+    color:#f6e3b5;font-size:13px;
+  }
+  .notice-banner.show{display:block}
+
+  /* Spotlight Film-Strip */
+  .filmstrip-wrap{
+    margin-bottom:18px;padding:14px 16px;border-radius:18px;
+    background:linear-gradient(180deg, rgba(9,36,48,.72), rgba(5,20,28,.78));
+    border:1px solid var(--line);
+  }
+  .filmstrip-head{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin-bottom:10px;
+  }
+  .filmstrip-head span{
+    font:700 11px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--gold);
+  }
+  .filmstrip-head small{color:var(--muted);font-size:12px}
+  .filmstrip{
+    display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;
+    scrollbar-width:thin;scrollbar-color:rgba(163,235,217,.35) transparent;
+  }
+  .reel{
+    position:relative;flex:0 0 148px;aspect-ratio:16/10;border-radius:12px;
+    overflow:hidden;border:1px solid var(--line);background:var(--card);
+    cursor:pointer;transition:transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+  }
+  .reel:hover{
+    transform:translateY(-2px);border-color:var(--mint);
+    box-shadow:0 10px 24px rgba(0,0,0,.4);
+  }
+  .reel img{width:100%;height:100%;object-fit:cover;display:block}
+  .reel::after{
+    content:attr(data-num);
+    position:absolute;left:7px;bottom:6px;
+    padding:2px 6px;border-radius:6px;
+    background:rgba(4,19,26,.82);color:var(--mint);
+    font:800 9.5px Manrope,sans-serif;
+  }
+
+  /* Hint Strip */
+  .hint-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin:0 0 14px;padding:9px 14px;border-radius:12px;
+    background:rgba(163,235,217,.07);border:1px solid var(--line);
+    color:var(--muted);font-size:12.5px;
+  }
+  .hint-bar strong{color:var(--mint);font-weight:700}
+
+  /* Toolbar */
+  .toolbar{
+    display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;
+    margin-bottom:22px;padding:10px 12px;border-radius:16px;
+    background:rgba(5,20,28,.6);border:1px solid var(--line);
+  }
+  .toolbar-right{display:flex;gap:9px;flex-wrap:wrap;align-items:center;flex:1;justify-content:flex-end}
+  .filters{display:flex;gap:7px;flex-wrap:wrap}
+  .chip{
+    padding:8px 15px;border-radius:999px;border:1px solid var(--line);
+    background:rgba(255,255,255,.04);color:var(--ink);
+    font:700 12.5px "Hind Siliguri",Manrope,sans-serif;cursor:pointer;
+    transition:.2s ease;
+  }
+  .chip:hover{border-color:var(--mint);color:var(--mint);transform:translateY(-1px)}
+  .chip.active{
+    background:linear-gradient(135deg,var(--mint),var(--mint-2));
+    color:#04131a;border-color:transparent;box-shadow:0 6px 18px rgba(163,235,217,.22);
+  }
+  .search-wrap{position:relative;min-width:210px;flex:1;max-width:300px}
+  .search{
+    width:100%;padding:10px 14px 10px 36px;border-radius:11px;
+    border:1px solid var(--line);background:rgba(3,15,21,.85);color:#fff;
+    font:inherit;font-size:13px;outline:none;transition:border-color .2s,box-shadow .2s;
+  }
+  .search:focus{border-color:var(--mint);box-shadow:0 0 0 3px rgba(163,235,217,.14)}
+  .search-icon{
+    position:absolute;left:12px;top:50%;transform:translateY(-50%);
+    color:var(--muted);font-size:13px;pointer-events:none;
+  }
+
+  /* Grid + Bento Spotlight */
+  .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:15px}
+  .card{
+    grid-column:span 3;
+    position:relative;border-radius:17px;overflow:hidden;
+    background:var(--card);border:1px solid var(--line);aspect-ratio:4/3;
+    cursor:zoom-in;transform-style:preserve-3d;
+    transition:transform .32s cubic-bezier(.2,.8,.2,1), border-color .28s ease, box-shadow .32s ease;
+    animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .card.featured{grid-column:span 6;aspect-ratio:16/9}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+  .card::before{
+    content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+    background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(163,235,217,.20), transparent 55%);
+    opacity:0;transition:opacity .25s ease;
+  }
+  .card:hover::before{opacity:1}
+  .card:hover{
+    border-color:var(--line-strong);
+    box-shadow:0 24px 54px rgba(0,0,0,.52), 0 0 0 1px rgba(163,235,217,.12);
+  }
+  .card img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    background:linear-gradient(90deg,#092430 25%,#103747 50%,#092430 75%);
+    background-size:200% 100%;
+    transition:transform .55s cubic-bezier(.2,.8,.2,1);
+  }
+  .card:hover img{transform:scale(1.06)}
+
+  .badge-new{
+    position:absolute;top:12px;left:12px;z-index:3;
+    padding:4px 9px;border-radius:999px;
+    background:rgba(4,19,26,.78);backdrop-filter:blur(8px);
+    border:1px solid rgba(223,185,109,.55);color:var(--gold);
+    font:800 9.5px Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;
+  }
+  .zoom-pill{
+    position:absolute;top:12px;right:12px;z-index:3;
+    width:34px;height:34px;border-radius:50%;
+    display:grid;place-items:center;
+    background:rgba(4,19,26,.65);backdrop-filter:blur(8px);
+    border:1px solid var(--line);color:#fff;font-size:14px;
+    opacity:0;transform:scale(.88);transition:.22s ease;
+  }
+  .card:hover .zoom-pill{opacity:1;transform:scale(1)}
+
+  .meta{
+    position:absolute;inset:auto 0 0;z-index:3;
+    padding:44px 16px 14px;
+    background:linear-gradient(transparent, rgba(3,13,19,.95) 68%);
+    pointer-events:none;
+  }
+  .meta .cat{
+    display:inline-block;font:800 10px Manrope,sans-serif;letter-spacing:.08em;
+    text-transform:uppercase;color:#04131a;background:var(--mint);
+    padding:3px 9px;border-radius:99px;margin-bottom:7px;
+  }
+  .meta b{display:block;font:700 15px "Hind Siliguri",Manrope,sans-serif;color:#fff;line-height:1.3}
+  .card.featured .meta b{font-size:19px}
+  .meta small{display:block;color:#c5d8dd;font-size:12px;margin-top:4px;line-height:1.4}
+
+  .empty{
+    grid-column:1/-1;text-align:center;padding:52px 22px;
+    border:1px dashed var(--line);border-radius:18px;color:var(--muted);font-size:14px;
+    background:rgba(9,36,48,.35);
+  }
+
+  /* Lightbox */
+  .lightbox{
+    position:fixed;inset:0;z-index:100;
+    background:rgba(2,11,17,.94);backdrop-filter:blur(16px);
+    display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:24px;
+  }
   .lightbox.open{display:flex}
-  .lightbox img{max-width:94vw;max-height:78vh;border-radius:12px;object-fit:contain;box-shadow:0 24px 70px rgba(0,0,0,.6)}
-  .light-cap{text-align:center;max-width:680px}
-  .light-cap b{display:block;font:700 15px Manrope;color:#fff}
-  .light-cap small{color:var(--muted);font-size:12px}
-  .close{position:fixed;top:18px;right:18px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.1);color:#fff;font-size:22px;cursor:pointer}
-  @media(max-width:600px){
-    .wrap{width:calc(100% - 22px);padding:14px 0 48px}
+  .light-stage{position:relative;max-width:94vw;max-height:76vh;display:flex;align-items:center;justify-content:center}
+  .lightbox img{
+    max-width:92vw;max-height:76vh;border-radius:16px;object-fit:contain;
+    box-shadow:0 28px 80px rgba(0,0,0,.72);border:1px solid var(--line);
+  }
+  .nav-btn{
+    position:fixed;top:50%;transform:translateY(-50%);
+    width:46px;height:46px;border-radius:50%;
+    border:1px solid var(--line);background:rgba(9,36,48,.82);color:#fff;
+    font-size:22px;cursor:pointer;transition:.2s;
+  }
+  .nav-btn:hover{border-color:var(--mint);color:var(--mint);background:rgba(163,235,217,.16)}
+  .prev-btn{left:18px}
+  .next-btn{right:18px}
+  .light-top{
+    position:fixed;top:18px;right:18px;display:flex;gap:8px;align-items:center;
+  }
+  .icon-btn{
+    height:42px;padding:0 14px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(255,255,255,.09);color:#fff;
+    font:700 12px Manrope,sans-serif;cursor:pointer;text-decoration:none;
+    display:inline-flex;align-items:center;gap:6px;transition:.2s;
+  }
+  .icon-btn:hover{border-color:var(--mint);color:var(--mint)}
+  .close{width:42px;padding:0;justify-content:center;font-size:22px}
+  .light-cap{text-align:center;max-width:740px}
+  .light-counter{font:700 11px Manrope,sans-serif;color:var(--gold);letter-spacing:.1em;margin-bottom:4px}
+  .light-cap b{display:block;font:700 17px "Hind Siliguri",Manrope,sans-serif;color:#fff}
+  .light-cap small{color:var(--muted);font-size:13px}
+
+  @media(max-width:1024px){
+    .card{grid-column:span 4}
+    .card.featured{grid-column:span 8}
+  }
+  @media(max-width:700px){
+    .wrap{width:calc(100% - 22px);padding:14px 0 56px}
+    .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .stat{padding:10px 12px;flex-direction:column;gap:2px}
+    .stat strong{font-size:16px}
+    .reel{flex-basis:118px}
+    .toolbar-right{justify-content:stretch}
     .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-    .card{border-radius:11px}
-    .meta{padding:24px 10px 9px}
-    .meta b{font-size:12px}
+    .card, .card.featured{grid-column:span 1;aspect-ratio:4/3;border-radius:13px}
+    .meta{padding:26px 10px 9px}
+    .meta b, .card.featured .meta b{font-size:12.5px}
     .meta small{display:none}
-    .search{max-width:100%}
+    .search-wrap{max-width:100%}
+    .nav-btn{width:38px;height:38px;font-size:18px}
+    .prev-btn{left:8px}.next-btn{right:8px}
   }
 </style>
 </head>
@@ -59,62 +318,272 @@
 <div class="wrap">
   <header class="top">
     <div class="brand">
+      <div class="eyebrow"><span class="dot"></span> Sirajganj · Visual Archive</div>
       <h1>ঘুরে দেখুন Kazipur MATS</h1>
-      <p>সরকারি মেডিকেল ইনস্টিটিউট কাজিপুর · ক্যাম্পাস ও কমিউনিটির ছবির World</p>
+      <p>সরকারি মেডিকেল ইনস্টিটিউট কাজিপুর · ক্যাম্পাস, একাডেমিক ও কমিউনিটির ছবির World</p>
     </div>
     <div class="top-actions">
       <a class="btn primary" href="./index.html">← মূল সাইটে ফিরুন</a>
-      <a class="btn" href="./admin.html">Admin</a>
+      <a class="btn" href="./admin.html">Admin Panel</a>
     </div>
   </header>
+
+  <section class="stats" aria-label="গ্যালারি সারসংক্ষেপ">
+    <div class="stat"><span>মোট ছবি</span><strong id="statTotal">0</strong></div>
+    <div class="stat"><span>ক্যাটাগরি</span><strong id="statCats">0</strong></div>
+    <div class="stat"><span>লাইভ সিঙ্ক</span><strong class="gold" id="statSync">Checking…</strong></div>
+  </section>
+
+  <div class="notice-banner" id="noticeBanner"></div>
+
+  <section class="filmstrip-wrap" aria-label="স্পটলাইট ফিল্ম-স্ট্রিপ">
+    <div class="filmstrip-head">
+      <span>Spotlight Film-Strip</span>
+      <small>যেকোনো ফ্রেমে ক্লিক করে ফুল-স্ক্রিনে দেখুন</small>
+    </div>
+    <div class="filmstrip" id="filmstrip"></div>
+  </section>
+
+  <div class="hint-bar">
+    <span><strong>⤢ টিপস:</strong> যেকোনো ছবিতে ট্যাপ করলে ফুল ভিউ খুলবে</span>
+  </div>
+
   <div class="toolbar">
     <div class="filters" id="filters"></div>
-    <input type="search" id="searchInput" class="search" placeholder="ছবির নাম বা বিবরণ খুঁজুন…">
+    <div class="toolbar-right">
+      <button class="btn gold" id="surpriseBtn" type="button">✦ সারপ্রাইজ শট</button>
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input type="search" id="searchInput" class="search" placeholder="ছবির নাম, ক্যাটাগরি বা বিবরণ খুঁজুন…">
+      </div>
+    </div>
   </div>
+
   <div class="grid" id="galleryGrid"><div class="empty">ছবিগুলো লোড হচ্ছে…</div></div>
 </div>
+
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
-  <button class="close" id="closeBtn" aria-label="Close">×</button>
-  <img id="lightImg" alt="">
-  <div class="light-cap"><b id="lightTitle"></b><small id="lightCaption"></small></div>
+  <div class="light-top">
+    <button class="icon-btn" id="copyLinkBtn" type="button">লিংক কপি</button>
+    <a class="icon-btn" id="openRawBtn" href="#" target="_blank" rel="noopener">আসল ছবি ↗</a>
+    <button class="icon-btn close" id="closeBtn" type="button" aria-label="বন্ধ করুন">×</button>
+  </div>
+  <button class="nav-btn prev-btn" id="prevBtn" type="button" aria-label="আগের ছবি">‹</button>
+  <div class="light-stage">
+    <img id="lightImg" alt="">
+  </div>
+  <button class="nav-btn next-btn" id="nextBtn" type="button" aria-label="পরের ছবি">›</button>
+  <div class="light-cap">
+    <div class="light-counter" id="lightCounter"></div>
+    <b id="lightTitle"></b>
+    <small id="lightCaption"></small>
+  </div>
 </div>
+
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-const sb = createClient('https://ajtwzneownifivayavfm.supabase.co', 'sb_publishable_s2ttLWt0LiyuKGecvBWtoA_I0QRNqma');
+
+const SUPABASE_URL = 'https://ajtwzneownifivayavfm.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_s2ttLWt0LiyuKGecvBWtoA_I0QRNqma';
+const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
+
 const grid = document.getElementById('galleryGrid');
+const filmstrip = document.getElementById('filmstrip');
 const filters = document.getElementById('filters');
 const searchInput = document.getElementById('searchInput');
+const surpriseBtn = document.getElementById('surpriseBtn');
 const lightbox = document.getElementById('lightbox');
-const safe = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let allItems = [], activeCat = 'All';
-function renderFilters(){
-  const cats = ['All', ...new Set(allItems.map(x => x.category || 'Campus'))];
-  filters.innerHTML = cats.map(c => `<button class="chip ${c === activeCat ? 'active' : ''}" data-cat="${safe(c)}">${safe(c)}</button>`).join('');
-  filters.querySelectorAll('.chip').forEach(btn => btn.onclick = () => { activeCat = btn.dataset.cat; renderFilters(); renderGrid(); });
+const noticeBanner = document.getElementById('noticeBanner');
+const statTotal = document.getElementById('statTotal');
+const statCats = document.getElementById('statCats');
+const statSync = document.getElementById('statSync');
+
+const CATEGORY_LABELS = {
+  All: 'সব',
+  Campus: 'ক্যাম্পাস',
+  Program: 'কর্মসূচি',
+  Events: 'অনুষ্ঠান',
+  Academic: 'একাডেমিক',
+  Community: 'কমিউনিটি'
+};
+
+const safe = v => String(v ?? '').replace(/[&<>"']/g, c => ({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+const catLabel = c => CATEGORY_LABELS[c] || c || 'ক্যাম্পাস';
+
+let allItems = [];
+let visibleList = [];
+let activeCat = 'All';
+let currentIdx = -1;
+
+function updateStats(isLive) {
+  statTotal.textContent = String(allItems.length);
+  const uniqueCats = new Set(allItems.map(x => x.category || 'Campus'));
+  statCats.textContent = String(uniqueCats.size);
+  statSync.textContent = isLive ? 'Supabase Live' : 'Fallback Archive';
 }
-function renderGrid(){
-  const q = searchInput.value.trim().toLowerCase();
-  const list = allItems.filter(x => (activeCat === 'All' || (x.category || 'Campus') === activeCat) && (!q || (x.title || '').toLowerCase().includes(q) || (x.caption || '').toLowerCase().includes(q)));
-  if (!list.length){ grid.innerHTML = '<div class="empty">কোনো ছবি পাওয়া যায়নি। Admin প্যানেল থেকে নতুন ছবি যুক্ত করুন।</div>'; return; }
-  grid.innerHTML = list.map(item => `
-    <article class="card" data-url="${safe(item.image_url)}" data-title="${safe(item.title)}" data-cap="${safe(item.caption || '')}">
-      <img src="${safe(item.image_url)}" alt="${safe(item.title)}" loading="lazy" onerror="this.closest('.card').style.display='none'">
-      <div class="meta"><span class="cat">${safe(item.category || 'Campus')}</span><b>${safe(item.title)}</b>${item.caption ? `<small>${safe(item.caption)}</small>` : ''}</div>
-    </article>
+
+function renderFilmstrip() {
+  if (!allItems.length) {
+    filmstrip.innerHTML = '';
+    return;
+  }
+  const stripItems = allItems.slice(0, 12);
+  filmstrip.innerHTML = stripItems.map((item, i) => `
+    <div class="reel" data-url="${safe(item.image_url)}" data-num="#${String(i + 1).padStart(2, '0')}" title="${safe(item.title)}">
+      <img src="${safe(item.image_url)}" alt="${safe(item.title)}" loading="lazy">
+    </div>
   `).join('');
-  grid.querySelectorAll('.card').forEach(card => card.onclick = () => {
-    document.getElementById('lightImg').src = card.dataset.url;
-    document.getElementById('lightImg').alt = card.dataset.title;
-    document.getElementById('lightTitle').textContent = card.dataset.title;
-    document.getElementById('lightCaption').textContent = card.dataset.cap;
-    lightbox.classList.add('open');
-    lightbox.setAttribute('aria-hidden', 'false');
+
+  filmstrip.querySelectorAll('.reel').forEach(reel => {
+    const img = reel.querySelector('img');
+    img.addEventListener('error', () => { reel.style.display = 'none'; }, { once: true });
+    reel.onclick = () => {
+      const targetIdx = visibleList.findIndex(x => x.image_url === reel.dataset.url);
+      if (targetIdx >= 0) {
+        openLight(targetIdx);
+      } else {
+        visibleList = [...allItems];
+        const fallbackIdx = visibleList.findIndex(x => x.image_url === reel.dataset.url);
+        openLight(Math.max(0, fallbackIdx));
+      }
+    };
   });
 }
-function closeLight(){ lightbox.classList.remove('open'); lightbox.setAttribute('aria-hidden', 'true'); }
+
+function renderFilters() {
+  const cats = ['All', ...new Set(allItems.map(x => x.category || 'Campus'))];
+  filters.innerHTML = cats.map(c =>
+    `<button class="chip ${c === activeCat ? 'active' : ''}" data-cat="${safe(c)}">${safe(catLabel(c))}</button>`
+  ).join('');
+  filters.querySelectorAll('.chip').forEach(btn => {
+    btn.onclick = () => {
+      activeCat = btn.dataset.cat;
+      renderFilters();
+      renderGrid();
+    };
+  });
+}
+
+function renderGrid() {
+  const q = searchInput.value.trim().toLowerCase();
+  visibleList = allItems.filter(x => {
+    const cat = x.category || 'Campus';
+    const matchesCat = activeCat === 'All' || cat === activeCat;
+    const matchesQuery = !q ||
+      (x.title || '').toLowerCase().includes(q) ||
+      (x.caption || '').toLowerCase().includes(q) ||
+      catLabel(cat).toLowerCase().includes(q);
+    return matchesCat && matchesQuery;
+  });
+
+  if (!visibleList.length) {
+    grid.innerHTML = '<div class="empty">কোনো ছবি পাওয়া যায়নি। Admin প্যানেল থেকে নতুন ছবি যুক্ত করুন।</div>';
+    return;
+  }
+
+  const showSpotlight = activeCat === 'All' && !q;
+
+  grid.innerHTML = visibleList.map((item, idx) => {
+    const isFeatured = showSpotlight && idx === 0;
+    const isNew = Boolean(item._isDb);
+    return `
+      <article class="card ${isFeatured ? 'featured' : ''}" data-idx="${idx}" style="animation-delay:${Math.min(idx * 45, 360)}ms">
+        ${isNew ? '<span class="badge-new">New</span>' : ''}
+        <span class="zoom-pill" aria-hidden="true">⤢</span>
+        <img src="${safe(item.image_url)}" alt="${safe(item.title)}" loading="${idx < 2 ? 'eager' : 'lazy'}">
+        <div class="meta">
+          <span class="cat">${safe(catLabel(item.category))}</span>
+          <b>${safe(item.title)}</b>
+          ${item.caption ? `<small>${safe(item.caption)}</small>` : ''}
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  grid.querySelectorAll('.card').forEach(card => {
+    const img = card.querySelector('img');
+    img.addEventListener('error', () => {
+      card.style.display = 'none';
+    }, { once: true });
+
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width;
+      const py = (e.clientY - r.top) / r.height;
+      card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+      card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+      const rx = (0.5 - py) * 6;
+      const ry = (px - 0.5) * 7;
+      card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
+    });
+
+    card.addEventListener('pointerleave', () => {
+      card.style.transform = '';
+    });
+
+    card.onclick = () => openLight(Number(card.dataset.idx));
+  });
+}
+
+function openLight(idx) {
+  if (!visibleList.length) return;
+  currentIdx = (idx + visibleList.length) % visibleList.length;
+  const item = visibleList[currentIdx];
+  const lightImg = document.getElementById('lightImg');
+  lightImg.src = item.image_url;
+  lightImg.alt = item.title || '';
+  document.getElementById('openRawBtn').href = item.image_url;
+  document.getElementById('lightCounter').textContent = `${currentIdx + 1} / ${visibleList.length}`;
+  document.getElementById('lightTitle').textContent = item.title || '';
+  document.getElementById('lightCaption').textContent = item.caption || '';
+  lightbox.classList.add('open');
+  lightbox.setAttribute('aria-hidden', 'false');
+}
+
+function closeLight() {
+  lightbox.classList.remove('open');
+  lightbox.setAttribute('aria-hidden', 'true');
+  document.getElementById('lightImg').src = '';
+  currentIdx = -1;
+}
+
+surpriseBtn.onclick = () => {
+  const pool = visibleList.length ? visibleList : allItems;
+  if (!pool.length) return;
+  if (!visibleList.length) visibleList = [...allItems];
+  let pick = Math.floor(Math.random() * visibleList.length);
+  if (visibleList.length > 1 && pick === currentIdx) {
+    pick = (pick + 1) % visibleList.length;
+  }
+  openLight(pick);
+};
+
 document.getElementById('closeBtn').onclick = closeLight;
+document.getElementById('prevBtn').onclick = () => openLight(currentIdx - 1);
+document.getElementById('nextBtn').onclick = () => openLight(currentIdx + 1);
 lightbox.onclick = e => { if (e.target === lightbox) closeLight(); };
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLight(); });
+
+document.getElementById('copyLinkBtn').onclick = async () => {
+  const item = visibleList[currentIdx];
+  if (!item) return;
+  try {
+    await navigator.clipboard.writeText(item.image_url);
+    const btn = document.getElementById('copyLinkBtn');
+    const prev = btn.textContent;
+    btn.textContent = 'কপি হয়েছে ✓';
+    setTimeout(() => { btn.textContent = prev; }, 1500);
+  } catch {}
+};
+
+document.addEventListener('keydown', e => {
+  if (!lightbox.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLight();
+  if (e.key === 'ArrowLeft') openLight(currentIdx - 1);
+  if (e.key === 'ArrowRight') openLight(currentIdx + 1);
+});
+
 searchInput.addEventListener('input', renderGrid);
 
 const DEFAULT_WORLD_ITEMS = [
@@ -128,9 +597,10 @@ const DEFAULT_WORLD_ITEMS = [
   { id: 'def-8', title: 'ইনস্টিটিউটের মুহূর্ত', category: 'Events', image_url: 'https://i.postimg.cc/MTJ38h51/FB-IMG-1746127718183.jpg', caption: 'Institute moments' }
 ];
 
-async function loadWorld(){
+async function loadWorld() {
   let dbItems = [];
   let dbError = null;
+
   try {
     const { data, error } = await sb
       .from('world_gallery')
@@ -138,27 +608,26 @@ async function loadWorld(){
       .eq('is_published', true)
       .order('created_at', { ascending: false });
     if (error) dbError = error;
-    else dbItems = data || [];
+    else dbItems = (data || []).map(x => ({ ...x, _isDb: true }));
   } catch (err) {
     dbError = err;
   }
 
-  // New items from Supabase come first, followed by the original gallery photos
   const seenUrls = new Set(dbItems.map(x => String(x.image_url || '').trim()));
   const legacyItems = DEFAULT_WORLD_ITEMS.filter(x => !seenUrls.has(String(x.image_url || '').trim()));
   allItems = [...dbItems, ...legacyItems];
 
+  updateStats(!dbError);
+  renderFilmstrip();
   renderFilters();
   renderGrid();
 
   if (dbError && !dbItems.length) {
-    const note = document.createElement('div');
-    note.className = 'empty';
-    note.style.marginTop = '14px';
-    note.textContent = 'নতুন যুক্ত ছবিগুলো Supabase RLS অনুমতির অপেক্ষায় আছে (আগের ছবিগুলো দেখানো হচ্ছে)।';
-    grid.appendChild(note);
+    noticeBanner.textContent = 'নতুন যুক্ত ছবিগুলো Supabase RLS অনুমতির অপেক্ষায় আছে—আপাতত ডিফল্ট ক্যাম্পাস গ্যালারি দেখানো হচ্ছে।';
+    noticeBanner.classList.add('show');
   }
 }
+
 loadWorld();
 </script>
 </body>

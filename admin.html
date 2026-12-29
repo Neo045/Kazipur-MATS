@@ -213,7 +213,7 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(22,169,158,.10),transpa
   <form id="worldForm" class="security-form">
     <div class="two">
       <div class="field"><label for="wgTitle">ছবির টাইটেল *</label><input id="wgTitle" required placeholder="e.g. Campus Morning View"></div>
-      <div class="field"><label for="wgCategory">ক্যাটাগরি</label><select id="wgCategory"><option value="Campus">Campus</option><option value="Events">Events</option><option value="Community">Community</option><option value="Academic">Academic</option></select></div>
+      <div class="field"><label for="wgCategory">ক্যাটাগরি</label><select id="wgCategory"><option value="Campus">Campus</option><option value="Events">Events</option><option value="Community">Community</option><option value="Academic">Academic</option><option value="__custom__">+ নতুন ক্যাটাগরি…</option></select><input id="wgCustomCategory" type="text" placeholder="নতুন ক্যাটাগরির নাম লিখুন (যেমন: Hostel বা ল্যাব)" style="display:none;margin-top:8px"></div>
     </div>
     <div class="two">
       <div class="field"><label for="wgFile">ছবি আপলোড (JPG, PNG, WEBP · MAX 10 MB)</label><input id="wgFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif"><div id="wgFilePreview" class="attachment-preview hidden"></div></div>
@@ -733,6 +733,24 @@ $('adminUsersGrid')?.addEventListener('click',async e=>{
 });
 
 
+function normalizeWorldCategory(raw){
+  const cleaned=String(raw||'').trim().replace(/\s+/g,' ');
+  if(!cleaned)return '';
+  const presets={campus:'Campus',events:'Events',community:'Community',academic:'Academic'};
+  return presets[cleaned.toLowerCase()]||cleaned;
+}
+function syncCustomCategoryField(){
+  const sel=$('wgCategory');
+  const inp=$('wgCustomCategory');
+  if(!sel||!inp)return;
+  const isCustom=sel.value==='__custom__';
+  inp.style.display=isCustom?'block':'none';
+  inp.required=isCustom;
+  if(isCustom)inp.focus();
+  else inp.value='';
+}
+$('wgCategory')?.addEventListener('change',syncCustomCategoryField);
+
 async function loadWorldAdmin(){
   const list=$('worldAdminList');
   if(!list)return;
@@ -807,9 +825,15 @@ $('worldForm')?.addEventListener('submit',async e=>{
       if(!/^https:\/\//i.test(finalUrl))throw new Error('ছবি আপলোড করো অথবা বৈধ https:// ছবির লিংক দাও।');
     }
 
+    const rawCat=$('wgCategory').value==='__custom__'
+      ? ($('wgCustomCategory')?.value||'')
+      : $('wgCategory').value;
+    const normalizedCat=normalizeWorldCategory(rawCat);
+    if(!normalizedCat)throw new Error('নতুন ক্যাটাগরির নাম লিখুন।');
+
     const {error}=await supabase.from('world_gallery').insert({
       title:$('wgTitle').value.trim(),
-      category:$('wgCategory').value,
+      category:normalizedCat,
       image_url:finalUrl,
       caption:$('wgCaption').value.trim(),
       is_published:true,
@@ -819,6 +843,7 @@ $('worldForm')?.addEventListener('submit',async e=>{
 
     if(wgPreviewUrl){URL.revokeObjectURL(wgPreviewUrl);wgPreviewUrl=null;}
     $('worldForm').reset();
+    syncCustomCategoryField();
     if($('wgFilePreview')){$('wgFilePreview').classList.add('hidden');$('wgFilePreview').innerHTML='';}
     message('worldMessage','ছবি সফলভাবে World-এ যুক্ত হয়েছে!');
     await loadWorldAdmin();
