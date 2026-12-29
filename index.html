@@ -1330,22 +1330,7 @@ target.addEventListener('click',async e=>{
     const n=allNotices.find(x=>String(x.id)===String(id));
     if(!n)return;
     const w=window.open('','','width=820,height=680');
-    w.document.write(`<!doctype html><html><head><title>${safe(n.title)}</title><style>body{font-family:Arial,sans-serif;padding:40px;color:#102d39;line-height:1.7}.header{border-bottom:2px solid #071f2b;padding-bottom:14px;margin-bottom:22px}.header h2{margin:0;color:#071f2b}.header small{color:#555;display:block;margin-top:4px}.meta{font-size:12px;color:#555;margin-bottom:18px}h1{font-size:20px;margin-bottom:14px}.body{white-space:pre-wrap;font-size:14px}.foot{margin-top:32px;padding-top:12px;border-top:1px solid #ddd;font-size:11px;color:#666}</style></head><body><div class="header"><h2>Government Medical Institute Kazipur</h2><small>Kazipur, Sirajganj, Bangladesh · Contact: +8801763279954</small></div><div class="meta">Category: <strong>${safe(n.category)}</strong> | Published: <strong>${safe(n.notice_date)}</strong>${n.expires_at?` | Valid until: <strong>${safe(n.expires_at)}</strong>`:''}</div><h1>${safe(n.title)}</h1><div class="body">${safe(n.body||'')}</div><div class="foot">Official Notice Bulletin · Government Medical Institute Kazipur</div><script>window.onload=()=>{window.print();window.close();}<\/script><div class="promo-backdrop" id="promoModal" role="dialog" aria-modal="true" aria-hidden="true">
-  <div class="promo-card">
-    <div class="promo-media">
-      <img id="promoImg" src="" alt="বিশেষ ঘোষণা">
-    </div>
-    <div class="promo-foot">
-      <span class="promo-tag" id="promoTag">বিশেষ ঘোষণা</span>
-      <div class="promo-actions">
-        <a class="promo-mute" id="promoLink" href="./world.html" target="_blank" rel="noopener">বিস্তারিত</a>
-        <button type="button" class="promo-cta" id="promoClose">বন্ধ করুন</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-</body></html>`);
+    w.document.write(`<!doctype html><html><head><title>${safe(n.title)}</title><style>body{font-family:Arial,sans-serif;padding:40px;color:#102d39;line-height:1.7}.header{border-bottom:2px solid #071f2b;padding-bottom:14px;margin-bottom:22px}.header h2{margin:0;color:#071f2b}.header small{color:#555;display:block;margin-top:4px}.meta{font-size:12px;color:#555;margin-bottom:18px}h1{font-size:20px;margin-bottom:14px}.body{white-space:pre-wrap;font-size:14px}.foot{margin-top:32px;padding-top:12px;border-top:1px solid #ddd;font-size:11px;color:#666}</style></head><body><div class="header"><h2>Government Medical Institute Kazipur</h2><small>Kazipur, Sirajganj, Bangladesh · Contact: +8801763279954</small></div><div class="meta">Category: <strong>${safe(n.category)}</strong> | Published: <strong>${safe(n.notice_date)}</strong>${n.expires_at?` | Valid until: <strong>${safe(n.expires_at)}</strong>`:''}</div><h1>${safe(n.title)}</h1><div class="body">${safe(n.body||'')}</div><div class="foot">Official Notice Bulletin · Government Medical Institute Kazipur</div><script>window.onload=()=>{window.print();window.close();}<\/script></body></html>`);
     w.document.close();
   }
 });
@@ -1547,5 +1532,20 @@ async function initSitePromoBanner(){
 initSitePromoBanner();
 
 </script>
+<div class="promo-backdrop" id="promoModal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="promo-card">
+    <div class="promo-media">
+      <img id="promoImg" src="" alt="বিশেষ ঘোষণা">
+    </div>
+    <div class="promo-foot">
+      <span class="promo-tag" id="promoTag">বিশেষ ঘোষণা</span>
+      <div class="promo-actions">
+        <a class="promo-mute" id="promoLink" href="./world.html" target="_blank" rel="noopener">বিস্তারিত</a>
+        <button type="button" class="promo-cta" id="promoClose">বন্ধ করুন</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>
