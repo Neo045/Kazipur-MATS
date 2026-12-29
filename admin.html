@@ -118,6 +118,10 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(22,169,158,.10),transpa
 .adm-card-actions .btn{flex:1;min-width:110px;padding:8px 11px;font-size:10.5px}
 .adm-self-note{font-size:10px;color:#6f858a;font-weight:600;align-self:center}
 @media(max-width:520px){.admin-mgmt-stats{gap:7px}.adm-mini-stat{padding:10px}.adm-mini-stat strong{font-size:18px}.adm-cards{grid-template-columns:1fr}}
+
+.attachment-thumb{width:54px;height:54px;object-fit:cover;border-radius:7px;border:1px solid #d5e6df;flex:none}
+.attachment-meta{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+
 </style></head>
 <body>
 <div id="authView" class="auth-wrap">
@@ -145,7 +149,7 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(22,169,158,.10),transpa
           <div class="field"><label for="noticeDate">PUBLISH DATE</label><input id="noticeDate" type="date" required></div>
           <div class="field"><label for="expiresAt">ARCHIVE DATE (OPTIONAL)</label><input id="expiresAt" type="date" title="Auto-moves to Archive after this date"></div>
         </div>
-        <div class="field"><label for="pdf">ATTACH PDF (OPTIONAL · MAX 20 MB)</label><input id="pdf" type="file" accept="application/pdf,.pdf"><small style="display:block;color:#849497;font-size:9px;margin-top:5px">Only PDF files are accepted. Leave empty to keep the existing attachment.</small><div id="attachmentPreview" class="attachment-preview hidden"></div></div>
+        <div class="field"><label for="pdf">ATTACH PDF OR IMAGE (OPTIONAL · MAX 20 MB)</label><input id="pdf" type="file" accept="application/pdf,image/jpeg,image/png,image/webp,.pdf,.jpg,.jpeg,.png,.webp"><small style="display:block;color:#849497;font-size:9px;margin-top:5px">PDF, JPG, PNG, or WEBP accepted. Leave empty to keep the existing attachment.</small><div id="attachmentPreview" class="attachment-preview hidden"></div></div>
         <div class="checkrow"><label><input id="published" type="checkbox"> Publish immediately</label><label><input id="pinned" type="checkbox"> Pin as important (Breaking Ticker)</label></div>
         <div class="draft-bar"><span id="localDraftStatus">Local auto-draft ready</span><button type="button" class="btn secondary hidden" id="restoreDraftBtn" style="padding:6px 10px;font-size:10px">Restore saved draft</button></div>
         <div class="actions"><button class="btn" id="saveBtn" type="submit">Save notice</button><button class="btn secondary" id="clearBtn" type="button">Clear form</button><button class="btn secondary hidden" id="cancelEditBtn" type="button">Cancel edit</button></div>
@@ -196,6 +200,29 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(22,169,158,.10),transpa
     </div>
     <div id="adminUsersGrid" class="adm-cards"><div class="empty">Loading administrators…</div></div>
   </section>
+
+  <section id="worldGalleryBox" class="security-card">
+  <div class="security-head">
+    <div>
+      <h3>World Gallery Manager (ঘুরে দেখুন Kazipur MATS)</h3>
+      <p>যেকোনো Active অ্যাডমিন বাইরের লিংক (GitHub, PostImg, ImgBB) দিয়ে ছবি যোগ বা মুছে ফেলতে পারবে।</p>
+    </div>
+    <a class="btn secondary" href="./world.html" target="_blank" rel="noopener">View World ↗</a>
+  </div>
+  <div id="worldMessage" class="message" style="margin-top:12px"></div>
+  <form id="worldForm" class="security-form">
+    <div class="two">
+      <div class="field"><label for="wgTitle">ছবির টাইটেল *</label><input id="wgTitle" required placeholder="e.g. Campus Morning View"></div>
+      <div class="field"><label for="wgCategory">ক্যাটাগরি</label><select id="wgCategory"><option value="Campus">Campus</option><option value="Events">Events</option><option value="Community">Community</option><option value="Academic">Academic</option></select></div>
+    </div>
+    <div class="two">
+      <div class="field"><label for="wgUrl">ছবির লিংক (HTTPS URL) *</label><input id="wgUrl" type="url" required placeholder="https://i.postimg.cc/..."></div>
+      <div class="field"><label for="wgCaption">ছোট বিবরণ (Optional)</label><input id="wgCaption" placeholder="e.g. Main gate, Kazipur"></div>
+    </div>
+    <div class="actions"><button class="btn" id="wgSaveBtn" type="submit">Add to World</button></div>
+  </form>
+  <div id="worldAdminList" class="adm-cards" style="margin-top:14px"><div class="empty">Loading World photos…</div></div>
+</section>
 
   <section id="directPasswordBox" class="security-card hidden">
     <div class="security-head">
@@ -376,20 +403,53 @@ $('directPasswordForm').addEventListener('submit',async e=>{
 });
 
 $('logoutBtn').addEventListener('click',async()=>{await supabase.auth.signOut();showAuth();});
+
+function isImageAttachment(path=''){return /\.(jpe?g|png|webp|gif)(\?|$)/i.test(String(path||''));}
+function getAttachmentKind(file){
+  const name=(file?.name||'').toLowerCase();
+  const type=(file?.type||'').toLowerCase();
+  if(type==='application/pdf'||name.endsWith('.pdf'))return {kind:'pdf',mime:'application/pdf'};
+  if(type==='image/jpeg'||name.endsWith('.jpg')||name.endsWith('.jpeg'))return {kind:'image',mime:'image/jpeg'};
+  if(type==='image/png'||name.endsWith('.png'))return {kind:'image',mime:'image/png'};
+  if(type==='image/webp'||name.endsWith('.webp'))return {kind:'image',mime:'image/webp'};
+  return null;
+}
+
 function escapeText(v=''){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function dateToday(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dhaka'}).format(new Date());}
 let previousAttachment=null;
 let editingCreatedBy=null;
+let localSelectedObjectUrl=null;
+function revokeLocalPreview(){if(localSelectedObjectUrl){URL.revokeObjectURL(localSelectedObjectUrl);localSelectedObjectUrl=null;}}
 $('pdf').addEventListener('change',()=>{
+  revokeLocalPreview();
   const file=$('pdf').files[0];
   const box=$('attachmentPreview');
   if(!file){renderAttachmentPreview($('existingAttachment').value||null);return;}
+  const meta=getAttachmentKind(file);
+  if(!meta){$('pdf').value='';renderAttachmentPreview($('existingAttachment').value||null);message('formMessage','Only PDF, JPG, PNG, or WEBP files are allowed.','error');return;}
   const mb=(file.size/(1024*1024)).toFixed(2);
   box.classList.remove('hidden');
-  box.innerHTML=`<span>📄 Selected: <strong>${escapeText(file.name)}</strong> (${mb} MB)</span><button type="button" id="clearSelectedPdfBtn">Clear</button>`;
-  $('clearSelectedPdfBtn').addEventListener('click',()=>{$('pdf').value='';renderAttachmentPreview($('existingAttachment').value||null);});
+  if(meta.kind==='image'){
+    localSelectedObjectUrl=URL.createObjectURL(file);
+    box.innerHTML=`<div class="attachment-meta"><img class="attachment-thumb" src="${escapeText(localSelectedObjectUrl)}" alt="Selected preview"><span>🖼️ Selected: <strong>${escapeText(file.name)}</strong> (${mb} MB)</span></div><button type="button" id="clearSelectedPdfBtn">Clear</button>`;
+  }else{
+    box.innerHTML=`<div class="attachment-meta"><span>📄 Selected: <strong>${escapeText(file.name)}</strong> (${mb} MB)</span></div><button type="button" id="clearSelectedPdfBtn">Clear</button>`;
+  }
+  $('clearSelectedPdfBtn').addEventListener('click',()=>{revokeLocalPreview();$('pdf').value='';renderAttachmentPreview($('existingAttachment').value||null);});
 });
-function renderAttachmentPreview(path){const box=$('attachmentPreview');if(!path){box.classList.add('hidden');box.innerHTML='';return;}const url=supabase.storage.from('notice-files').getPublicUrl(path).data.publicUrl;box.classList.remove('hidden');box.innerHTML=`<a href="${escapeText(url)}" target="_blank" rel="noopener">📄 View current PDF attachment ↗</a><button type="button" id="removeAttachmentBtn">Remove PDF</button>`;$('removeAttachmentBtn').addEventListener('click',()=>{$('existingAttachment').value='';renderAttachmentPreview(null);message('formMessage','PDF will be removed when you save this notice.');});}
+function renderAttachmentPreview(path){
+  revokeLocalPreview();
+  const box=$('attachmentPreview');
+  if(!path){box.classList.add('hidden');box.innerHTML='';return;}
+  const url=supabase.storage.from('notice-files').getPublicUrl(path).data.publicUrl;
+  const isImg=isImageAttachment(path);
+  box.classList.remove('hidden');
+  box.innerHTML=isImg
+    ? `<div class="attachment-meta"><img class="attachment-thumb" src="${escapeText(url)}" alt="Current attachment"><span><a href="${escapeText(url)}" target="_blank" rel="noopener">🖼️ View current image ↗</a></span></div><button type="button" id="removeAttachmentBtn">Remove</button>`
+    : `<div class="attachment-meta"><a href="${escapeText(url)}" target="_blank" rel="noopener">📄 View current PDF attachment ↗</a></div><button type="button" id="removeAttachmentBtn">Remove PDF</button>`;
+  $('removeAttachmentBtn').addEventListener('click',()=>{$('existingAttachment').value='';renderAttachmentPreview(null);message('formMessage','Attachment will be removed when you save this notice.');});
+}
 function resetForm(){ $('noticeForm').reset();$('noticeId').value='';$('existingAttachment').value='';previousAttachment=null;renderAttachmentPreview(null);$('noticeDate').value=dateToday();$('expiresAt').value='';$('formHeading').textContent='Create a notice';$('saveBtn').textContent='Save notice';$('cancelEditBtn').classList.add('hidden');clearMessage('formMessage');}
 $('noticeDate').value=dateToday();$('clearBtn').addEventListener('click',resetForm);$('cancelEditBtn').addEventListener('click',resetForm);
 let adminAllRows=[];
@@ -416,7 +476,7 @@ function renderAdminNoticeList(){
     const pdf=n.attachment_path?supabase.storage.from('notice-files').getPublicUrl(n.attachment_path).data.publicUrl:'';
     const createdByTxt=n.created_by?` · By: ${escapeText(formatActor(n.created_by))}`:'';
     const updatedByTxt=n.updated_by?` · Updated: ${escapeText(formatActor(n.updated_by))}`:'';
-    return `<article class="notice"><div class="notice-head"><div><h3>${escapeText(n.title)}</h3><p>${escapeText(n.body||'')}</p></div></div><div class="meta">${escapeText(n.category||'General')} · Date: ${escapeText(n.notice_date||'')}${n.expires_at?` · Expires: ${escapeText(n.expires_at)}`:''}${createdByTxt}${updatedByTxt}</div><div class="pills"><span class="pill ${n.is_published?'':'draft'}">${n.is_published?'PUBLISHED':'DRAFT'}</span>${n.is_pinned?'<span class="pill">PINNED</span>':''}${isExpired?'<span class="pill expired">ARCHIVED</span>':''}${pdf?'<span class="pill">PDF ATTACHED</span>':''}</div>${pdf?`<div class="meta"><a href="${escapeText(pdf)}" target="_blank" rel="noopener">View attached PDF ↗</a></div>`:''}<div class="actions"><button class="btn secondary" data-action="edit" data-id="${n.id}" type="button">Edit</button><button class="btn secondary" data-action="pin" data-id="${n.id}" type="button">${n.is_pinned?'Unpin':'Pin'}</button><button class="btn secondary" data-action="toggle" data-id="${n.id}" type="button">${n.is_published?'Unpublish':'Publish'}</button><button class="btn danger" data-action="delete" data-id="${n.id}" type="button">Delete</button></div></article>`;
+    return `<article class="notice"><div class="notice-head"><div><h3>${escapeText(n.title)}</h3><p>${escapeText(n.body||'')}</p></div></div><div class="meta">${escapeText(n.category||'General')} · Date: ${escapeText(n.notice_date||'')}${n.expires_at?` · Expires: ${escapeText(n.expires_at)}`:''}${createdByTxt}${updatedByTxt}</div><div class="pills"><span class="pill ${n.is_published?'':'draft'}">${n.is_published?'PUBLISHED':'DRAFT'}</span>${n.is_pinned?'<span class="pill">PINNED</span>':''}${isExpired?'<span class="pill expired">ARCHIVED</span>':''}${pdf?(isImageAttachment(n.attachment_path)?'<span class="pill">IMAGE ATTACHED</span>':'<span class="pill">PDF ATTACHED</span>'):''}</div>${pdf?`<div class="meta"><a href="${escapeText(pdf)}" target="_blank" rel="noopener">${isImageAttachment(n.attachment_path)?'View attached image ↗':'View attached PDF ↗'}</a></div>`:''}<div class="actions"><button class="btn secondary" data-action="edit" data-id="${n.id}" type="button">Edit</button><button class="btn secondary" data-action="pin" data-id="${n.id}" type="button">${n.is_pinned?'Unpin':'Pin'}</button><button class="btn secondary" data-action="toggle" data-id="${n.id}" type="button">${n.is_published?'Unpublish':'Publish'}</button><button class="btn danger" data-action="delete" data-id="${n.id}" type="button">Delete</button></div></article>`;
   }).join('');
 }
 
@@ -498,7 +558,7 @@ updateLivePreview();
 
 $('noticeList').addEventListener('click',async e=>{const b=e.target.closest('button[data-action]');if(!b)return;const id=b.dataset.id,action=b.dataset.action;const {data:n,error}=await supabase.from('notices').select('*').eq('id',id).single();if(error){message('listMessage',error.message,'error');return;}if(action==='edit'){$('noticeId').value=n.id;$('title').value=n.title;$('body').value=n.body||'';$('category').value=n.category||'General';$('noticeDate').value=n.notice_date;$('expiresAt').value=n.expires_at||'';$('existingAttachment').value=n.attachment_path||'';previousAttachment=n.attachment_path||null;
   editingCreatedBy=n.created_by||null;renderAttachmentPreview(previousAttachment);$('cancelEditBtn').classList.remove('hidden');$('published').checked=n.is_published;$('pinned').checked=n.is_pinned;$('formHeading').textContent='Edit notice';$('saveBtn').textContent='Update notice';updateLivePreview();window.scrollTo({top:0,behavior:'smooth'});}if(action==='pin'){const {data:{user:u}}=await supabase.auth.getUser();const {error:pinErr}=await supabase.from('notices').update({is_pinned:!n.is_pinned,updated_by:u?.id||null,updated_at:new Date().toISOString()}).eq('id',id);if(pinErr)message('listMessage',pinErr.message,'error');else{message('listMessage',n.is_pinned?'Notice unpinned.':'Notice pinned.');loadNotices();}}if(action==='toggle'){const {data:{user:u}}=await supabase.auth.getUser();const {error:upErr}=await supabase.from('notices').update({is_published:!n.is_published,updated_by:u?.id||null,updated_at:new Date().toISOString()}).eq('id',id);if(upErr)message('listMessage',upErr.message,'error');else{message('listMessage',n.is_published?'Notice unpublished.':'Notice published.');loadNotices();}}if(action==='delete'){if(!confirm('Delete this notice permanently?'))return;const {error:delErr}=await supabase.from('notices').delete().eq('id',id);if(delErr)message('listMessage',delErr.message,'error');else{if(n.attachment_path)await supabase.storage.from('notice-files').remove([n.attachment_path]);message('listMessage','Notice deleted.');loadNotices();}}});
-$('noticeForm').addEventListener('submit',async e=>{e.preventDefault();clearMessage('formMessage');const btn=$('saveBtn');btn.disabled=true;const originalLabel=btn.textContent;btn.textContent='Saving…';let uploadedPath=null;try{const {data:{user}}=await supabase.auth.getUser();if(!user)throw new Error('Your session expired. Please sign in again.');const id=$('noticeId').value;let attachment=$('existingAttachment').value||null;const file=$('pdf').files[0];if(file){if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf'))throw new Error('Please choose a PDF file.');if(file.size>20*1024*1024)throw new Error('PDF must be 20 MB or smaller.');const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');uploadedPath=`${Date.now()}-${crypto.randomUUID()}-${safe}`;const {error:upErr}=await supabase.storage.from('notice-files').upload(uploadedPath,file,{contentType:'application/pdf',upsert:false});if(upErr)throw upErr;attachment=uploadedPath;}const payload={title:$('title').value.trim(),body:$('body').value.trim(),category:$('category').value,notice_date:$('noticeDate').value,expires_at:$('expiresAt').value||null,attachment_path:attachment,is_published:$('published').checked,is_pinned:$('pinned').checked,updated_by:user.id,updated_at:new Date().toISOString()};if(!id)payload.created_by=user.id;if(!payload.title)throw new Error('Notice title is required.');const result=id?await supabase.from('notices').update(payload).eq('id',id):await supabase.from('notices').insert(payload);if(result.error)throw result.error;if(previousAttachment&&previousAttachment!==attachment){const {error:removeErr}=await supabase.storage.from('notice-files').remove([previousAttachment]);if(removeErr)message('formMessage','Notice saved, but the previous PDF could not be removed from storage: '+removeErr.message,'error');}if(!id){localStorage.removeItem(DRAFT_KEY);$('restoreDraftBtn')?.classList.add('hidden');$('localDraftStatus').textContent='Local auto-draft ready';}updateLivePreview();resetForm();message('formMessage',id?'Notice updated successfully.':'Notice saved successfully.');await loadNotices();}catch(err){if(uploadedPath)await supabase.storage.from('notice-files').remove([uploadedPath]);message('formMessage',err.message||'Unable to save notice.','error');}finally{btn.disabled=false;btn.textContent=$('noticeId').value?'Update notice':originalLabel;}});
+$('noticeForm').addEventListener('submit',async e=>{e.preventDefault();clearMessage('formMessage');const btn=$('saveBtn');btn.disabled=true;const originalLabel=btn.textContent;btn.textContent='Saving…';let uploadedPath=null;try{const {data:{user}}=await supabase.auth.getUser();if(!user)throw new Error('Your session expired. Please sign in again.');const id=$('noticeId').value;let attachment=$('existingAttachment').value||null;const file=$('pdf').files[0];if(file){const media=getAttachmentKind(file);if(!media)throw new Error('Please choose a PDF, JPG, PNG, or WEBP file.');if(file.size>20*1024*1024)throw new Error('File must be 20 MB or smaller.');const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');uploadedPath=`${Date.now()}-${crypto.randomUUID()}-${safe}`;const {error:upErr}=await supabase.storage.from('notice-files').upload(uploadedPath,file,{contentType:media.mime,upsert:false});if(upErr)throw upErr;attachment=uploadedPath;}const payload={title:$('title').value.trim(),body:$('body').value.trim(),category:$('category').value,notice_date:$('noticeDate').value,expires_at:$('expiresAt').value||null,attachment_path:attachment,is_published:$('published').checked,is_pinned:$('pinned').checked,updated_by:user.id,updated_at:new Date().toISOString()};if(!id)payload.created_by=user.id;if(!payload.title)throw new Error('Notice title is required.');const result=id?await supabase.from('notices').update(payload).eq('id',id):await supabase.from('notices').insert(payload);if(result.error)throw result.error;if(previousAttachment&&previousAttachment!==attachment){const {error:removeErr}=await supabase.storage.from('notice-files').remove([previousAttachment]);if(removeErr)message('formMessage','Notice saved, but the previous PDF could not be removed from storage: '+removeErr.message,'error');}if(!id){localStorage.removeItem(DRAFT_KEY);$('restoreDraftBtn')?.classList.add('hidden');$('localDraftStatus').textContent='Local auto-draft ready';}updateLivePreview();resetForm();message('formMessage',id?'Notice updated successfully.':'Notice saved successfully.');await loadNotices();}catch(err){if(uploadedPath)await supabase.storage.from('notice-files').remove([uploadedPath]);message('formMessage',err.message||'Unable to save notice.','error');}finally{btn.disabled=false;btn.textContent=$('noticeId').value?'Update notice':originalLabel;}});
 
 let allAdminUsers=[];
 let admUserFilter='all';
@@ -617,6 +677,66 @@ $('adminUsersGrid')?.addEventListener('click',async e=>{
     else{message('adminMgmtMessage',nextActive?'Administrator enabled.':'Administrator disabled.');await loadAdminUsers();}
   }
 });
+
+
+async function loadWorldAdmin(){
+  const list=$('worldAdminList');
+  if(!list)return;
+  const {data,error}=await supabase.from('world_gallery').select('*').order('created_at',{ascending:false});
+  if(error){message('worldMessage',error.message,'error');list.innerHTML='<div class="empty">Could not load photos.</div>';return;}
+  const rows=data||[];
+  if(!rows.length){list.innerHTML='<div class="empty">এখনো কোনো ছবি যোগ করা হয়নি।</div>';return;}
+  list.innerHTML=rows.map(r=>`
+    <div class="adm-card">
+      <div class="adm-card-top">
+        <img src="${escapeText(r.image_url)}" alt="" style="width:52px;height:52px;object-fit:cover;border-radius:9px;flex:none;border:1px solid #d5e6df">
+        <div class="adm-info">
+          <div class="adm-email">${escapeText(r.title)}</div>
+          <div class="adm-badges"><span class="role-pill">${escapeText(r.category||'Campus')}</span></div>
+        </div>
+      </div>
+      <div class="adm-card-actions">
+        <button type="button" class="btn danger" data-wg-del="${r.id}">Delete</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+$('worldForm')?.addEventListener('submit',async e=>{
+  e.preventDefault();
+  clearMessage('worldMessage');
+  const btn=$('wgSaveBtn');btn.disabled=true;btn.textContent='Saving…';
+  try{
+    const url=$('wgUrl').value.trim();
+    if(!/^https:\/\//i.test(url))throw new Error('শুধু https:// ছবির লিংক ব্যবহার করুন।');
+    const {data:{user}}=await supabase.auth.getUser();
+    if(!user)throw new Error('Session expired. Please sign in again.');
+    const {error}=await supabase.from('world_gallery').insert({
+      title:$('wgTitle').value.trim(),
+      category:$('wgCategory').value,
+      image_url:url,
+      caption:$('wgCaption').value.trim(),
+      is_published:true,
+      created_by:user.id
+    });
+    if(error)throw error;
+    $('worldForm').reset();
+    message('worldMessage','ছবি সফলভাবে World-এ যুক্ত হয়েছে!');
+    await loadWorldAdmin();
+  }catch(err){message('worldMessage',err.message,'error');}
+  finally{btn.disabled=false;btn.textContent='Add to World';}
+});
+
+$('worldAdminList')?.addEventListener('click',async e=>{
+  const del=e.target.closest('button[data-wg-del]');
+  if(!del)return;
+  if(!confirm('এই ছবিটি World থেকে মুছে ফেলবেন?'))return;
+  const {error}=await supabase.from('world_gallery').delete().eq('id',del.dataset.wgDel);
+  if(error)message('worldMessage',error.message,'error');
+  else{message('worldMessage','ছবি মুছে ফেলা হয়েছে।');await loadWorldAdmin();}
+});
+
+loadWorldAdmin();
 
 </script>
 </body></html>

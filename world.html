@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#05151d">
+<title>ঘুরে দেখুন Kazipur MATS | World Gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#04131a;--card:#092430;--ink:#eef7f5;--muted:#9ab4bb;--mint:#a3ebd9;--gold:#dfb96d;--line:rgba(163,235,217,.18)}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(ellipse 80% 50% at 20% 0%,rgba(18,168,158,.20),transparent 60%),radial-gradient(circle at 88% 12%,rgba(223,185,109,.12),transparent 42%),var(--bg);color:var(--ink);font-family:"Hind Siliguri","DM Sans",sans-serif;min-height:100vh}
+  .wrap{width:min(1220px,calc(100% - 32px));margin:auto;padding:22px 0 64px}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 20px;border-radius:16px;background:rgba(9,36,48,.78);backdrop-filter:blur(14px);border:1px solid var(--line);margin-bottom:22px}
+  .brand h1{margin:0;font:700 clamp(20px,3vw,30px) "Hind Siliguri",Manrope,sans-serif;color:#fff}
+  .brand p{margin:4px 0 0;color:var(--muted);font-size:12.5px}
+  .top-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--mint);font:700 12px Manrope;text-decoration:none;transition:.2s}
+  .btn:hover{background:rgba(163,235,217,.14);transform:translateY(-1px)}
+  .btn.primary{background:linear-gradient(135deg,var(--mint),#74d8c3);color:#04131a;border-color:transparent}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:20px}
+  .filters{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:700 11.5px Manrope;cursor:pointer;transition:.2s}
+  .chip:hover{border-color:var(--mint);color:var(--mint)}
+  .chip.active{background:var(--mint);color:#04131a;border-color:transparent}
+  .search{min-width:220px;flex:1;max-width:300px;padding:9px 13px;border-radius:10px;border:1px solid var(--line);background:rgba(3,16,22,.82);color:#fff;font:inherit;font-size:12.5px;outline:none}
+  .search:focus{border-color:var(--mint)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:14px}
+  .card{position:relative;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);aspect-ratio:4/3;cursor:zoom-in;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+  .card:hover{transform:translateY(-3px);border-color:rgba(163,235,217,.5);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+  .card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease}
+  .card:hover img{transform:scale(1.05)}
+  .meta{position:absolute;inset:auto 0 0;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(3,14,20,.94));pointer-events:none}
+  .meta .cat{display:inline-block;font:800 9px Manrope;letter-spacing:.08em;text-transform:uppercase;color:#04131a;background:var(--mint);padding:3px 7px;border-radius:99px;margin-bottom:6px}
+  .meta b{display:block;font:700 14px Manrope;color:#fff;line-height:1.35}
+  .meta small{display:block;color:#c0d4d8;font-size:11px;margin-top:3px;line-height:1.4}
+  .empty{grid-column:1/-1;text-align:center;padding:42px 20px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:13px}
+  .lightbox{position:fixed;inset:0;background:rgba(2,12,18,.94);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:20px;z-index:99}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:94vw;max-height:78vh;border-radius:12px;object-fit:contain;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+  .light-cap{text-align:center;max-width:680px}
+  .light-cap b{display:block;font:700 15px Manrope;color:#fff}
+  .light-cap small{color:var(--muted);font-size:12px}
+  .close{position:fixed;top:18px;right:18px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.1);color:#fff;font-size:22px;cursor:pointer}
+  @media(max-width:600px){
+    .wrap{width:calc(100% - 22px);padding:14px 0 48px}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .card{border-radius:11px}
+    .meta{padding:24px 10px 9px}
+    .meta b{font-size:12px}
+    .meta small{display:none}
+    .search{max-width:100%}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1>ঘুরে দেখুন Kazipur MATS</h1>
+      <p>সরকারি মেডিকেল ইনস্টিটিউট কাজিপুর · ক্যাম্পাস ও কমিউনিটির ছবির World</p>
+    </div>
+    <div class="top-actions">
+      <a class="btn primary" href="./index.html">← মূল সাইটে ফিরুন</a>
+      <a class="btn" href="./admin.html">Admin</a>
+    </div>
+  </header>
+  <div class="toolbar">
+    <div class="filters" id="filters"></div>
+    <input type="search" id="searchInput" class="search" placeholder="ছবির নাম বা বিবরণ খুঁজুন…">
+  </div>
+  <div class="grid" id="galleryGrid"><div class="empty">ছবিগুলো লোড হচ্ছে…</div></div>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+  <button class="close" id="closeBtn" aria-label="Close">×</button>
+  <img id="lightImg" alt="">
+  <div class="light-cap"><b id="lightTitle"></b><small id="lightCaption"></small></div>
+</div>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const sb = createClient('https://ajtwzneownifivayavfm.supabase.co', 'sb_publishable_s2ttLWt0LiyuKGecvBWtoA_I0QRNqma');
+const grid = document.getElementById('galleryGrid');
+const filters = document.getElementById('filters');
+const searchInput = document.getElementById('searchInput');
+const lightbox = document.getElementById('lightbox');
+const safe = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let allItems = [], activeCat = 'All';
+function renderFilters(){
+  const cats = ['All', ...new Set(allItems.map(x => x.category || 'Campus'))];
+  filters.innerHTML = cats.map(c => `<button class="chip ${c === activeCat ? 'active' : ''}" data-cat="${safe(c)}">${safe(c)}</button>`).join('');
+  filters.querySelectorAll('.chip').forEach(btn => btn.onclick = () => { activeCat = btn.dataset.cat; renderFilters(); renderGrid(); });
+}
+function renderGrid(){
+  const q = searchInput.value.trim().toLowerCase();
+  const list = allItems.filter(x => (activeCat === 'All' || (x.category || 'Campus') === activeCat) && (!q || (x.title || '').toLowerCase().includes(q) || (x.caption || '').toLowerCase().includes(q)));
+  if (!list.length){ grid.innerHTML = '<div class="empty">কোনো ছবি পাওয়া যায়নি। Admin প্যানেল থেকে নতুন ছবি যুক্ত করুন।</div>'; return; }
+  grid.innerHTML = list.map(item => `
+    <article class="card" data-url="${safe(item.image_url)}" data-title="${safe(item.title)}" data-cap="${safe(item.caption || '')}">
+      <img src="${safe(item.image_url)}" alt="${safe(item.title)}" loading="lazy" onerror="this.closest('.card').style.display='none'">
+      <div class="meta"><span class="cat">${safe(item.category || 'Campus')}</span><b>${safe(item.title)}</b>${item.caption ? `<small>${safe(item.caption)}</small>` : ''}</div>
+    </article>
+  `).join('');
+  grid.querySelectorAll('.card').forEach(card => card.onclick = () => {
+    document.getElementById('lightImg').src = card.dataset.url;
+    document.getElementById('lightImg').alt = card.dataset.title;
+    document.getElementById('lightTitle').textContent = card.dataset.title;
+    document.getElementById('lightCaption').textContent = card.dataset.cap;
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+  });
+}
+function closeLight(){ lightbox.classList.remove('open'); lightbox.setAttribute('aria-hidden', 'true'); }
+document.getElementById('closeBtn').onclick = closeLight;
+lightbox.onclick = e => { if (e.target === lightbox) closeLight(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLight(); });
+searchInput.addEventListener('input', renderGrid);
+
+const DEFAULT_WORLD_ITEMS = [
+  { id: 'def-1', title: 'আমাদের ক্যাম্পাস গেট', category: 'Campus', image_url: 'https://i.postimg.cc/mk4GDRFB/IMG-20250501-213354-957.jpg', caption: 'Government Medical Institute Kazipur, Sirajganj' },
+  { id: 'def-2', title: 'ক্যাম্পাস ভিউ', category: 'Campus', image_url: 'https://i.postimg.cc/MG2mc1BS/Photo-4.webp', caption: 'Academic building & surrounding grounds' },
+  { id: 'def-3', title: 'শিক্ষার্থী ও মুহূর্ত', category: 'Events', image_url: 'https://i.postimg.cc/zXQjrsX3/Photo-2.webp', caption: 'Institute moments' },
+  { id: 'def-4', title: 'ক্যাম্পাস জীবন', category: 'Campus', image_url: 'https://i.postimg.cc/3xDZJtd1/Photo-3.webp', caption: 'Campus life' },
+  { id: 'def-5', title: 'শিক্ষার পরিবেশ', category: 'Academic', image_url: 'https://i.postimg.cc/bvtVWzxz/FB-IMG-1746127682233.jpg', caption: 'Learning environment' },
+  { id: 'def-6', title: 'কমিউনিটি', category: 'Community', image_url: 'https://i.postimg.cc/Jn367PYv/FB-IMG-1746127673865.jpg', caption: 'Our community' },
+  { id: 'def-7', title: 'ক্যাম্পাস গ্যালারি', category: 'Campus', image_url: 'https://i.postimg.cc/wTMVnqzS/Photo.webp', caption: 'Campus gallery' },
+  { id: 'def-8', title: 'ইনস্টিটিউটের মুহূর্ত', category: 'Events', image_url: 'https://i.postimg.cc/MTJ38h51/FB-IMG-1746127718183.jpg', caption: 'Institute moments' }
+];
+
+async function loadWorld(){
+  let dbItems = [];
+  let dbError = null;
+  try {
+    const { data, error } = await sb
+      .from('world_gallery')
+      .select('*')
+      .eq('is_published', true)
+      .order('created_at', { ascending: false });
+    if (error) dbError = error;
+    else dbItems = data || [];
+  } catch (err) {
+    dbError = err;
+  }
+
+  // New items from Supabase come first, followed by the original gallery photos
+  const seenUrls = new Set(dbItems.map(x => String(x.image_url || '').trim()));
+  const legacyItems = DEFAULT_WORLD_ITEMS.filter(x => !seenUrls.has(String(x.image_url || '').trim()));
+  allItems = [...dbItems, ...legacyItems];
+
+  renderFilters();
+  renderGrid();
+
+  if (dbError && !dbItems.length) {
+    const note = document.createElement('div');
+    note.className = 'empty';
+    note.style.marginTop = '14px';
+    note.textContent = 'নতুন যুক্ত ছবিগুলো Supabase RLS অনুমতির অপেক্ষায় আছে (আগের ছবিগুলো দেখানো হচ্ছে)।';
+    grid.appendChild(note);
+  }
+}
+loadWorld();
+</script>
+</body>
+</html>
