@@ -948,7 +948,10 @@ $('worldAdminList')?.addEventListener('click',async e=>{
   if(!confirm('এই ছবিটি World থেকে মুছে ফেলবেন?'))return;
   const {error}=await supabase.from('world_gallery').delete().eq('id',del.dataset.wgDel);
   if(error)message('worldMessage',error.message,'error');
-  else{message('worldMessage','ছবি মুছে ফেলা হয়েছে।');await function syncEditCategoryOptions(rows=[],currentCat='Campus'){
+  else{message('worldMessage','ছবি মুছে ফেলা হয়েছে।');await loadWorldAdmin();}
+});
+
+function syncEditCategoryOptions(rows=[],currentCat='Campus'){
   const sel=$('wgEditCategory');
   if(!sel)return;
   const normalizedCur=normalizeWorldCategory(currentCat)||'Campus';
@@ -1038,9 +1041,6 @@ $('wgEditForm')?.addEventListener('submit',async e=>{
     btn.disabled=false;
     btn.textContent='Save changes';
   }
-});
-
-loadWorldAdmin();}
 });
 
 loadWorldAdmin();
