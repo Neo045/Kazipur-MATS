@@ -694,7 +694,7 @@
     animation:promoIn .28s cubic-bezier(.2,.8,.2,1) both;
   }
   @keyframes promoIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
-  .promo-close{
+  .promo-close{display:none;
     position:absolute;top:12px;right:12px;z-index:3;width:38px;height:38px;border-radius:50%;
     border:1px solid rgba(255,255,255,.22);background:rgba(4,19,26,.82);color:#fff;
     font-size:21px;line-height:1;cursor:pointer;
@@ -1285,7 +1285,7 @@ async function initWorldPromoBanner() {
     } else {
       linkEl.style.display = 'none';
     }
-    linkEl.textContent = data.cta_label || 'বিস্তারিত দেখুন ↗';
+    linkEl.textContent = 'বিস্তারিত';
 
     const closeModal = () => {
       modal.classList.remove('open');
@@ -1294,10 +1294,7 @@ async function initWorldPromoBanner() {
 
     document.getElementById('promoClose').onclick = closeModal;
     modal.onclick = e => { if (e.target === modal) closeModal(); };
-    document.getElementById('promoHideToday').onclick = () => {
-      localStorage.setItem(hideKey, String(Date.now() + 24 * 60 * 60 * 1000));
-      closeModal();
-    };
+    
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
     });
@@ -1316,15 +1313,14 @@ initWorldPromoBanner();
 
 <div class="promo-backdrop" id="promoModal" role="dialog" aria-modal="true" aria-hidden="true">
   <div class="promo-card">
-    <button type="button" class="promo-close" id="promoClose" aria-label="বন্ধ করুন">×</button>
-    <div class="promo-media">
+        <div class="promo-media">
       <img id="promoImg" src="" alt="বিশেষ ঘোষণা">
     </div>
     <div class="promo-foot">
       <span class="promo-tag" id="promoTag">বিশেষ ঘোষণা</span>
       <div class="promo-actions">
-        <button type="button" class="promo-mute" id="promoHideToday">আজ আর না</button>
-        <a class="promo-cta" id="promoLink" href="./index.html">বিস্তারিত দেখুন ↗</a>
+        <a class="promo-mute" id="promoLink" href="./world.html" target="_blank" rel="noopener">বিস্তারিত</a>
+        <button type="button" class="promo-cta" id="promoClose">বন্ধ করুন</button>
       </div>
     </div>
   </div>
