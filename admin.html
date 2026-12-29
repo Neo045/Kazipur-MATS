@@ -205,7 +205,7 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(22,169,158,.10),transpa
   <div class="security-head">
     <div>
       <h3>World Gallery Manager (ঘুরে দেখুন Kazipur MATS)</h3>
-      <p>যেকোনো Active অ্যাডমিন বাইরের লিংক (GitHub, PostImg, ImgBB) দিয়ে ছবি যোগ বা মুছে ফেলতে পারবে।</p>
+      <p>ফোন/গ্যালারি থেকে সরাসরি ছবি আপলোড করতে পারো অথবা বাইরের HTTPS লিংকও দিতে পারো।</p>
     </div>
     <a class="btn secondary" href="./world.html" target="_blank" rel="noopener">View World ↗</a>
   </div>
@@ -216,9 +216,10 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(22,169,158,.10),transpa
       <div class="field"><label for="wgCategory">ক্যাটাগরি</label><select id="wgCategory"><option value="Campus">Campus</option><option value="Events">Events</option><option value="Community">Community</option><option value="Academic">Academic</option></select></div>
     </div>
     <div class="two">
-      <div class="field"><label for="wgUrl">ছবির লিংক (HTTPS URL) *</label><input id="wgUrl" type="url" required placeholder="https://i.postimg.cc/..."></div>
-      <div class="field"><label for="wgCaption">ছোট বিবরণ (Optional)</label><input id="wgCaption" placeholder="e.g. Main gate, Kazipur"></div>
+      <div class="field"><label for="wgFile">ছবি আপলোড (JPG, PNG, WEBP · MAX 10 MB)</label><input id="wgFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif"><div id="wgFilePreview" class="attachment-preview hidden"></div></div>
+      <div class="field"><label for="wgUrl">অথবা ছবির লিংক (HTTPS URL)</label><input id="wgUrl" type="url" placeholder="https://i.postimg.cc/..."></div>
     </div>
+    <div class="field"><label for="wgCaption">ছোট বিবরণ (Optional)</label><input id="wgCaption" placeholder="e.g. Main gate, Kazipur"></div>
     <div class="actions"><button class="btn" id="wgSaveBtn" type="submit">Add to World</button></div>
   </form>
   <div id="worldAdminList" class="adm-cards" style="margin-top:14px"><div class="empty">Loading World photos…</div></div>
@@ -702,28 +703,76 @@ async function loadWorldAdmin(){
   `).join('');
 }
 
+let wgPreviewUrl=null;
+$('wgFile')?.addEventListener('change',()=>{
+  if(wgPreviewUrl){URL.revokeObjectURL(wgPreviewUrl);wgPreviewUrl=null;}
+  const f=$('wgFile').files?.[0];
+  const box=$('wgFilePreview');
+  if(!f){box?.classList.add('hidden');if(box)box.innerHTML='';return;}
+  if(!/^image\/(jpeg|png|webp|gif)$/i.test(f.type||'image/jpeg')){
+    $('wgFile').value='';
+    box?.classList.add('hidden');
+    return message('worldMessage','শুধু JPG, PNG, WEBP বা GIF ছবি সিলেক্ট করো।','error');
+  }
+  if(f.size>10*1024*1024){
+    $('wgFile').value='';
+    box?.classList.add('hidden');
+    return message('worldMessage','ছবির সাইজ ১০ MB-এর কম হতে হবে।','error');
+  }
+  wgPreviewUrl=URL.createObjectURL(f);
+  if(box){
+    box.classList.remove('hidden');
+    box.innerHTML=`<div class="attachment-meta"><img class="attachment-thumb" src="${escapeText(wgPreviewUrl)}" alt="Preview"><span><strong>${escapeText(f.name)}</strong> (${(f.size/1024/1024).toFixed(2)} MB)</span></div><button type="button" id="wgClearFileBtn">Clear</button>`;
+    $('wgClearFileBtn')?.addEventListener('click',()=>{
+      if(wgPreviewUrl){URL.revokeObjectURL(wgPreviewUrl);wgPreviewUrl=null;}
+      $('wgFile').value='';
+      box.classList.add('hidden');
+      box.innerHTML='';
+    });
+  }
+});
+
 $('worldForm')?.addEventListener('submit',async e=>{
   e.preventDefault();
   clearMessage('worldMessage');
   const btn=$('wgSaveBtn');btn.disabled=true;btn.textContent='Saving…';
+  let uploadedPath=null;
   try{
-    const url=$('wgUrl').value.trim();
-    if(!/^https:\/\//i.test(url))throw new Error('শুধু https:// ছবির লিংক ব্যবহার করুন।');
     const {data:{user}}=await supabase.auth.getUser();
     if(!user)throw new Error('Session expired. Please sign in again.');
+
+    const file=$('wgFile')?.files?.[0];
+    let finalUrl=$('wgUrl').value.trim();
+
+    if(file){
+      const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+      uploadedPath=`world/${Date.now()}-${crypto.randomUUID()}-${safeName}`;
+      const {error:upErr}=await supabase.storage.from('notice-files').upload(uploadedPath,file,{contentType:file.type||'image/jpeg',upsert:false});
+      if(upErr)throw upErr;
+      finalUrl=supabase.storage.from('notice-files').getPublicUrl(uploadedPath).data.publicUrl;
+    }else{
+      if(!/^https:\/\//i.test(finalUrl))throw new Error('ছবি আপলোড করো অথবা বৈধ https:// ছবির লিংক দাও।');
+    }
+
     const {error}=await supabase.from('world_gallery').insert({
       title:$('wgTitle').value.trim(),
       category:$('wgCategory').value,
-      image_url:url,
+      image_url:finalUrl,
       caption:$('wgCaption').value.trim(),
       is_published:true,
       created_by:user.id
     });
     if(error)throw error;
+
+    if(wgPreviewUrl){URL.revokeObjectURL(wgPreviewUrl);wgPreviewUrl=null;}
     $('worldForm').reset();
+    if($('wgFilePreview')){$('wgFilePreview').classList.add('hidden');$('wgFilePreview').innerHTML='';}
     message('worldMessage','ছবি সফলভাবে World-এ যুক্ত হয়েছে!');
     await loadWorldAdmin();
-  }catch(err){message('worldMessage',err.message,'error');}
+  }catch(err){
+    if(uploadedPath)await supabase.storage.from('notice-files').remove([uploadedPath]);
+    message('worldMessage',err.message,'error');
+  }
   finally{btn.disabled=false;btn.textContent='Add to World';}
 });
 
