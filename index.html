@@ -941,11 +941,6 @@ footer{padding:28px 0 16px}
   animation:promoIn .28s cubic-bezier(.2,.8,.2,1) both;
 }
 @keyframes promoIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
-.promo-close{
-  position:absolute;top:12px;right:12px;z-index:3;width:38px;height:38px;border-radius:50%;
-  border:1px solid rgba(255,255,255,.22);background:rgba(4,19,26,.82);color:#fff;
-  font-size:21px;line-height:1;cursor:pointer;
-}
 .promo-media img{display:block;width:100%;max-height:64vh;object-fit:contain;background:#04131a}
 .promo-foot{
   display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
@@ -960,7 +955,7 @@ footer{padding:28px 0 16px}
 }
 .promo-cta{
   padding:8px 14px;border-radius:10px;text-decoration:none;font-size:12px;font-weight:700;
-  background:linear-gradient(135deg,var(--mint),#5fd4be);color:#04131a;
+  background:linear-gradient(135deg,var(--mint),#5fd4be);color:#04131a;cursor:pointer;border:0;
 }
 
 </style>
@@ -1335,18 +1330,16 @@ target.addEventListener('click',async e=>{
     const n=allNotices.find(x=>String(x.id)===String(id));
     if(!n)return;
     const w=window.open('','','width=820,height=680');
-    w.document.write(`<!doctype html><html><head><title>${safe(n.title)}</title><style>body{font-family:Arial,sans-serif;padding:40px;color:#102d39;line-height:1.7}.header{border-bottom:2px solid #071f2b;padding-bottom:14px;margin-bottom:22px}.header h2{margin:0;color:#071f2b}.header small{color:#555;display:block;margin-top:4px}.meta{font-size:12px;color:#555;margin-bottom:18px}h1{font-size:20px;margin-bottom:14px}.body{white-space:pre-wrap;font-size:14px}.foot{margin-top:32px;padding-top:12px;border-top:1px solid #ddd;font-size:11px;color:#666}</style></head><body><div class="header"><h2>Government Medical Institute Kazipur</h2><small>Kazipur, Sirajganj, Bangladesh · Contact: +8801763279954</small></div><div class="meta">Category: <strong>${safe(n.category)}</strong> | Published: <strong>${safe(n.notice_date)}</strong>${n.expires_at?` | Valid until: <strong>${safe(n.expires_at)}</strong>`:''}</div><h1>${safe(n.title)}</h1><div class="body">${safe(n.body||'')}</div><div class="foot">Official Notice Bulletin · Government Medical Institute Kazipur</div><script>window.onload=()=>{window.print();window.close();}<\/script>
-<div class="promo-backdrop" id="promoModal" role="dialog" aria-modal="true" aria-hidden="true">
+    w.document.write(`<!doctype html><html><head><title>${safe(n.title)}</title><style>body{font-family:Arial,sans-serif;padding:40px;color:#102d39;line-height:1.7}.header{border-bottom:2px solid #071f2b;padding-bottom:14px;margin-bottom:22px}.header h2{margin:0;color:#071f2b}.header small{color:#555;display:block;margin-top:4px}.meta{font-size:12px;color:#555;margin-bottom:18px}h1{font-size:20px;margin-bottom:14px}.body{white-space:pre-wrap;font-size:14px}.foot{margin-top:32px;padding-top:12px;border-top:1px solid #ddd;font-size:11px;color:#666}</style></head><body><div class="header"><h2>Government Medical Institute Kazipur</h2><small>Kazipur, Sirajganj, Bangladesh · Contact: +8801763279954</small></div><div class="meta">Category: <strong>${safe(n.category)}</strong> | Published: <strong>${safe(n.notice_date)}</strong>${n.expires_at?` | Valid until: <strong>${safe(n.expires_at)}</strong>`:''}</div><h1>${safe(n.title)}</h1><div class="body">${safe(n.body||'')}</div><div class="foot">Official Notice Bulletin · Government Medical Institute Kazipur</div><script>window.onload=()=>{window.print();window.close();}<\/script><div class="promo-backdrop" id="promoModal" role="dialog" aria-modal="true" aria-hidden="true">
   <div class="promo-card">
-    <button type="button" class="promo-close" id="promoClose" aria-label="বন্ধ করুন">×</button>
     <div class="promo-media">
       <img id="promoImg" src="" alt="বিশেষ ঘোষণা">
     </div>
     <div class="promo-foot">
       <span class="promo-tag" id="promoTag">বিশেষ ঘোষণা</span>
       <div class="promo-actions">
-        <button type="button" class="promo-mute" id="promoHideToday">আজ আর না</button>
-        <a class="promo-cta" id="promoLink" href="./world.html">বিস্তারিত দেখুন ↗</a>
+        <a class="promo-mute" id="promoLink" href="./world.html" target="_blank" rel="noopener">বিস্তারিত</a>
+        <button type="button" class="promo-cta" id="promoClose">বন্ধ করুন</button>
       </div>
     </div>
   </div>
@@ -1448,53 +1441,6 @@ if(refreshNoticesBtn){
     refreshNoticesBtn.disabled=true;
     refreshNoticesBtn.textContent='↻ Refreshing…';
     await loadPublicNotices();
-
-async function initSitePromoBanner(){
-  const modal=document.getElementById('promoModal');
-  if(!modal)return;
-  try{
-    const {data,error}=await sb
-      .from('site_banners')
-      .select('id,title,image_url,link_url,cta_label,is_active,expires_at,updated_at')
-      .eq('is_active',true)
-      .order('updated_at',{ascending:false})
-      .limit(1)
-      .maybeSingle();
-    if(error||!data)return;
-    if(data.expires_at && new Date(data.expires_at).getTime()<=Date.now())return;
-    if(!/^https:\/\//i.test(String(data.image_url||'').trim()))return;
-
-    const hideKey=`promo_hide_${data.id}_${data.updated_at||''}`;
-    if(Date.now()<Number(localStorage.getItem(hideKey)||0))return;
-
-    document.getElementById('promoImg').src=data.image_url;
-    document.getElementById('promoImg').alt=data.title||'বিশেষ ঘোষণা';
-    document.getElementById('promoTag').textContent=data.title||'বিশেষ ঘোষণা';
-
-    const linkEl=document.getElementById('promoLink');
-    const safeLink=String(data.link_url||'').trim();
-    if(/^(https:\/\/|\.\/|\/|#)/i.test(safeLink)){
-      linkEl.href=safeLink;
-      linkEl.style.display='inline-flex';
-    }else{
-      linkEl.style.display='none';
-    }
-    linkEl.textContent=data.cta_label||'বিস্তারিত দেখুন ↗';
-
-    const closeModal=()=>{modal.classList.remove('open');modal.setAttribute('aria-hidden','true');};
-    document.getElementById('promoClose').onclick=closeModal;
-    modal.onclick=e=>{if(e.target===modal)closeModal();};
-    document.getElementById('promoHideToday').onclick=()=>{
-      localStorage.setItem(hideKey,String(Date.now()+24*60*60*1000));
-      closeModal();
-    };
-    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeModal();});
-
-    setTimeout(()=>{modal.classList.add('open');modal.setAttribute('aria-hidden','false');},650);
-  }catch{}
-}
-initSitePromoBanner();
-
     refreshNoticesBtn.disabled=false;
     refreshNoticesBtn.textContent=oldTxt;
   });
@@ -1552,6 +1498,54 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&articleModal.classL
 
 
 loadPublicNotices();
+
+async function initSitePromoBanner(){
+  const modal=document.getElementById('promoModal');
+  if(!modal)return;
+  try{
+    const {data,error}=await sb
+      .from('site_banners')
+      .select('id,title,image_url,link_url,cta_label,is_active,expires_at,updated_at')
+      .eq('is_active',true)
+      .order('updated_at',{ascending:false})
+      .limit(1)
+      .maybeSingle();
+    if(error){console.warn('site_banners:',error.message);return;}
+    if(!data)return;
+    if(data.expires_at && !Number.isNaN(new Date(data.expires_at).getTime()) && new Date(data.expires_at).getTime()<=Date.now())return;
+
+    const rawImg=String(data.image_url||'').trim();
+    if(!/^https?:\/\//i.test(rawImg))return;
+
+    const imgEl=document.getElementById('promoImg');
+    const tagEl=document.getElementById('promoTag');
+    const linkEl=document.getElementById('promoLink');
+
+    tagEl.textContent=data.title||'বিশেষ ঘোষণা';
+    const safeLink=String(data.link_url||'').trim();
+    if(/^(https?:\/\/|\.\/|\/|#)/i.test(safeLink)){
+      linkEl.href=safeLink;
+      linkEl.style.display='inline-flex';
+    }else{
+      linkEl.style.display='none';
+    }
+    linkEl.textContent=data.cta_label||'বিস্তারিত';
+    imgEl.onerror=()=>{console.warn('promo banner image failed:',rawImg);};
+    imgEl.src=rawImg;
+
+    const closeModal=()=>{modal.classList.remove('open');modal.setAttribute('aria-hidden','true');};
+    document.getElementById('promoClose').onclick=closeModal;
+    modal.onclick=e=>{if(e.target===modal)closeModal();};
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeModal();});
+
+    setTimeout(()=>{
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
+    },500);
+  }catch(e){console.warn('initSitePromoBanner:',e);}
+}
+initSitePromoBanner();
+
 </script>
 </body>
 </html>
