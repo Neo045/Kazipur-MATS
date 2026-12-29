@@ -141,6 +141,11 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(22,169,158,.10),transpa
 .wg-stat strong{display:block;font:800 18px Manrope;color:#061b25;margin-top:2px}
 @media(max-width:520px){.wg-stats{gap:7px}.wg-stat{padding:10px}.wg-stat strong{font-size:15px}}
 
+
+.wg-filter-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 6px}
+.wg-merge-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 4px;padding:10px 12px;border-radius:10px;background:#f4f9f7;border:1px solid #dce8e4;font-size:11px}
+.wg-merge-bar select,.wg-merge-bar input{border:1px solid #d5e5df;background:#fff;border-radius:7px;padding:7px 10px;font-size:11.5px;color:var(--ink)}
+
 </style></head>
 <body>
 <div id="authView" class="auth-wrap">
@@ -234,6 +239,20 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(22,169,158,.10),transpa
     <div class="wg-stat"><small>ক্যাটাগরি</small><strong id="wgStatCats">0</strong></div>
     <div class="wg-stat"><small>লাইভ সিঙ্ক</small><strong id="wgStatSync">Checking…</strong></div>
   </div>
+  <div class="wg-filter-row">
+    <input type="search" id="wgSearchInput" class="admin-search" placeholder="World ছবি খুঁজুন (টাইটেল বা ক্যাপশন)…">
+    <select id="wgFilterCat" style="border:1px solid #dce8e4;background:#fbfdfc;border-radius:8px;padding:9px 12px;font-size:11.5px;color:var(--ink)">
+      <option value="__all__">সব ক্যাটাগরি</option>
+    </select>
+  </div>
+  <div class="wg-merge-bar">
+    <strong>ক্যাটাগরি মার্জ/রিনেম:</strong>
+    <select id="wgMergeFrom"><option value="">সোর্স ক্যাটাগরি</option></select>
+    <span>→</span>
+    <input type="text" id="wgMergeTo" placeholder="নতুন নাম (যেমন: Events)">
+    <button type="button" class="btn secondary" id="wgMergeBtn" style="padding:7px 12px;font-size:10.5px">Apply Merge</button>
+  </div>
+
   <form id="worldForm" class="security-form">
     <div class="two">
       <div class="field"><label for="wgTitle">ছবির টাইটেল *</label><input id="wgTitle" required placeholder="e.g. Campus Morning View"></div>
@@ -851,23 +870,8 @@ async function loadWorldAdmin(keepCategory=''){
   if($('wgStatCats'))$('wgStatCats').textContent=String(new Set(rows.map(x=>normalizeWorldCategory(x.category)||'Campus')).size);
   if($('wgStatSync'))$('wgStatSync').textContent='Supabase Live';
   syncWorldCategoryOptions(rows,keepCategory);
-  if(!rows.length){list.innerHTML='<div class="empty">এখনো কোনো ছবি যোগ করা হয়নি।</div>';return;}
-  list.innerHTML=rows.map(r=>`
-    <div class="adm-card">
-      <div class="adm-card-top">
-        <img src="${escapeText(r.image_url)}" alt="" style="width:52px;height:52px;object-fit:cover;border-radius:9px;flex:none;border:1px solid #d5e6df">
-        <div class="adm-info">
-          <div class="adm-email">${escapeText(r.title)}</div>
-          <div class="adm-badges"><span class="role-pill">${escapeText(r.category||'Campus')}</span></div>
-          ${r.caption?`<div style="font-size:10.5px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere">${escapeText(r.caption)}</div>`:''}
-        </div>
-      </div>
-      <div class="adm-card-actions">
-        <button type="button" class="btn secondary" data-wg-edit="${escapeText(r.id)}">Edit</button>
-        <button type="button" class="btn danger" data-wg-del="${escapeText(r.id)}">Delete</button>
-      </div>
-    </div>
-  `).join('');
+  syncWorldAdminFilters(rows);
+  renderWorldAdminList();
 }
 
 let wgPreviewUrl=null;
@@ -961,9 +965,93 @@ $('worldAdminList')?.addEventListener('click',async e=>{
   const del=e.target.closest('button[data-wg-del]');
   if(!del)return;
   if(!confirm('এই ছবিটি World থেকে মুছে ফেলবেন?'))return;
+  const row=worldAdminRows.find(x=>String(x.id)===String(del.dataset.wgDel));
   const {error}=await supabase.from('world_gallery').delete().eq('id',del.dataset.wgDel);
-  if(error)message('worldMessage',error.message,'error');
-  else{message('worldMessage','ছবি মুছে ফেলা হয়েছে।');await loadWorldAdmin();}
+  if(error){message('worldMessage',error.message,'error');return;}
+  const marker='/storage/v1/object/public/notice-files/';
+  const rawUrl=String(row?.image_url||'');
+  const idx=rawUrl.indexOf(marker);
+  if(idx!==-1){
+    const storagePath=rawUrl.slice(idx+marker.length).split('?')[0];
+    if(storagePath.startsWith('world/')){
+      await supabase.storage.from('notice-files').remove([storagePath]).catch(()=>{});
+    }
+  }
+  message('worldMessage','ছবি মুছে ফেলা হয়েছে।');
+  await 
+function syncWorldAdminFilters(rows=[]){
+  const cats=Array.from(new Set((rows||[]).map(r=>normalizeWorldCategory(r.category)||'Campus')));
+  const sel=$('wgFilterCat');
+  if(sel){
+    const cur=sel.value||'__all__';
+    sel.innerHTML='<option value="__all__">সব ক্যাটাগরি</option>'+cats.map(c=>`<option value="${escapeText(c)}">${escapeText(c)}</option>`).join('');
+    sel.value=cats.includes(cur)?cur:'__all__';
+  }
+  const fromSel=$('wgMergeFrom');
+  if(fromSel){
+    const curFrom=fromSel.value;
+    fromSel.innerHTML='<option value="">সোর্স ক্যাটাগরি</option>'+cats.map(c=>`<option value="${escapeText(c)}">${escapeText(c)}</option>`).join('');
+    if(cats.includes(curFrom))fromSel.value=curFrom;
+  }
+}
+function renderWorldAdminList(){
+  const list=$('worldAdminList');
+  if(!list)return;
+  const q=($('wgSearchInput')?.value||'').trim().toLowerCase();
+  const catFilter=$('wgFilterCat')?.value||'__all__';
+  const rows=worldAdminRows.filter(r=>{
+    const cat=normalizeWorldCategory(r.category)||'Campus';
+    const okCat=catFilter==='__all__'||cat===catFilter;
+    const okQ=!q||(r.title||'').toLowerCase().includes(q)||(r.caption||'').toLowerCase().includes(q)||cat.toLowerCase().includes(q);
+    return okCat&&okQ;
+  });
+  if(!rows.length){
+    list.innerHTML=worldAdminRows.length
+      ?'<div class="empty">ফিল্টারের সাথে মিলে এমন কোনো ছবি পাওয়া যায়নি।</div>'
+      :'<div class="empty">এখনো কোনো ছবি যোগ করা হয়নি।</div>';
+    return;
+  }
+  list.innerHTML=rows.map(r=>`
+    <div class="adm-card">
+      <div class="adm-card-top">
+        <img src="${escapeText(r.image_url)}" alt="" style="width:52px;height:52px;object-fit:cover;border-radius:9px;flex:none;border:1px solid #d5e6df">
+        <div class="adm-info">
+          <div class="adm-email">${escapeText(r.title)}</div>
+          <div class="adm-badges"><span class="role-pill">${escapeText(r.category||'Campus')}</span></div>
+          ${r.caption?`<div style="font-size:10.5px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere">${escapeText(r.caption)}</div>`:''}
+        </div>
+      </div>
+      <div class="adm-card-actions">
+        <button type="button" class="btn secondary" data-wg-edit="${escapeText(r.id)}">Edit</button>
+        <button type="button" class="btn danger" data-wg-del="${escapeText(r.id)}">Delete</button>
+      </div>
+    </div>
+  `).join('');
+}
+$('wgSearchInput')?.addEventListener('input',renderWorldAdminList);
+$('wgFilterCat')?.addEventListener('change',renderWorldAdminList);
+$('wgMergeBtn')?.addEventListener('click',async()=>{
+  clearMessage('worldMessage');
+  const fromCat=$('wgMergeFrom')?.value||'';
+  const toCat=normalizeWorldCategory($('wgMergeTo')?.value||'');
+  if(!fromCat||!toCat){message('worldMessage','সোর্স ক্যাটাগরি এবং নতুন নাম দুটোই দিন।','error');return;}
+  if(fromCat===toCat){message('worldMessage','সোর্স ও নতুন ক্যাটাগরি একই।','error');return;}
+  if(!confirm(`"${fromCat}" ক্যাটাগরির সব ছবি "${toCat}"-এ মার্জ করবেন?`))return;
+  const btn=$('wgMergeBtn');btn.disabled=true;btn.textContent='Merging…';
+  try{
+    const {error}=await supabase.from('world_gallery').update({category:toCat}).eq('category',fromCat);
+    if(error)throw error;
+    $('wgMergeTo').value='';
+    message('worldMessage',`"${fromCat}" থেকে "${toCat}"-এ মার্জ সম্পন্ন হয়েছে!`);
+    await loadWorldAdmin(toCat);
+  }catch(err){
+    message('worldMessage',err.message||'মার্জ করা যায়নি।','error');
+  }finally{
+    btn.disabled=false;btn.textContent='Apply Merge';
+  }
+});
+
+loadWorldAdmin();
 });
 
 function syncEditCategoryOptions(rows=[],currentCat='Campus'){
