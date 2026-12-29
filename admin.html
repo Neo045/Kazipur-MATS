@@ -70,7 +70,6 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(22,169,158,.10),transpa
 .btn.danger{background:#fff0ef;color:#b94141;border:1px solid #f3d2cf;box-shadow:none}
 .btn.danger:hover:not(:disabled){background:#ffe3e1;border-color:#e8b8b3}
 
-
 /* Smart Admin Upgrades: Filter Bar, Quick Pin & Live Preview */
 .admin-filter-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .admin-search{flex:1;min-width:180px;border:1px solid #dce8e4;background:#fbfdfc;border-radius:8px;padding:9px 12px;font-size:11.5px;color:var(--ink);outline:none}
@@ -85,16 +84,10 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(22,169,158,.10),transpa
 .preview-card-mini h4{margin:0 0 5px;font:800 12.5px Manrope;color:#061b25}
 .preview-card-mini p{margin:0;font-size:11px;color:#5a717a;white-space:pre-wrap;line-height:1.6}
 
-
-
 .admin-mgmt-card{margin-top:18px;border:1px solid #dce8e4;border-radius:11px;background:rgba(255,255,255,.97);padding:20px 22px;box-shadow:0 8px 24px rgba(6,27,37,.045)}
-.admin-mgmt-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:11.5px}
-.admin-mgmt-table th,.admin-mgmt-table td{padding:10px 8px;border-bottom:1px solid #e7f0ed;text-align:left;vertical-align:middle}
-.admin-mgmt-table th{font:800 10px Manrope;color:#526b72;text-transform:uppercase;letter-spacing:.05em}
 .role-pill{display:inline-block;padding:3px 8px;border-radius:20px;font-size:9.5px;font-weight:800;background:#e6f4ef;color:#08766f}
 .role-pill.super{background:#fff3da;color:#8a5d12}
 .role-pill.off{background:#fff0ef;color:#b94141}
-
 
 /* Premium Admin Management UI */
 .admin-mgmt-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
@@ -115,13 +108,12 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(22,169,158,.10),transpa
 .adm-badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
 .role-pill.you{background:#e7eefc;color:#274c8e}
 .adm-card-actions{display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid #e7f0ed}
-.adm-card-actions .btn{flex:1;min-width:110px;padding:8px 11px;font-size:10.5px}
+.adm-card-actions .btn{flex:1;min-width:100px;padding:8px 11px;font-size:10.5px}
 .adm-self-note{font-size:10px;color:#6f858a;font-weight:600;align-self:center}
 @media(max-width:520px){.admin-mgmt-stats{gap:7px}.adm-mini-stat{padding:10px}.adm-mini-stat strong{font-size:18px}.adm-cards{grid-template-columns:1fr}}
 
 .attachment-thumb{width:54px;height:54px;object-fit:cover;border-radius:7px;border:1px solid #d5e6df;flex:none}
 .attachment-meta{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
-
 </style></head>
 <body>
 <div id="authView" class="auth-wrap">
@@ -168,12 +160,11 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(22,169,158,.10),transpa
       <div id="listMessage" class="message"></div><div id="noticeList" class="notice-list"><div class="empty">Loading notices…</div></div></section>
   </div>
 
-  
   <section id="manageAdminsBox" class="admin-mgmt-card hidden">
     <div class="security-head">
       <div>
         <h3>Manage Administrators (Super Admin)</h3>
-        <p>Invite new admins by email, update roles, or enable/disable access.</p>
+        <p>Invite new admins by email, update roles, enable/disable access, or delete admins.</p>
       </div>
       <button id="reloadAdminsBtn" class="btn secondary" type="button">↻ Refresh list</button>
     </div>
@@ -202,28 +193,28 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(22,169,158,.10),transpa
   </section>
 
   <section id="worldGalleryBox" class="security-card">
-  <div class="security-head">
-    <div>
-      <h3>World Gallery Manager (ঘুরে দেখুন Kazipur MATS)</h3>
-      <p>ফোন/গ্যালারি থেকে সরাসরি ছবি আপলোড করতে পারো অথবা বাইরের HTTPS লিংকও দিতে পারো।</p>
+    <div class="security-head">
+      <div>
+        <h3>World Gallery Manager (ঘুরে দেখুন Kazipur MATS)</h3>
+        <p>ফোন/গ্যালারি থেকে সরাসরি ছবি আপলোড করতে পারো অথবা বাইরের HTTPS লিংকও দিতে পারো।</p>
+      </div>
+      <a class="btn secondary" href="./world.html" target="_blank" rel="noopener">View World ↗</a>
     </div>
-    <a class="btn secondary" href="./world.html" target="_blank" rel="noopener">View World ↗</a>
-  </div>
-  <div id="worldMessage" class="message" style="margin-top:12px"></div>
-  <form id="worldForm" class="security-form">
-    <div class="two">
-      <div class="field"><label for="wgTitle">ছবির টাইটেল *</label><input id="wgTitle" required placeholder="e.g. Campus Morning View"></div>
-      <div class="field"><label for="wgCategory">ক্যাটাগরি</label><select id="wgCategory"><option value="Campus">Campus</option><option value="Events">Events</option><option value="Community">Community</option><option value="Academic">Academic</option></select></div>
-    </div>
-    <div class="two">
-      <div class="field"><label for="wgFile">ছবি আপলোড (JPG, PNG, WEBP · MAX 10 MB)</label><input id="wgFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif"><div id="wgFilePreview" class="attachment-preview hidden"></div></div>
-      <div class="field"><label for="wgUrl">অথবা ছবির লিংক (HTTPS URL)</label><input id="wgUrl" type="url" placeholder="https://i.postimg.cc/..."></div>
-    </div>
-    <div class="field"><label for="wgCaption">ছোট বিবরণ (Optional)</label><input id="wgCaption" placeholder="e.g. Main gate, Kazipur"></div>
-    <div class="actions"><button class="btn" id="wgSaveBtn" type="submit">Add to World</button></div>
-  </form>
-  <div id="worldAdminList" class="adm-cards" style="margin-top:14px"><div class="empty">Loading World photos…</div></div>
-</section>
+    <div id="worldMessage" class="message" style="margin-top:12px"></div>
+    <form id="worldForm" class="security-form">
+      <div class="two">
+        <div class="field"><label for="wgTitle">ছবির টাইটেল *</label><input id="wgTitle" required placeholder="e.g. Campus Morning View"></div>
+        <div class="field"><label for="wgCategory">ক্যাটাগরি</label><select id="wgCategory"><option value="Campus">Campus</option><option value="Events">Events</option><option value="Community">Community</option><option value="Academic">Academic</option></select></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="wgFile">ছবি আপলোড (JPG, PNG, WEBP · MAX 10 MB)</label><input id="wgFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif"><div id="wgFilePreview" class="attachment-preview hidden"></div></div>
+        <div class="field"><label for="wgUrl">অথবা ছবির লিংক (HTTPS URL)</label><input id="wgUrl" type="url" placeholder="https://i.postimg.cc/..."></div>
+      </div>
+      <div class="field"><label for="wgCaption">ছোট বিবরণ (Optional)</label><input id="wgCaption" placeholder="e.g. Main gate, Kazipur"></div>
+      <div class="actions"><button class="btn" id="wgSaveBtn" type="submit">Add to World</button></div>
+    </form>
+    <div id="worldAdminList" class="adm-cards" style="margin-top:14px"><div class="empty">Loading World photos…</div></div>
+  </section>
 
   <section id="directPasswordBox" class="security-card hidden">
     <div class="security-head">
@@ -243,9 +234,9 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(22,169,158,.10),transpa
     </form>
   </section>
 
-  
-    <div class="footer">Signed in as <span id="adminEmail"></span> · Role: <strong id="adminRoleBadge">admin</strong></div>
+  <div class="footer">Signed in as <span id="adminEmail"></span> · Role: <strong id="adminRoleBadge">admin</strong></div>
 </div>
+
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const SUPABASE_URL='https://ajtwzneownifivayavfm.supabase.co';
@@ -285,6 +276,7 @@ function showDashboard(user,profile){
     $('manageAdminsBox')?.classList.add('hidden');
   }
   loadAdminEmailMap().then(loadNotices);
+  loadWorldAdmin();
 }
 
 async function activateSession(session){
@@ -419,7 +411,6 @@ function getAttachmentKind(file){
 function escapeText(v=''){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function dateToday(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dhaka'}).format(new Date());}
 let previousAttachment=null;
-let editingCreatedBy=null;
 let localSelectedObjectUrl=null;
 function revokeLocalPreview(){if(localSelectedObjectUrl){URL.revokeObjectURL(localSelectedObjectUrl);localSelectedObjectUrl=null;}}
 $('pdf').addEventListener('change',()=>{
@@ -480,7 +471,6 @@ function renderAdminNoticeList(){
     return `<article class="notice"><div class="notice-head"><div><h3>${escapeText(n.title)}</h3><p>${escapeText(n.body||'')}</p></div></div><div class="meta">${escapeText(n.category||'General')} · Date: ${escapeText(n.notice_date||'')}${n.expires_at?` · Expires: ${escapeText(n.expires_at)}`:''}${createdByTxt}${updatedByTxt}</div><div class="pills"><span class="pill ${n.is_published?'':'draft'}">${n.is_published?'PUBLISHED':'DRAFT'}</span>${n.is_pinned?'<span class="pill">PINNED</span>':''}${isExpired?'<span class="pill expired">ARCHIVED</span>':''}${pdf?(isImageAttachment(n.attachment_path)?'<span class="pill">IMAGE ATTACHED</span>':'<span class="pill">PDF ATTACHED</span>'):''}</div>${pdf?`<div class="meta"><a href="${escapeText(pdf)}" target="_blank" rel="noopener">${isImageAttachment(n.attachment_path)?'View attached image ↗':'View attached PDF ↗'}</a></div>`:''}<div class="actions"><button class="btn secondary" data-action="edit" data-id="${n.id}" type="button">Edit</button><button class="btn secondary" data-action="pin" data-id="${n.id}" type="button">${n.is_pinned?'Unpin':'Pin'}</button><button class="btn secondary" data-action="toggle" data-id="${n.id}" type="button">${n.is_published?'Unpublish':'Publish'}</button><button class="btn danger" data-action="delete" data-id="${n.id}" type="button">Delete</button></div></article>`;
   }).join('');
 }
-
 
 async function loadAdminEmailMap(){
   const map=new Map();
@@ -557,8 +547,7 @@ $('restoreDraftBtn')?.addEventListener('click',()=>{
 checkSavedDraft();
 updateLivePreview();
 
-$('noticeList').addEventListener('click',async e=>{const b=e.target.closest('button[data-action]');if(!b)return;const id=b.dataset.id,action=b.dataset.action;const {data:n,error}=await supabase.from('notices').select('*').eq('id',id).single();if(error){message('listMessage',error.message,'error');return;}if(action==='edit'){$('noticeId').value=n.id;$('title').value=n.title;$('body').value=n.body||'';$('category').value=n.category||'General';$('noticeDate').value=n.notice_date;$('expiresAt').value=n.expires_at||'';$('existingAttachment').value=n.attachment_path||'';previousAttachment=n.attachment_path||null;
-  editingCreatedBy=n.created_by||null;renderAttachmentPreview(previousAttachment);$('cancelEditBtn').classList.remove('hidden');$('published').checked=n.is_published;$('pinned').checked=n.is_pinned;$('formHeading').textContent='Edit notice';$('saveBtn').textContent='Update notice';updateLivePreview();window.scrollTo({top:0,behavior:'smooth'});}if(action==='pin'){const {data:{user:u}}=await supabase.auth.getUser();const {error:pinErr}=await supabase.from('notices').update({is_pinned:!n.is_pinned,updated_by:u?.id||null,updated_at:new Date().toISOString()}).eq('id',id);if(pinErr)message('listMessage',pinErr.message,'error');else{message('listMessage',n.is_pinned?'Notice unpinned.':'Notice pinned.');loadNotices();}}if(action==='toggle'){const {data:{user:u}}=await supabase.auth.getUser();const {error:upErr}=await supabase.from('notices').update({is_published:!n.is_published,updated_by:u?.id||null,updated_at:new Date().toISOString()}).eq('id',id);if(upErr)message('listMessage',upErr.message,'error');else{message('listMessage',n.is_published?'Notice unpublished.':'Notice published.');loadNotices();}}if(action==='delete'){if(!confirm('Delete this notice permanently?'))return;const {error:delErr}=await supabase.from('notices').delete().eq('id',id);if(delErr)message('listMessage',delErr.message,'error');else{if(n.attachment_path)await supabase.storage.from('notice-files').remove([n.attachment_path]);message('listMessage','Notice deleted.');loadNotices();}}});
+$('noticeList').addEventListener('click',async e=>{const b=e.target.closest('button[data-action]');if(!b)return;const id=b.dataset.id,action=b.dataset.action;const {data:n,error}=await supabase.from('notices').select('*').eq('id',id).single();if(error){message('listMessage',error.message,'error');return;}if(action==='edit'){$('noticeId').value=n.id;$('title').value=n.title;$('body').value=n.body||'';$('category').value=n.category||'General';$('noticeDate').value=n.notice_date;$('expiresAt').value=n.expires_at||'';$('existingAttachment').value=n.attachment_path||'';previousAttachment=n.attachment_path||null;renderAttachmentPreview(previousAttachment);$('cancelEditBtn').classList.remove('hidden');$('published').checked=n.is_published;$('pinned').checked=n.is_pinned;$('formHeading').textContent='Edit notice';$('saveBtn').textContent='Update notice';updateLivePreview();window.scrollTo({top:0,behavior:'smooth'});}if(action==='pin'){const {data:{user:u}}=await supabase.auth.getUser();const {error:pinErr}=await supabase.from('notices').update({is_pinned:!n.is_pinned,updated_by:u?.id||null,updated_at:new Date().toISOString()}).eq('id',id);if(pinErr)message('listMessage',pinErr.message,'error');else{message('listMessage',n.is_pinned?'Notice unpinned.':'Notice pinned.');loadNotices();}}if(action==='toggle'){const {data:{user:u}}=await supabase.auth.getUser();const {error:upErr}=await supabase.from('notices').update({is_published:!n.is_published,updated_by:u?.id||null,updated_at:new Date().toISOString()}).eq('id',id);if(upErr)message('listMessage',upErr.message,'error');else{message('listMessage',n.is_published?'Notice unpublished.':'Notice published.');loadNotices();}}if(action==='delete'){if(!confirm('Delete this notice permanently?'))return;const {error:delErr}=await supabase.from('notices').delete().eq('id',id);if(delErr)message('listMessage',delErr.message,'error');else{if(n.attachment_path)await supabase.storage.from('notice-files').remove([n.attachment_path]);message('listMessage','Notice deleted.');loadNotices();}}});
 $('noticeForm').addEventListener('submit',async e=>{e.preventDefault();clearMessage('formMessage');const btn=$('saveBtn');btn.disabled=true;const originalLabel=btn.textContent;btn.textContent='Saving…';let uploadedPath=null;try{const {data:{user}}=await supabase.auth.getUser();if(!user)throw new Error('Your session expired. Please sign in again.');const id=$('noticeId').value;let attachment=$('existingAttachment').value||null;const file=$('pdf').files[0];if(file){const media=getAttachmentKind(file);if(!media)throw new Error('Please choose a PDF, JPG, PNG, or WEBP file.');if(file.size>20*1024*1024)throw new Error('File must be 20 MB or smaller.');const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');uploadedPath=`${Date.now()}-${crypto.randomUUID()}-${safe}`;const {error:upErr}=await supabase.storage.from('notice-files').upload(uploadedPath,file,{contentType:media.mime,upsert:false});if(upErr)throw upErr;attachment=uploadedPath;}const payload={title:$('title').value.trim(),body:$('body').value.trim(),category:$('category').value,notice_date:$('noticeDate').value,expires_at:$('expiresAt').value||null,attachment_path:attachment,is_published:$('published').checked,is_pinned:$('pinned').checked,updated_by:user.id,updated_at:new Date().toISOString()};if(!id)payload.created_by=user.id;if(!payload.title)throw new Error('Notice title is required.');const result=id?await supabase.from('notices').update(payload).eq('id',id):await supabase.from('notices').insert(payload);if(result.error)throw result.error;if(previousAttachment&&previousAttachment!==attachment){const {error:removeErr}=await supabase.storage.from('notice-files').remove([previousAttachment]);if(removeErr)message('formMessage','Notice saved, but the previous PDF could not be removed from storage: '+removeErr.message,'error');}if(!id){localStorage.removeItem(DRAFT_KEY);$('restoreDraftBtn')?.classList.add('hidden');$('localDraftStatus').textContent='Local auto-draft ready';}updateLivePreview();resetForm();message('formMessage',id?'Notice updated successfully.':'Notice saved successfully.');await loadNotices();}catch(err){if(uploadedPath)await supabase.storage.from('notice-files').remove([uploadedPath]);message('formMessage',err.message||'Unable to save notice.','error');}finally{btn.disabled=false;btn.textContent=$('noticeId').value?'Update notice':originalLabel;}});
 
 let allAdminUsers=[];
@@ -588,7 +577,8 @@ function renderAdminUsers(){
     const actionsHtml=isSelf
       ? '<span class="adm-self-note">Your current Super Admin session</span>'
       : `<button type="button" class="btn secondary" data-adm-role="${r.user_id}" data-next-role="${r.role==='super_admin'?'admin':'super_admin'}">${r.role==='super_admin'?'Make Admin':'Make Super'}</button>
-         <button type="button" class="btn ${r.is_active?'danger':'secondary'}" data-adm-toggle="${r.user_id}" data-next-active="${r.is_active?'false':'true'}">${r.is_active?'Disable':'Enable'}</button>`;
+         <button type="button" class="btn secondary" data-adm-toggle="${r.user_id}" data-next-active="${r.is_active?'false':'true'}">${r.is_active?'Disable':'Enable'}</button>
+         <button type="button" class="btn danger" data-adm-delete="${r.user_id}" data-adm-email="${escapeText(r.email)}">Delete</button>`;
     return `<div class="adm-card ${isSelf?'self':''} ${r.is_active?'':'disabled'}">
       <div class="adm-card-top">
         <div class="adm-avatar">${escapeText(initial)}</div>
@@ -676,9 +666,48 @@ $('adminUsersGrid')?.addEventListener('click',async e=>{
     const {error}=await supabase.from('admin_users').update({is_active:nextActive}).eq('user_id',toggleBtn.dataset.admToggle);
     if(error)message('adminMgmtMessage',error.message,'error');
     else{message('adminMgmtMessage',nextActive?'Administrator enabled.':'Administrator disabled.');await loadAdminUsers();}
+    return;
+  }
+  const delBtn=e.target.closest('button[data-adm-delete]');
+  if(delBtn){
+    const targetUserId=delBtn.dataset.admDelete;
+    const targetEmail=delBtn.dataset.admEmail||'this admin';
+    if(currentAdminProfile && targetUserId===currentAdminProfile.user_id){
+      message('adminMgmtMessage','You cannot delete your own Super Admin account.','error');
+      return;
+    }
+    if(!confirm(`Are you sure you want to permanently remove ${targetEmail} from administrators?`))return;
+    delBtn.disabled=true;
+    delBtn.textContent='Deleting…';
+    try{
+      const {data:{session}}=await supabase.auth.getSession();
+      if(!session)throw new Error('Session expired.');
+      let removedViaFn=false;
+      try{
+        const res=await fetch(`${SUPABASE_URL}/functions/v1/delete-admin`,{
+          method:'POST',
+          headers:{
+            'Content-Type':'application/json',
+            'Authorization':`Bearer ${session.access_token}`,
+            'apikey':SUPABASE_PUBLISHABLE_KEY
+          },
+          body:JSON.stringify({user_id:targetUserId})
+        });
+        if(res.ok)removedViaFn=true;
+      }catch{}
+      if(!removedViaFn){
+        const {error:delErr}=await supabase.from('admin_users').delete().eq('user_id',targetUserId);
+        if(delErr)throw delErr;
+      }
+      message('adminMgmtMessage',`${targetEmail} removed from administrators.`);
+      await loadAdminUsers();
+    }catch(err){
+      message('adminMgmtMessage',err.message||'Unable to delete administrator.','error');
+      delBtn.disabled=false;
+      delBtn.textContent='Delete';
+    }
   }
 });
-
 
 async function loadWorldAdmin(){
   const list=$('worldAdminList');
@@ -786,6 +815,5 @@ $('worldAdminList')?.addEventListener('click',async e=>{
 });
 
 loadWorldAdmin();
-
 </script>
 </body></html>
