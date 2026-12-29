@@ -141,6 +141,11 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(22,169,158,.10),transpa
 .wg-stat strong{display:block;font:800 18px Manrope;color:#061b25;margin-top:2px}
 @media(max-width:520px){.wg-stats{gap:7px}.wg-stat{padding:10px}.wg-stat strong{font-size:15px}}
 
+
+.banner-mgmt-card{margin-top:18px;border:1px solid #dce8e4;border-radius:11px;background:rgba(255,255,255,.97);padding:20px 22px;box-shadow:0 8px 24px rgba(6,27,37,.045)}
+.banner-preview-box{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:9px;background:#f5faf8;border:1px solid #dce8e4;margin-bottom:12px}
+.banner-preview-box img{width:76px;height:50px;object-fit:cover;border-radius:7px;border:1px solid #d5e6df;flex:none;background:#071f2b}
+
 </style></head>
 <body>
 <div id="authView" class="auth-wrap">
@@ -218,6 +223,46 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(22,169,158,.10),transpa
       <button type="button" class="admin-chip" data-adm-ufilter="disabled">Disabled</button>
     </div>
     <div id="adminUsersGrid" class="adm-cards"><div class="empty">Loading administrators…</div></div>
+  </section>
+
+
+  <section id="manageBannersBox" class="banner-mgmt-card hidden">
+    <div class="security-head">
+      <div>
+        <h3>Popup Banner Manager (Super Admin Only)</h3>
+        <p>HTTPS ইমেজ লিংক দিয়ে `index.html` ও `world.html`-এর ডাইনামিক পপ-আপ ব্যানার নিয়ন্ত্রণ করুন।</p>
+      </div>
+      <button id="reloadBannersBtn" class="btn secondary" type="button">↻ Refresh banners</button>
+    </div>
+    <div id="bannerMgmtMessage" class="message" style="margin-top:12px"></div>
+    <form id="bannerForm" class="security-form">
+      <input type="hidden" id="bannerId">
+      <div class="two">
+        <div class="field"><label for="bannerTitle">BANNER TITLE *</label><input id="bannerTitle" required maxlength="140" placeholder="e.g. বিশেষ ঘোষণা / ভর্তি বিজ্ঞপ্তি"></div>
+        <div class="field"><label for="bannerUrl">IMAGE LINK (HTTPS URL) *</label><input id="bannerUrl" type="url" required placeholder="https://i.postimg.cc/..."></div>
+      </div>
+      <div class="three">
+        <div class="field"><label for="bannerLink">TARGET LINK (OPTIONAL)</label><input id="bannerLink" placeholder="./world.html or https://..."></div>
+        <div class="field"><label for="bannerCta">BUTTON LABEL</label><input id="bannerCta" maxlength="60" placeholder="বিস্তারিত দেখুন ↗"></div>
+        <div class="field"><label for="bannerExpires">EXPIRES AT (OPTIONAL)</label><input id="bannerExpires" type="datetime-local"></div>
+      </div>
+      <div class="banner-preview-box">
+        <img id="bannerLiveThumb" src="" alt="Banner preview">
+        <div>
+          <strong style="font-size:11.5px;color:var(--deep);display:block">Live Link Preview</strong>
+          <small id="bannerLiveUrlHint" style="font-size:10.5px;color:var(--muted);overflow-wrap:anywhere">বৈধ https:// লিংক দিলে প্রিভিউ দেখাবে</small>
+        </div>
+      </div>
+      <div class="checkrow">
+        <label><input id="bannerActive" type="checkbox"> Set as Active Popup Banner</label>
+        <label><input id="bannerExclusive" type="checkbox" checked> Deactivate other banners when saving active</label>
+      </div>
+      <div class="actions">
+        <button class="btn" id="bannerSaveBtn" type="submit">Save banner</button>
+        <button class="btn secondary" id="bannerResetBtn" type="button">Clear</button>
+      </div>
+    </form>
+    <div id="bannersList" class="adm-cards" style="margin-top:14px"><div class="empty">Loading banners…</div></div>
   </section>
 
   <section id="worldGalleryBox" class="security-card">
@@ -320,6 +365,7 @@ function showAuth(){
   $('authView').classList.remove('hidden');
   $('dashboard').classList.add('hidden');
   $('manageAdminsBox')?.classList.add('hidden');
+  $('manageBannersBox')?.classList.add('hidden');
 }
 
 async function fetchAdminProfile(userId){
@@ -340,9 +386,12 @@ function showDashboard(user,profile){
   $('adminRoleBadge').textContent=profile.role==='super_admin'?'Super Admin':'Admin';
   if(profile.role==='super_admin'){
     $('manageAdminsBox')?.classList.remove('hidden');
+    $('manageBannersBox')?.classList.remove('hidden');
     loadAdminUsers();
+    loadSiteBanners();
   }else{
     $('manageAdminsBox')?.classList.add('hidden');
+    $('manageBannersBox')?.classList.add('hidden');
   }
   loadAdminEmailMap().then(loadNotices);
 }
@@ -963,7 +1012,150 @@ $('worldAdminList')?.addEventListener('click',async e=>{
   if(!confirm('এই ছবিটি World থেকে মুছে ফেলবেন?'))return;
   const {error}=await supabase.from('world_gallery').delete().eq('id',del.dataset.wgDel);
   if(error)message('worldMessage',error.message,'error');
-  else{message('worldMessage','ছবি মুছে ফেলা হয়েছে।');await loadWorldAdmin();}
+  else{message('worldMessage','ছবি মুছে ফেলা হয়েছে।');await 
+let siteBannerRows=[];
+function syncBannerPreview(){
+  const url=($('bannerUrl')?.value||'').trim();
+  const img=$('bannerLiveThumb');
+  const hint=$('bannerLiveUrlHint');
+  if(!img||!hint)return;
+  if(/^https:\/\//i.test(url)){
+    img.src=url;
+    hint.textContent=url;
+  }else{
+    img.src='';
+    hint.textContent='বৈধ https:// লিংক দিলে প্রিভিউ দেখাবে';
+  }
+}
+$('bannerUrl')?.addEventListener('input',syncBannerPreview);
+function resetBannerForm(){
+  $('bannerForm')?.reset();
+  if($('bannerId'))$('bannerId').value='';
+  if($('bannerExclusive'))$('bannerExclusive').checked=true;
+  syncBannerPreview();
+  clearMessage('bannerMgmtMessage');
+}
+$('bannerResetBtn')?.addEventListener('click',resetBannerForm);
+$('reloadBannersBtn')?.addEventListener('click',loadSiteBanners);
+
+async function loadSiteBanners(){
+  const list=$('bannersList');
+  if(!list||currentAdminProfile?.role!=='super_admin')return;
+  list.innerHTML='<div class="empty">Loading banners…</div>';
+  const {data,error}=await supabase.from('site_banners').select('*').order('updated_at',{ascending:false});
+  if(error){message('bannerMgmtMessage',error.message,'error');list.innerHTML='<div class="empty">Could not load banners.</div>';return;}
+  siteBannerRows=data||[];
+  if(!siteBannerRows.length){list.innerHTML='<div class="empty">এখনো কোনো ব্যানার তৈরি করা হয়নি।</div>';return;}
+  list.innerHTML=siteBannerRows.map(b=>{
+    const expired=Boolean(b.expires_at && new Date(b.expires_at).getTime()<=Date.now());
+    const statusBadge=b.is_active
+      ? (expired?'<span class="role-pill off">Expired</span>':'<span class="role-pill super">Active Live</span>')
+      : '<span class="role-pill">Inactive</span>';
+    return `<div class="adm-card ${b.is_active&&!expired?'self':''}">
+      <div class="adm-card-top">
+        <img src="${escapeText(b.image_url)}" alt="" style="width:68px;height:46px;object-fit:cover;border-radius:8px;flex:none;border:1px solid #d5e6df;background:#071f2b">
+        <div class="adm-info">
+          <div class="adm-email">${escapeText(b.title||'Banner')}</div>
+          <div class="adm-badges">${statusBadge}</div>
+          <div style="font-size:10px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere">${escapeText(b.link_url||'./world.html')}</div>
+        </div>
+      </div>
+      <div class="adm-card-actions">
+        <button type="button" class="btn secondary" data-bn-edit="${escapeText(b.id)}">Edit</button>
+        <button type="button" class="btn secondary" data-bn-toggle="${escapeText(b.id)}" data-bn-active="${b.is_active?'false':'true'}">${b.is_active?'Disable':'Activate'}</button>
+        <button type="button" class="btn danger" data-bn-del="${escapeText(b.id)}">Delete</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+$('bannerForm')?.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(currentAdminProfile?.role!=='super_admin')return;
+  clearMessage('bannerMgmtMessage');
+  const btn=$('bannerSaveBtn');
+  btn.disabled=true;btn.textContent='Saving…';
+  try{
+    const {data:{user}}=await supabase.auth.getUser();
+    if(!user)throw new Error('Session expired.');
+    const id=($('bannerId')?.value||'').trim();
+    const title=($('bannerTitle')?.value||'').trim();
+    const image_url=($('bannerUrl')?.value||'').trim();
+    if(!title)throw new Error('ব্যানারের টাইটেল দিন।');
+    if(!/^https:\/\//i.test(image_url))throw new Error('বৈধ https:// ইমেজ লিংক দিন।');
+    const link_url=($('bannerLink')?.value||'').trim()||'./world.html';
+    const cta_label=($('bannerCta')?.value||'').trim()||'বিস্তারিত দেখুন ↗';
+    const expRaw=($('bannerExpires')?.value||'').trim();
+    const expires_at=expRaw?new Date(expRaw).toISOString():null;
+    const is_active=Boolean($('bannerActive')?.checked);
+    const exclusive=Boolean($('bannerExclusive')?.checked);
+
+    if(is_active && exclusive){
+      await supabase.from('site_banners').update({is_active:false}).neq('id','00000000-0000-0000-0000-000000000000');
+    }
+
+    const payload={title,image_url,link_url,cta_label,expires_at,is_active,updated_by:user.id,updated_at:new Date().toISOString()};
+    const res=id
+      ? await supabase.from('site_banners').update(payload).eq('id',id)
+      : await supabase.from('site_banners').insert(payload);
+    if(res.error)throw res.error;
+
+    resetBannerForm();
+    message('bannerMgmtMessage',id?'ব্যানার আপডেট হয়েছে!':'নতুন ব্যানার সেভ হয়েছে!');
+    await loadSiteBanners();
+  }catch(err){
+    message('bannerMgmtMessage',err.message||'Save failed.','error');
+  }finally{
+    btn.disabled=false;btn.textContent='Save banner';
+  }
+});
+
+$('bannersList')?.addEventListener('click',async e=>{
+  if(currentAdminProfile?.role!=='super_admin')return;
+  clearMessage('bannerMgmtMessage');
+  const editBtn=e.target.closest('button[data-bn-edit]');
+  if(editBtn){
+    const row=siteBannerRows.find(x=>String(x.id)===String(editBtn.dataset.bnEdit));
+    if(!row)return;
+    $('bannerId').value=row.id;
+    $('bannerTitle').value=row.title||'';
+    $('bannerUrl').value=row.image_url||'';
+    $('bannerLink').value=row.link_url||'./world.html';
+    $('bannerCta').value=row.cta_label||'বিস্তারিত দেখুন ↗';
+    $('bannerActive').checked=Boolean(row.is_active);
+    if(row.expires_at){
+      const dt=new Date(row.expires_at);
+      const pad=n=>String(n).padStart(2,'0');
+      $('bannerExpires').value=`${dt.getFullYear()}-${pad(dt.getMonth()+1)}-${pad(dt.getDate())}T${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
+    }else{
+      $('bannerExpires').value='';
+    }
+    syncBannerPreview();
+    $('bannerForm').scrollIntoView({behavior:'smooth',block:'nearest'});
+    return;
+  }
+  const toggleBtn=e.target.closest('button[data-bn-toggle]');
+  if(toggleBtn){
+    const nextActive=toggleBtn.dataset.bnActive==='true';
+    const {data:{user}}=await supabase.auth.getUser();
+    if(nextActive){
+      await supabase.from('site_banners').update({is_active:false}).neq('id','00000000-0000-0000-0000-000000000000');
+    }
+    const {error}=await supabase.from('site_banners').update({is_active:nextActive,updated_by:user?.id||null,updated_at:new Date().toISOString()}).eq('id',toggleBtn.dataset.bnToggle);
+    if(error)message('bannerMgmtMessage',error.message,'error');
+    else{message('bannerMgmtMessage',nextActive?'ব্যানার লাইভ করা হয়েছে।':'ব্যানার অফ করা হয়েছে।');await loadSiteBanners();}
+    return;
+  }
+  const delBtn=e.target.closest('button[data-bn-del]');
+  if(delBtn){
+    if(!confirm('এই ব্যানারটি মুছে ফেলবেন?'))return;
+    const {error}=await supabase.from('site_banners').delete().eq('id',delBtn.dataset.bnDel);
+    if(error)message('bannerMgmtMessage',error.message,'error');
+    else{message('bannerMgmtMessage','ব্যানার মুছে ফেলা হয়েছে।');await loadSiteBanners();}
+  }
+});
+
+loadWorldAdmin();}
 });
 
 function syncEditCategoryOptions(rows=[],currentCat='Campus'){

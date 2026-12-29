@@ -680,6 +680,42 @@
     .lthumb{flex:0 0 64px !important}
   }
 
+
+  /* Dynamic Site Banner Modal (Supabase site_banners) */
+  .promo-backdrop{
+    position:fixed;inset:0;z-index:180;display:none;align-items:center;justify-content:center;
+    padding:18px;background:rgba(2,12,18,.80);backdrop-filter:blur(10px);
+  }
+  .promo-backdrop.open{display:flex}
+  .promo-card{
+    position:relative;width:min(540px,100%);border-radius:20px;overflow:hidden;
+    background:#071f2a;border:1px solid rgba(163,235,217,.30);
+    box-shadow:0 28px 80px rgba(0,0,0,.62),0 0 0 1px rgba(223,185,109,.18);
+    animation:promoIn .28s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes promoIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+  .promo-close{
+    position:absolute;top:12px;right:12px;z-index:3;width:38px;height:38px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.22);background:rgba(4,19,26,.82);color:#fff;
+    font-size:21px;line-height:1;cursor:pointer;
+  }
+  .promo-media img{display:block;width:100%;max-height:64vh;object-fit:contain;background:#04131a}
+  .promo-foot{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    padding:12px 16px;background:linear-gradient(180deg,#092633,#061b24);
+    border-top:1px solid rgba(163,235,217,.14);
+  }
+  .promo-tag{font-size:12.5px;color:var(--gold);font-weight:700}
+  .promo-actions{display:flex;gap:8px;align-items:center}
+  .promo-mute{
+    padding:8px 12px;border-radius:10px;border:1px solid rgba(163,235,217,.22);
+    background:transparent;color:var(--muted);font-size:12px;cursor:pointer;
+  }
+  .promo-cta{
+    padding:8px 14px;border-radius:10px;text-decoration:none;font-size:12px;font-weight:700;
+    background:linear-gradient(135deg,var(--mint),var(--mint-2));color:#04131a;
+  }
+
 </style>
 </head>
 <body>
@@ -1213,7 +1249,86 @@ lightStageEl?.addEventListener('wheel', e => {
 }, { passive: false });
 
 loadWorld();
+
+async function initWorldPromoBanner() {
+  const modal = document.getElementById('promoModal');
+  if (!modal) return;
+
+  try {
+    const { data, error } = await sb
+      .from('site_banners')
+      .select('id,title,image_url,link_url,cta_label,is_active,expires_at,updated_at')
+      .eq('is_active', true)
+      .order('updated_at', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    if (error || !data) return;
+    if (data.expires_at && new Date(data.expires_at).getTime() <= Date.now()) return;
+    if (!/^https:\/\//i.test(String(data.image_url || '').trim())) return;
+
+    const hideKey = `promo_hide_${data.id}_${data.updated_at || ''}`;
+    if (Date.now() < Number(localStorage.getItem(hideKey) || 0)) return;
+
+    const imgEl = document.getElementById('promoImg');
+    const tagEl = document.getElementById('promoTag');
+    const linkEl = document.getElementById('promoLink');
+
+    imgEl.src = data.image_url;
+    imgEl.alt = data.title || 'বিশেষ ঘোষণা';
+    tagEl.textContent = data.title || 'বিশেষ ঘোষণা';
+
+    const safeLink = String(data.link_url || '').trim();
+    if (/^(https:\/\/|\.\/|\/|#)/i.test(safeLink)) {
+      linkEl.href = safeLink;
+      linkEl.style.display = 'inline-flex';
+    } else {
+      linkEl.style.display = 'none';
+    }
+    linkEl.textContent = data.cta_label || 'বিস্তারিত দেখুন ↗';
+
+    const closeModal = () => {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    };
+
+    document.getElementById('promoClose').onclick = closeModal;
+    modal.onclick = e => { if (e.target === modal) closeModal(); };
+    document.getElementById('promoHideToday').onclick = () => {
+      localStorage.setItem(hideKey, String(Date.now() + 24 * 60 * 60 * 1000));
+      closeModal();
+    };
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+    });
+
+    setTimeout(() => {
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+    }, 650);
+  } catch {}
+}
+
+initWorldPromoBanner();
+
 </script>
 <div class="light-toast" id="lightToast" role="status" aria-live="polite"></div>
+
+<div class="promo-backdrop" id="promoModal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="promo-card">
+    <button type="button" class="promo-close" id="promoClose" aria-label="বন্ধ করুন">×</button>
+    <div class="promo-media">
+      <img id="promoImg" src="" alt="বিশেষ ঘোষণা">
+    </div>
+    <div class="promo-foot">
+      <span class="promo-tag" id="promoTag">বিশেষ ঘোষণা</span>
+      <div class="promo-actions">
+        <button type="button" class="promo-mute" id="promoHideToday">আজ আর না</button>
+        <a class="promo-cta" id="promoLink" href="./index.html">বিস্তারিত দেখুন ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>
