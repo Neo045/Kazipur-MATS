@@ -134,6 +134,13 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(22,169,158,.10),transpa
 .wg-modal-preview img{width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid #d5e6df;flex:none}
 .wg-modal-preview small{display:block;color:var(--muted);font-size:10.5px;overflow-wrap:anywhere}
 
+
+.wg-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.wg-stat{background:#f7fbf9;border:1px solid #e0ebe7;border-radius:10px;padding:11px 13px}
+.wg-stat small{display:block;font:800 9px Manrope;letter-spacing:.07em;text-transform:uppercase;color:#627b82}
+.wg-stat strong{display:block;font:800 18px Manrope;color:#061b25;margin-top:2px}
+@media(max-width:520px){.wg-stats{gap:7px}.wg-stat{padding:10px}.wg-stat strong{font-size:15px}}
+
 </style></head>
 <body>
 <div id="authView" class="auth-wrap">
@@ -222,6 +229,11 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(22,169,158,.10),transpa
     <a class="btn secondary" href="./world.html" target="_blank" rel="noopener">View World ↗</a>
   </div>
   <div id="worldMessage" class="message" style="margin-top:12px"></div>
+  <div class="wg-stats" aria-label="World Gallery Stats">
+    <div class="wg-stat"><small>মোট ছবি</small><strong id="wgStatTotal">0</strong></div>
+    <div class="wg-stat"><small>ক্যাটাগরি</small><strong id="wgStatCats">0</strong></div>
+    <div class="wg-stat"><small>লাইভ সিঙ্ক</small><strong id="wgStatSync">Checking…</strong></div>
+  </div>
   <form id="worldForm" class="security-form">
     <div class="two">
       <div class="field"><label for="wgTitle">ছবির টাইটেল *</label><input id="wgTitle" required placeholder="e.g. Campus Morning View"></div>
@@ -832,9 +844,12 @@ async function loadWorldAdmin(keepCategory=''){
   const list=$('worldAdminList');
   if(!list)return;
   const {data,error}=await supabase.from('world_gallery').select('*').order('created_at',{ascending:false});
-  if(error){message('worldMessage',error.message,'error');list.innerHTML='<div class="empty">Could not load photos.</div>';return;}
+  if(error){if($('wgStatSync'))$('wgStatSync').textContent='Offline';message('worldMessage',error.message,'error');list.innerHTML='<div class="empty">Could not load photos.</div>';return;}
   const rows=data||[];
   worldAdminRows=rows;
+  if($('wgStatTotal'))$('wgStatTotal').textContent=String(rows.length);
+  if($('wgStatCats'))$('wgStatCats').textContent=String(new Set(rows.map(x=>normalizeWorldCategory(x.category)||'Campus')).size);
+  if($('wgStatSync'))$('wgStatSync').textContent='Supabase Live';
   syncWorldCategoryOptions(rows,keepCategory);
   if(!rows.length){list.innerHTML='<div class="empty">এখনো কোনো ছবি যোগ করা হয়নি।</div>';return;}
   list.innerHTML=rows.map(r=>`
