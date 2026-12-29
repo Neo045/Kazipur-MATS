@@ -122,6 +122,18 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(22,169,158,.10),transpa
 .attachment-thumb{width:54px;height:54px;object-fit:cover;border-radius:7px;border:1px solid #d5e6df;flex:none}
 .attachment-meta{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
 
+
+/* World Gallery Edit Modal */
+.wg-modal-backdrop{position:fixed;inset:0;z-index:120;background:rgba(4,19,26,.68);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:18px}
+.wg-modal-backdrop.open{display:flex}
+.wg-modal{width:min(520px,100%);background:#fff;border:1px solid #dce8e4;border-radius:14px;padding:22px 24px;box-shadow:0 24px 64px rgba(6,27,37,.28);color:var(--ink)}
+.wg-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.wg-modal-head h3{margin:0;font:800 16px Manrope;color:var(--deep)}
+.wg-modal-close{border:1px solid #dce8e4;background:#f3f7f5;color:var(--deep);width:34px;height:34px;border-radius:8px;font-size:18px;line-height:1;display:grid;place-items:center}
+.wg-modal-preview{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:9px;background:#f5faf8;border:1px solid #dce8e4;margin-bottom:14px}
+.wg-modal-preview img{width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid #d5e6df;flex:none}
+.wg-modal-preview small{display:block;color:var(--muted);font-size:10.5px;overflow-wrap:anywhere}
+
 </style></head>
 <body>
 <div id="authView" class="auth-wrap">
@@ -224,6 +236,42 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(22,169,158,.10),transpa
   </form>
   <div id="worldAdminList" class="adm-cards" style="margin-top:14px"><div class="empty">Loading World photos…</div></div>
 </section>
+<div id="wgEditModal" class="wg-modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="wgEditHeading">
+  <div class="wg-modal">
+    <div class="wg-modal-head">
+      <h3 id="wgEditHeading">ছবির তথ্য এডিট করুন</h3>
+      <button type="button" class="wg-modal-close" id="wgEditCloseBtn" aria-label="বন্ধ করুন">×</button>
+    </div>
+    <div class="wg-modal-preview">
+      <img id="wgEditThumb" src="" alt="Preview">
+      <div>
+        <strong id="wgEditUrlLabel" style="font-size:11.5px;color:var(--deep);display:block">বর্তমান ছবি অপরিবর্তিত থাকবে</strong>
+        <small id="wgEditIdHint"></small>
+      </div>
+    </div>
+    <div id="wgEditMessage" class="message"></div>
+    <form id="wgEditForm">
+      <input type="hidden" id="wgEditId">
+      <div class="field">
+        <label for="wgEditTitle">ছবির টাইটেল *</label>
+        <input id="wgEditTitle" required maxlength="180">
+      </div>
+      <div class="field">
+        <label for="wgEditCategory">ক্যাটাগরি</label>
+        <select id="wgEditCategory"></select>
+        <input id="wgEditCustomCategory" type="text" placeholder="নতুন ক্যাটাগরির নাম লিখুন (যেমন: Hostel বা ল্যাব)" style="display:none;margin-top:8px">
+      </div>
+      <div class="field">
+        <label for="wgEditCaption">ছোট বিবরণ (Optional)</label>
+        <input id="wgEditCaption" maxlength="400" placeholder="e.g. Main gate, Kazipur">
+      </div>
+      <div class="actions">
+        <button type="submit" class="btn" id="wgEditSaveBtn">Save changes</button>
+        <button type="button" class="btn secondary" id="wgEditCancelBtn">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
 
   <section id="directPasswordBox" class="security-card hidden">
     <div class="security-head">
@@ -751,12 +799,43 @@ function syncCustomCategoryField(){
 }
 $('wgCategory')?.addEventListener('change',syncCustomCategoryField);
 
-async function loadWorldAdmin(){
+const DEFAULT_WORLD_CATEGORIES=['Campus','Events','Community','Academic'];
+
+function syncWorldCategoryOptions(rows=[],preferredValue=''){
+  const sel=$('wgCategory');
+  if(!sel)return;
+  const previous=preferredValue||(sel.value==='__custom__'?($('wgCustomCategory')?.value||''):sel.value)||'Campus';
+  const normalizedPrev=normalizeWorldCategory(previous);
+  const dynamicCats=Array.from(new Set(
+    (rows||[])
+      .map(r=>normalizeWorldCategory(r.category))
+      .filter(Boolean)
+  ));
+  const merged=Array.from(new Set([...DEFAULT_WORLD_CATEGORIES,...dynamicCats]));
+
+  sel.innerHTML=[
+    ...merged.map(cat=>`<option value="${escapeText(cat)}">${escapeText(cat)}</option>`),
+    '<option value="__custom__">+ নতুন ক্যাটাগরি…</option>'
+  ].join('');
+
+  if(preferredValue==='__custom__'){
+    sel.value='__custom__';
+  }else if(merged.includes(normalizedPrev)){
+    sel.value=normalizedPrev;
+  }else{
+    sel.value='Campus';
+  }
+  syncCustomCategoryField();
+}
+
+async function loadWorldAdmin(keepCategory=''){
   const list=$('worldAdminList');
   if(!list)return;
   const {data,error}=await supabase.from('world_gallery').select('*').order('created_at',{ascending:false});
   if(error){message('worldMessage',error.message,'error');list.innerHTML='<div class="empty">Could not load photos.</div>';return;}
   const rows=data||[];
+  worldAdminRows=rows;
+  syncWorldCategoryOptions(rows,keepCategory);
   if(!rows.length){list.innerHTML='<div class="empty">এখনো কোনো ছবি যোগ করা হয়নি।</div>';return;}
   list.innerHTML=rows.map(r=>`
     <div class="adm-card">
@@ -765,16 +844,19 @@ async function loadWorldAdmin(){
         <div class="adm-info">
           <div class="adm-email">${escapeText(r.title)}</div>
           <div class="adm-badges"><span class="role-pill">${escapeText(r.category||'Campus')}</span></div>
+          ${r.caption?`<div style="font-size:10.5px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere">${escapeText(r.caption)}</div>`:''}
         </div>
       </div>
       <div class="adm-card-actions">
-        <button type="button" class="btn danger" data-wg-del="${r.id}">Delete</button>
+        <button type="button" class="btn secondary" data-wg-edit="${escapeText(r.id)}">Edit</button>
+        <button type="button" class="btn danger" data-wg-del="${escapeText(r.id)}">Delete</button>
       </div>
     </div>
   `).join('');
 }
 
 let wgPreviewUrl=null;
+let worldAdminRows=[];
 $('wgFile')?.addEventListener('change',()=>{
   if(wgPreviewUrl){URL.revokeObjectURL(wgPreviewUrl);wgPreviewUrl=null;}
   const f=$('wgFile').files?.[0];
@@ -846,7 +928,7 @@ $('worldForm')?.addEventListener('submit',async e=>{
     syncCustomCategoryField();
     if($('wgFilePreview')){$('wgFilePreview').classList.add('hidden');$('wgFilePreview').innerHTML='';}
     message('worldMessage','ছবি সফলভাবে World-এ যুক্ত হয়েছে!');
-    await loadWorldAdmin();
+    await loadWorldAdmin(normalizedCat);
   }catch(err){
     if(uploadedPath)await supabase.storage.from('notice-files').remove([uploadedPath]);
     message('worldMessage',err.message,'error');
@@ -855,12 +937,110 @@ $('worldForm')?.addEventListener('submit',async e=>{
 });
 
 $('worldAdminList')?.addEventListener('click',async e=>{
+  const editBtn=e.target.closest('button[data-wg-edit]');
+  if(editBtn){
+    const row=worldAdminRows.find(x=>String(x.id)===String(editBtn.dataset.wgEdit));
+    if(row)openWgEditModal(row);
+    return;
+  }
   const del=e.target.closest('button[data-wg-del]');
   if(!del)return;
   if(!confirm('এই ছবিটি World থেকে মুছে ফেলবেন?'))return;
   const {error}=await supabase.from('world_gallery').delete().eq('id',del.dataset.wgDel);
   if(error)message('worldMessage',error.message,'error');
-  else{message('worldMessage','ছবি মুছে ফেলা হয়েছে।');await loadWorldAdmin();}
+  else{message('worldMessage','ছবি মুছে ফেলা হয়েছে।');await function syncEditCategoryOptions(rows=[],currentCat='Campus'){
+  const sel=$('wgEditCategory');
+  if(!sel)return;
+  const normalizedCur=normalizeWorldCategory(currentCat)||'Campus';
+  const dynamicCats=Array.from(new Set(
+    (rows||[]).map(r=>normalizeWorldCategory(r.category)).filter(Boolean)
+  ));
+  const merged=Array.from(new Set([...DEFAULT_WORLD_CATEGORIES,...dynamicCats]));
+  if(normalizedCur && !merged.includes(normalizedCur) && normalizedCur!=='__custom__'){
+    merged.push(normalizedCur);
+  }
+  sel.innerHTML=[
+    ...merged.map(cat=>`<option value="${escapeText(cat)}">${escapeText(cat)}</option>`),
+    '<option value="__custom__">+ নতুন ক্যাটাগরি…</option>'
+  ].join('');
+  sel.value=merged.includes(normalizedCur)?normalizedCur:'Campus';
+  syncEditCustomCategoryField();
+}
+function syncEditCustomCategoryField(){
+  const sel=$('wgEditCategory');
+  const inp=$('wgEditCustomCategory');
+  if(!sel||!inp)return;
+  const isCustom=sel.value==='__custom__';
+  inp.style.display=isCustom?'block':'none';
+  inp.required=isCustom;
+  if(isCustom)inp.focus();
+  else inp.value='';
+}
+$('wgEditCategory')?.addEventListener('change',syncEditCustomCategoryField);
+
+function openWgEditModal(row){
+  if(!row)return;
+  clearMessage('wgEditMessage');
+  $('wgEditId').value=row.id;
+  $('wgEditTitle').value=row.title||'';
+  $('wgEditCaption').value=row.caption||'';
+  $('wgEditThumb').src=row.image_url||'';
+  $('wgEditIdHint').textContent=`ID: ${row.id}`;
+  syncEditCategoryOptions(worldAdminRows,row.category||'Campus');
+  const modal=$('wgEditModal');
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden','false');
+  $('wgEditTitle').focus();
+}
+function closeWgEditModal(){
+  const modal=$('wgEditModal');
+  if(!modal)return;
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden','true');
+  $('wgEditForm')?.reset();
+  syncEditCustomCategoryField();
+  clearMessage('wgEditMessage');
+}
+$('wgEditCloseBtn')?.addEventListener('click',closeWgEditModal);
+$('wgEditCancelBtn')?.addEventListener('click',closeWgEditModal);
+$('wgEditModal')?.addEventListener('click',e=>{if(e.target===$('wgEditModal'))closeWgEditModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape' && $('wgEditModal')?.classList.contains('open'))closeWgEditModal();});
+
+$('wgEditForm')?.addEventListener('submit',async e=>{
+  e.preventDefault();
+  clearMessage('wgEditMessage');
+  const btn=$('wgEditSaveBtn');
+  btn.disabled=true;
+  btn.textContent='Saving…';
+  try{
+    const id=$('wgEditId').value;
+    const title=$('wgEditTitle').value.trim();
+    if(!title)throw new Error('ছবির টাইটেল দিন।');
+    const rawCat=$('wgEditCategory').value==='__custom__'
+      ? ($('wgEditCustomCategory')?.value||'')
+      : $('wgEditCategory').value;
+    const category=normalizeWorldCategory(rawCat);
+    if(!category)throw new Error('ক্যাটাগরির নাম দিন।');
+    const caption=$('wgEditCaption').value.trim();
+
+    const {error}=await supabase
+      .from('world_gallery')
+      .update({title,category,caption})
+      .eq('id',id);
+    if(error)throw error;
+
+    closeWgEditModal();
+    message('worldMessage','ছবির তথ্য সফলভাবে আপডেট হয়েছে!');
+    await loadWorldAdmin(category);
+  }catch(err){
+    message('wgEditMessage',err.message||'আপডেট করা যায়নি।','error');
+  }finally{
+    btn.disabled=false;
+    btn.textContent='Save changes';
+  }
+});
+
+loadWorldAdmin();}
 });
 
 loadWorldAdmin();
