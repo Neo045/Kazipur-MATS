@@ -367,6 +367,319 @@
   }
   .light-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
+
+  /* Museum-Grade Pro Lightbox */
+  .lightbox{
+    justify-content:space-between;gap:10px;padding:16px 18px 14px;
+    background:radial-gradient(circle at 50% 25%, rgba(16,66,82,.35), rgba(2,10,16,.97) 72%);
+  }
+  .light-top{
+    position:relative;top:auto;right:auto;width:min(1100px,100%);
+    display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+    padding:8px 12px;border-radius:16px;
+    background:rgba(9,36,48,.78);border:1px solid var(--line);backdrop-filter:blur(14px);
+  }
+  .light-top-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .light-top-right{display:flex;align-items:center;gap:6px}
+  .icon-btn{height:36px;padding:0 12px;font-size:11.5px;background:rgba(255,255,255,.06)}
+  .icon-btn.active-zoom{background:var(--mint);color:#04131a;border-color:transparent}
+  .light-stage{
+    position:relative;flex:1;width:min(1140px,100%);min-height:0;
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+    border-radius:18px;border:1px solid rgba(163,235,217,.12);
+    background:rgba(3,14,20,.65);touch-action:none;
+  }
+  .lightbox img{
+    max-width:100%;max-height:100%;border-radius:12px;object-fit:contain;
+    transform-origin:center center;transition:transform .2s cubic-bezier(.2,.8,.2,1);
+    user-select:none;-webkit-user-drag:none;cursor:grab;
+  }
+  .lightbox img.zoomed{cursor:grabbing;transition:none}
+  .nav-btn{
+    position:absolute;top:50%;transform:translateY(-50%);z-index:5;
+    width:44px;height:44px;border-radius:50%;
+    border:1px solid var(--line);background:rgba(4,19,26,.78);color:#fff;
+    font-size:22px;cursor:pointer;backdrop-filter:blur(8px);
+  }
+  .prev-btn{left:14px}.next-btn{right:14px}
+  .light-bottom{
+    width:min(1040px,100%);display:flex;flex-direction:column;gap:10px;align-items:center;
+  }
+  .light-cap{max-width:780px;text-align:center}
+  .light-meta-row{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:3px}
+  .light-cat-pill{
+    padding:2px 9px;border-radius:999px;background:rgba(163,235,217,.15);
+    border:1px solid rgba(163,235,217,.35);color:var(--mint);
+    font:700 10px Manrope,sans-serif;letter-spacing:.07em;text-transform:uppercase;
+  }
+  .light-thumbs{
+    width:100%;display:flex;gap:7px;overflow-x:auto;padding:6px 8px;border-radius:14px;
+    background:rgba(7,28,38,.78);border:1px solid var(--line);
+    scrollbar-width:thin;scrollbar-color:rgba(163,235,217,.35) transparent;
+  }
+  .lthumb{
+    flex:0 0 64px;aspect-ratio:4/3;border-radius:8px;overflow:hidden;
+    border:1.5px solid transparent;opacity:.58;cursor:pointer;transition:.18s ease;
+  }
+  .lthumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .lthumb.active{opacity:1;border-color:var(--gold);transform:scale(1.04)}
+  @media(max-width:700px){
+    .lightbox{padding:10px 10px 12px}
+    .light-top{padding:7px 9px;border-radius:14px}
+    .icon-btn{height:33px;padding:0 10px;font-size:11px}
+    .nav-btn{width:36px;height:36px;font-size:18px}
+    .prev-btn{left:8px}.next-btn{right:8px}
+    .lthumb{flex-basis:54px}
+  }
+
+
+  /* Ultra Premium Lightbox Controls */
+  .lightbox{
+    padding:14px 16px;
+    gap:10px;
+    background:
+      radial-gradient(ellipse 80% 45% at 50% 18%, rgba(28,186,168,.14), transparent 65%),
+      radial-gradient(circle at 85% 88%, rgba(223,185,109,.10), transparent 45%),
+      rgba(2,10,15,.97);
+  }
+  .light-top{
+    width:min(1140px,100%);
+    padding:7px 10px;
+    border-radius:18px;
+    background:linear-gradient(135deg, rgba(13,47,62,.88), rgba(6,24,33,.92));
+    border:1px solid rgba(163,235,217,.22);
+    box-shadow:0 16px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.10);
+    gap:8px;
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    scrollbar-width:none;
+  }
+  .light-top::-webkit-scrollbar{display:none}
+  .light-top-left,.light-top-right{
+    display:flex;align-items:center;gap:6px;flex-wrap:nowrap;flex-shrink:0;
+  }
+  .zoom-seg{
+    display:inline-flex;align-items:center;
+    padding:2px;border-radius:999px;
+    background:rgba(3,14,20,.72);
+    border:1px solid rgba(163,235,217,.18);
+  }
+  .zoom-seg .icon-btn{
+    border:0;background:transparent;height:30px;padding:0 9px;font-size:11px;border-radius:999px;
+  }
+  .zoom-seg .zoom-pct{
+    min-width:44px;justify-content:center;color:var(--mint);font-weight:800;font-size:10.5px;
+  }
+  .zoom-seg .zoom-pct.active-zoom{
+    background:linear-gradient(135deg,var(--mint),var(--mint-2));color:#04131a;
+  }
+  .icon-btn{
+    height:34px;padding:0 12px;border-radius:999px;
+    border:1px solid rgba(163,235,217,.18);
+    background:linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.03));
+    color:var(--ink);font:700 11.5px "Hind Siliguri",Manrope,sans-serif;
+    white-space:nowrap;flex-shrink:0;
+    box-shadow:0 4px 12px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.08);
+    transition:transform .16s ease, border-color .16s ease, background .16s ease, color .16s ease;
+  }
+  .icon-btn:hover{
+    border-color:var(--mint);color:var(--mint);transform:translateY(-1px);
+    background:rgba(163,235,217,.14);
+  }
+  .icon-btn:active{transform:translateY(0) scale(.97)}
+  .icon-btn.share-btn{
+    border-color:rgba(223,185,109,.45);
+    background:linear-gradient(135deg, rgba(223,185,109,.22), rgba(223,185,109,.08));
+    color:#f9e6b8;
+  }
+  .icon-btn.raw-btn{
+    background:linear-gradient(135deg,var(--mint),var(--mint-2));
+    color:#04131a;border-color:transparent;
+    box-shadow:0 6px 18px rgba(95,212,190,.28);
+  }
+  .icon-btn.close{
+    width:34px;padding:0;justify-content:center;font-size:19px;
+    background:rgba(255,95,95,.12);border-color:rgba(255,130,130,.32);color:#ffd2d2;
+  }
+  .icon-btn.close:hover{background:rgba(255,95,95,.26);border-color:#ff8a8a;color:#fff}
+
+  .light-stage{
+    border-radius:20px;
+    border:1px solid rgba(163,235,217,.16);
+    background:radial-gradient(circle at 50% 50%, rgba(12,42,56,.65), rgba(2,10,15,.92));
+    box-shadow:inset 0 0 60px rgba(0,0,0,.55);
+  }
+  .nav-btn{
+    width:46px;height:46px;border-radius:50%;
+    border:1px solid rgba(163,235,217,.28);
+    background:linear-gradient(145deg, rgba(13,47,62,.88), rgba(4,19,26,.92));
+    color:var(--mint);font-size:23px;
+    box-shadow:0 10px 26px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.14);
+    transition:transform .18s ease, border-color .18s ease, background .18s ease;
+  }
+  .nav-btn:hover{
+    border-color:var(--gold);color:#fff;
+    transform:translateY(-50%) scale(1.06);
+  }
+  .nav-btn:active{transform:translateY(-50%) scale(.94)}
+  .prev-btn{left:14px}.next-btn{right:14px}
+
+  .light-bottom{
+    width:min(1080px,100%);
+    padding:10px 12px 12px;
+    border-radius:18px;
+    background:linear-gradient(180deg, rgba(9,36,48,.78), rgba(5,20,28,.90));
+    border:1px solid rgba(163,235,217,.16);
+    backdrop-filter:blur(14px);
+    gap:8px;
+  }
+  .light-thumbs{
+    background:rgba(3,14,20,.65);
+    border-radius:13px;padding:6px 8px;gap:7px;
+  }
+  .lthumb{
+    flex:0 0 62px;border-radius:9px;
+    border:1.5px solid rgba(163,235,217,.14);opacity:.55;
+  }
+  .lthumb.active{
+    opacity:1;border-color:var(--gold);
+    box-shadow:0 0 0 2px rgba(223,185,109,.28);
+  }
+  @media(max-width:700px){
+    .lightbox{padding:10px 10px 12px;gap:8px}
+    .light-top{padding:6px 8px;border-radius:15px}
+    .zoom-seg .icon-btn{height:28px;padding:0 7px;font-size:10.5px}
+    .zoom-seg .zoom-pct{min-width:38px;font-size:10px}
+    .icon-btn{height:32px;padding:0 10px;font-size:11px}
+    .icon-btn.close{width:32px;font-size:17px}
+    .nav-btn{width:38px;height:38px;font-size:19px}
+    .prev-btn{left:8px}.next-btn{right:8px}
+    .light-bottom{padding:8px 10px 10px;border-radius:15px}
+    .lthumb{flex-basis:52px}
+  }
+
+
+  /* Profession Mode Refinements */
+  .light-top{
+    justify-content:space-between;
+    padding:6px 8px;
+    border-radius:999px;
+    gap:6px;
+  }
+  .action-seg{
+    display:inline-flex;align-items:center;gap:4px;
+    padding:2px;border-radius:999px;
+    background:rgba(3,14,20,.58);
+    border:1px solid rgba(163,235,217,.14);
+    flex-shrink:0;
+  }
+  .action-seg .icon-btn{border:0;background:transparent;box-shadow:none;height:30px;padding:0 10px;font-size:11px}
+  .action-seg .icon-btn.share-btn{
+    background:linear-gradient(135deg, rgba(223,185,109,.24), rgba(223,185,109,.10));
+    color:#f9e6b8;
+  }
+  .light-top-right .raw-btn{height:32px;padding:0 11px;font-size:11px}
+  .light-top-right .close{width:32px;height:32px;font-size:18px}
+  .light-stage{
+    border-radius:22px;
+    border:1px solid rgba(163,235,217,.18);
+    background:
+      radial-gradient(circle at 50% 50%, rgba(16,58,74,.55), rgba(2,10,15,.95) 78%);
+  }
+  .light-bottom{
+    padding:10px 14px 12px;
+    border-radius:20px;
+    background:linear-gradient(180deg, rgba(8,33,44,.86), rgba(4,18,25,.96));
+    border:1px solid rgba(163,235,217,.18);
+    box-shadow:0 18px 44px rgba(0,0,0,.5);
+  }
+  .light-meta-row{gap:8px;margin-bottom:4px}
+  .light-counter{font-size:10.5px;letter-spacing:.12em}
+  .light-cap b{font-size:15.5px;letter-spacing:-.01em}
+  .light-cap small{display:block;margin-top:2px;font-size:12px;color:#a8c2c8}
+  @media(max-width:700px){
+    .light-top{padding:5px 6px;border-radius:16px;gap:5px}
+    .zoom-seg .icon-btn{height:26px;padding:0 6px;font-size:10px}
+    .zoom-seg .zoom-pct{min-width:34px;font-size:9.5px}
+    .action-seg .icon-btn{height:26px;padding:0 8px;font-size:10px}
+    .light-top-right{gap:4px}
+    .light-top-right .raw-btn{height:28px;padding:0 9px;font-size:10px}
+    .light-top-right .close{width:28px;height:28px;font-size:16px}
+    .light-cap b{font-size:13.5px}
+    .light-cap small{font-size:11px}
+  }
+
+
+  /* Touch-Safe Pro Lightbox Override */
+  .light-top{
+    flex-wrap:wrap !important;
+    overflow-x:visible !important;
+    border-radius:20px !important;
+    padding:8px 10px !important;
+    gap:8px !important;
+  }
+  .zoom-seg{height:40px;padding:3px !important}
+  .zoom-seg .icon-btn{
+    height:34px !important;min-width:36px !important;padding:0 11px !important;font-size:13px !important;
+  }
+  .zoom-seg .zoom-pct{min-width:54px !important;font-size:11.5px !important}
+  .action-seg{height:40px;padding:3px !important;gap:5px !important}
+  .action-seg .icon-btn{height:34px !important;padding:0 13px !important;font-size:12px !important}
+  .light-top-right{gap:7px !important}
+  .light-top-right .raw-btn{height:38px !important;padding:0 14px !important;font-size:12px !important}
+  .light-top-right .close{width:38px !important;height:38px !important;font-size:20px !important}
+
+  @media(max-width:700px){
+    .light-top{
+      display:grid !important;
+      grid-template-columns:1fr auto !important;
+      align-items:center !important;
+      gap:8px !important;
+      padding:8px 10px !important;
+      border-radius:18px !important;
+    }
+    .zoom-seg{
+      grid-column:1 / -1;
+      width:100%;
+      justify-content:space-between;
+      height:44px !important;
+      padding:3px !important;
+    }
+    .zoom-seg .icon-btn{
+      flex:1;
+      height:38px !important;
+      min-width:44px !important;
+      font-size:15px !important;
+    }
+    .zoom-seg .zoom-pct{flex:1.2;font-size:12px !important}
+    .action-seg{
+      width:100%;
+      justify-content:space-between;
+      height:44px !important;
+      padding:3px !important;
+      gap:5px !important;
+    }
+    .action-seg .icon-btn{
+      flex:1;
+      height:38px !important;
+      padding:0 10px !important;
+      font-size:12px !important;
+    }
+    .light-top-right{gap:6px !important}
+    .light-top-right .raw-btn{
+      height:42px !important;
+      padding:0 13px !important;
+      font-size:12px !important;
+    }
+    .light-top-right .close{
+      width:42px !important;
+      height:42px !important;
+      font-size:21px !important;
+    }
+    .nav-btn{width:44px !important;height:44px !important;font-size:21px !important}
+    .lthumb{flex:0 0 64px !important}
+  }
+
 </style>
 </head>
 <body>
@@ -415,22 +728,37 @@
 </div>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
-  <div class="light-top">
-    <button class="icon-btn" id="copyLinkBtn" type="button">লিংক কপি</button>
-    <button class="icon-btn" id="copyCapBtn" type="button">ক্যাপশন</button>
-    <button class="icon-btn" id="shareBtn" type="button">শেয়ার</button>
-    <a class="icon-btn" id="openRawBtn" href="#" target="_blank" rel="noopener">আসল ছবি ↗</a>
-    <button class="icon-btn close" id="closeBtn" type="button" aria-label="বন্ধ করুন">×</button>
+  <div class="light-top" role="toolbar" aria-label="Gallery viewer controls">
+    <div class="zoom-seg" role="group" aria-label="Zoom controls">
+      <button class="icon-btn" id="zoomOutBtn" type="button" title="Zoom out">−</button>
+      <button class="icon-btn zoom-pct" id="zoomResetBtn" type="button" title="Reset zoom">100%</button>
+      <button class="icon-btn" id="zoomInBtn" type="button" title="Zoom in">+</button>
+    </div>
+    <div class="action-seg" role="group" aria-label="Item actions">
+      <button class="icon-btn" id="copyLinkBtn" type="button">লিংক</button>
+      <button class="icon-btn" id="copyCapBtn" type="button">ক্যাপশন</button>
+      <button class="icon-btn share-btn" id="shareBtn" type="button">শেয়ার</button>
+    </div>
+    <div class="light-top-right">
+      <a class="icon-btn raw-btn" id="openRawBtn" href="#" target="_blank" rel="noopener">আসল ↗</a>
+      <button class="icon-btn close" id="closeBtn" type="button" aria-label="বন্ধ করুন">×</button>
+    </div>
   </div>
-  <button class="nav-btn prev-btn" id="prevBtn" type="button" aria-label="আগের ছবি">‹</button>
-  <div class="light-stage">
+  <div class="light-stage" id="lightStage">
+    <button class="nav-btn prev-btn" id="prevBtn" type="button" aria-label="আগের ছবি">‹</button>
     <img id="lightImg" alt="">
+    <button class="nav-btn next-btn" id="nextBtn" type="button" aria-label="পরের ছবি">›</button>
   </div>
-  <button class="nav-btn next-btn" id="nextBtn" type="button" aria-label="পরের ছবি">›</button>
-  <div class="light-cap">
-    <div class="light-counter" id="lightCounter"></div>
-    <b id="lightTitle"></b>
-    <small id="lightCaption"></small>
+  <div class="light-bottom">
+    <div class="light-cap">
+      <div class="light-meta-row">
+        <span class="light-counter" id="lightCounter"></span>
+        <span class="light-cat-pill" id="lightCatPill"></span>
+      </div>
+      <b id="lightTitle"></b>
+      <small id="lightCaption"></small>
+    </div>
+    <div class="light-thumbs" id="lightThumbs" aria-label="থাম্বনেইল নেভিগেশন"></div>
   </div>
 </div>
 
@@ -611,19 +939,46 @@ function syncActiveReel(url) {
     if (active) reel.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
   });
 }
+let zoomScale = 1, panX = 0, panY = 0, isPanning = false, panStartX = 0, panStartY = 0;
+function applyTransform() {
+  const img = document.getElementById('lightImg');
+  const resetBtn = document.getElementById('zoomResetBtn');
+  img.style.transform = `translate(${panX}px, ${panY}px) scale(${zoomScale})`;
+  img.classList.toggle('zoomed', zoomScale > 1);
+  if (resetBtn) resetBtn.textContent = `${Math.round(zoomScale * 100)}%`;
+  resetBtn?.classList.toggle('active-zoom', zoomScale > 1);
+}
+function resetZoom() { zoomScale = 1; panX = 0; panY = 0; applyTransform(); }
+function renderLightThumbs() {
+  const box = document.getElementById('lightThumbs');
+  if (!box) return;
+  box.innerHTML = visibleList.map((it, i) => `
+    <div class="lthumb ${i === currentIdx ? 'active' : ''}" data-i="${i}">
+      <img src="${safe(it.image_url)}" alt="${safe(it.title || '')}" loading="lazy">
+    </div>
+  `).join('');
+  box.querySelectorAll('.lthumb').forEach(el => {
+    el.onclick = () => openLight(Number(el.dataset.i));
+  });
+  const active = box.querySelector('.lthumb.active');
+  if (active) active.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+}
 function openLight(idx) {
   if (!visibleList.length) return;
   currentIdx = (idx + visibleList.length) % visibleList.length;
   const item = visibleList[currentIdx];
   const lightImg = document.getElementById('lightImg');
+  resetZoom();
   lightImg.src = item.image_url;
   lightImg.alt = item.title || '';
   document.getElementById('openRawBtn').href = item.image_url;
   document.getElementById('lightCounter').textContent = `${currentIdx + 1} / ${visibleList.length}`;
+  document.getElementById('lightCatPill').textContent = catLabel(item.category);
   document.getElementById('lightTitle').textContent = item.title || '';
   document.getElementById('lightCaption').textContent = item.caption || '';
   lightbox.classList.add('open');
   lightbox.setAttribute('aria-hidden', 'false');
+  renderLightThumbs();
   syncActiveReel(item.image_url);
   prefetchNeighbor((currentIdx + 1) % visibleList.length);
   prefetchNeighbor((currentIdx - 1 + visibleList.length) % visibleList.length);
@@ -664,18 +1019,78 @@ document.getElementById('copyLinkBtn').onclick = async () => {
   } catch {}
 };
 
-let touchStartX = 0;
+let touchStartX = 0, touchStartY = 0, touchMoved = false, touchStartedOnStage = false, pinchStartDist = 0, pinchStartScale = 1;
+function getTouchDist(touches) {
+  const dx = touches[0].clientX - touches[1].clientX;
+  const dy = touches[0].clientY - touches[1].clientY;
+  return Math.hypot(dx, dy);
+}
+function clampPan() {
+  const img = document.getElementById('lightImg');
+  const stage = document.getElementById('lightStage');
+  if (!img || !stage) return;
+  if (zoomScale <= 1.01) {
+    panX = 0;
+    panY = 0;
+    return;
+  }
+  const rect = stage.getBoundingClientRect();
+  const maxX = Math.max(0, (rect.width * (zoomScale - 1)) / 2 + 40);
+  const maxY = Math.max(0, (rect.height * (zoomScale - 1)) / 2 + 40);
+  panX = Math.max(-maxX, Math.min(maxX, panX));
+  panY = Math.max(-maxY, Math.min(maxY, panY));
+}
 lightbox.addEventListener('touchstart', e => {
   if (!e.touches?.length) return;
+  touchStartedOnStage = Boolean(e.target.closest('#lightStage')) && !e.target.closest('.nav-btn');
+  if (e.touches.length === 2 && touchStartedOnStage) {
+    pinchStartDist = getTouchDist(e.touches);
+    pinchStartScale = zoomScale;
+    touchMoved = true;
+    return;
+  }
   touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+  touchMoved = false;
+  if (zoomScale > 1 && touchStartedOnStage) {
+    isPanning = true;
+    panStartX = e.touches[0].clientX - panX;
+    panStartY = e.touches[0].clientY - panY;
+  }
+}, { passive: true });
+lightbox.addEventListener('touchmove', e => {
+  if (!lightbox.classList.contains('open') || !e.touches?.length) return;
+  if (e.touches.length === 2 && touchStartedOnStage && pinchStartDist > 0) {
+    const nextDist = getTouchDist(e.touches);
+    zoomScale = Math.max(1, Math.min(3.5, +(pinchStartScale * (nextDist / pinchStartDist)).toFixed(2)));
+    clampPan();
+    applyTransform();
+    touchMoved = true;
+    return;
+  }
+  const dx = e.touches[0].clientX - touchStartX;
+  const dy = e.touches[0].clientY - touchStartY;
+  if (Math.hypot(dx, dy) > 8) touchMoved = true;
+  if (zoomScale > 1 && isPanning) {
+    panX = e.touches[0].clientX - panStartX;
+    panY = e.touches[0].clientY - panStartY;
+    clampPan();
+    applyTransform();
+  }
 }, { passive: true });
 lightbox.addEventListener('touchend', e => {
-  if (!lightbox.classList.contains('open') || !e.changedTouches?.length) return;
+  if (!lightbox.classList.contains('open')) return;
+  if (e.touches && e.touches.length < 2) pinchStartDist = 0;
+  isPanning = false;
+  if (zoomScale > 1) return;
+  if (!touchStartedOnStage || !touchMoved || !e.changedTouches?.length) return;
   const dx = e.changedTouches[0].clientX - touchStartX;
-  if (Math.abs(dx) > 48) {
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.35) {
     if (dx < 0) openLight(currentIdx + 1);
     else openLight(currentIdx - 1);
   }
+  touchStartedOnStage = false;
 }, { passive: true });
 
 document.addEventListener('keydown', e => {
@@ -683,6 +1098,9 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeLight();
   if (e.key === 'ArrowLeft') openLight(currentIdx - 1);
   if (e.key === 'ArrowRight') openLight(currentIdx + 1);
+  if (e.key === '+' || e.key === '=') { zoomScale = Math.min(3.5, +(zoomScale + 0.5).toFixed(2)); applyTransform(); }
+  if (e.key === '-') { zoomScale = Math.max(1, +(zoomScale - 0.5).toFixed(2)); if (zoomScale === 1) { panX = 0; panY = 0; } applyTransform(); }
+  if (e.key === '0') resetZoom();
 });
 
 searchInput.addEventListener('input', renderGrid);
@@ -758,6 +1176,41 @@ window.addEventListener('scroll', () => {
   if (!toolbarEl) return;
   toolbarEl.classList.toggle('sticky-pro', window.scrollY > 260);
 }, { passive: true });
+
+
+const lightImgEl = document.getElementById('lightImg');
+const lightStageEl = document.getElementById('lightStage');
+document.getElementById('zoomInBtn')?.addEventListener('click', () => { zoomScale = Math.min(3.5, +(zoomScale + 0.5).toFixed(2)); applyTransform(); });
+document.getElementById('zoomOutBtn')?.addEventListener('click', () => { zoomScale = Math.max(1, +(zoomScale - 0.5).toFixed(2)); if (zoomScale === 1) { panX = 0; panY = 0; } applyTransform(); });
+document.getElementById('zoomResetBtn')?.addEventListener('click', resetZoom);
+let lastTap = 0;
+lightImgEl?.addEventListener('click', e => {
+  e.stopPropagation();
+  const now = Date.now();
+  if (now - lastTap < 280) {
+    if (zoomScale > 1) resetZoom();
+    else { zoomScale = 2; applyTransform(); }
+  }
+  lastTap = now;
+});
+lightStageEl?.addEventListener('pointerdown', e => {
+  if (zoomScale <= 1 || e.target.closest('.nav-btn')) return;
+  isPanning = true; panStartX = e.clientX - panX; panStartY = e.clientY - panY;
+});
+window.addEventListener('pointermove', e => {
+  if (!isPanning) return;
+  panX = e.clientX - panStartX; panY = e.clientY - panStartY;
+  clampPan();
+  applyTransform();
+});
+window.addEventListener('pointerup', () => { isPanning = false; });
+lightStageEl?.addEventListener('wheel', e => {
+  if (!lightbox.classList.contains('open')) return;
+  e.preventDefault();
+  zoomScale = e.deltaY < 0 ? Math.min(3.5, +(zoomScale + 0.25).toFixed(2)) : Math.max(1, +(zoomScale - 0.25).toFixed(2));
+  if (zoomScale === 1) { panX = 0; panY = 0; }
+  applyTransform();
+}, { passive: false });
 
 loadWorld();
 </script>
