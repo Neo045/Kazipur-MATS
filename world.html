@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#05151d">
-<title>ঘুরে দেখুন Kazipur MATS | World Gallery</title>
+<title>ঘুরে দেখুন Kazipur MATS | Virtual Gallery</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
@@ -722,9 +722,9 @@
 <div class="wrap">
   <header class="top">
     <div class="brand">
-      <div class="eyebrow"><span class="dot"></span> Sirajganj · Visual Archive</div>
+      <div class="eyebrow"><span class="dot"></span> Medical Assistant Training School Kazipur</div>
       <h1>ঘুরে দেখুন Kazipur MATS</h1>
-      <p>সরকারি মেডিকেল ইনস্টিটিউট কাজিপুর · ক্যাম্পাস, একাডেমিক ও কমিউনিটির ছবির World</p>
+      <p>সরকারি মেডিক্যাল এসিস্ট্যান্ট ট্রেনিং স্কুল কাজিপুর · ক্যাম্পাস, একাডেমিক ও কমিউনিটির ছবির World</p>
     </div>
     <div class="top-actions">
       <a class="btn primary" href="./index.html">← মূল সাইটে ফিরুন</a>
@@ -1142,7 +1142,7 @@ document.addEventListener('keydown', e => {
 searchInput.addEventListener('input', renderGrid);
 
 const DEFAULT_WORLD_ITEMS = [
-  { id: 'def-1', title: 'আমাদের ক্যাম্পাস গেট', category: 'Campus', image_url: 'https://i.postimg.cc/mk4GDRFB/IMG-20250501-213354-957.jpg', caption: 'Government Medical Institute Kazipur, Sirajganj' },
+  { id: 'def-1', title: 'আমাদের ক্যাম্পাস গেট', category: 'Campus', image_url: 'https://i.postimg.cc/mk4GDRFB/IMG-20250501-213354-957.jpg', caption: 'Government Medical Assistant Training School Kazipur, Sirajganj' },
   { id: 'def-2', title: 'ক্যাম্পাস ভিউ', category: 'Campus', image_url: 'https://i.postimg.cc/MG2mc1BS/Photo-4.webp', caption: 'Academic building & surrounding grounds' },
   { id: 'def-3', title: 'শিক্ষার্থী ও মুহূর্ত', category: 'Events', image_url: 'https://i.postimg.cc/zXQjrsX3/Photo-2.webp', caption: 'Institute moments' },
   { id: 'def-4', title: 'ক্যাম্পাস জীবন', category: 'Campus', image_url: 'https://i.postimg.cc/3xDZJtd1/Photo-3.webp', caption: 'Campus life' },
@@ -1263,12 +1263,24 @@ async function initWorldPromoBanner() {
       .limit(1)
       .maybeSingle();
 
-    if (error || !data) return;
+    if (error) {
+      console.warn('Banner fetch error:', error);
+      return;
+    }
+    if (!data) return;
     if (data.expires_at && new Date(data.expires_at).getTime() <= Date.now()) return;
     if (!/^https:\/\//i.test(String(data.image_url || '').trim())) return;
 
+    const params = new URLSearchParams(location.search);
+    const forceShow = params.get('banner') === '1';
+    if (params.get('reset_banner') === '1') {
+      Object.keys(localStorage)
+        .filter(k => k.startsWith('promo_hide_'))
+        .forEach(k => localStorage.removeItem(k));
+    }
+
     const hideKey = `promo_hide_${data.id}_${data.updated_at || ''}`;
-    if (Date.now() < Number(localStorage.getItem(hideKey) || 0)) return;
+    if (!forceShow && Date.now() < Number(localStorage.getItem(hideKey) || 0)) return;
 
     const imgEl = document.getElementById('promoImg');
     const tagEl = document.getElementById('promoTag');
@@ -1285,7 +1297,7 @@ async function initWorldPromoBanner() {
     } else {
       linkEl.style.display = 'none';
     }
-    linkEl.textContent = 'বিস্তারিত';
+    linkEl.textContent = (data.cta_label || 'বিস্তারিত').trim();
 
     const closeModal = () => {
       modal.classList.remove('open');
@@ -1303,7 +1315,9 @@ async function initWorldPromoBanner() {
       modal.classList.add('open');
       modal.setAttribute('aria-hidden', 'false');
     }, 650);
-  } catch {}
+  } catch (err) {
+    console.warn('Banner init failed:', err);
+  }
 }
 
 initWorldPromoBanner();

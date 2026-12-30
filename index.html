@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#061922">
-<meta name="description" content="Government Medical Institute Kazipur — Medical Assistant Training Course, Kazipur, Sirajganj.">
-<title>Government Medical Institute Kazipur | Excellence in Healthcare Education</title>
+<meta name="description" content="Government Medical Assistant Training School Kazipur — Medical Assistant Training Course, Kazipur, Sirajganj.">
+<title>Government Medical Assistant Training School Kazipur | Excellence in Healthcare Education</title>
 <meta name="theme-color" content="#061b25">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Government Medical Institute Kazipur","address":{"@type":"PostalAddress","addressLocality":"Kazipur","addressRegion":"Sirajganj","addressCountry":"BD"},"description":"Healthcare education institute offering the Medical Assistant Training Course (MATS).","sameAs":["https://www.facebook.com/share/1APiJeyPFZ/"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Government Medical Assistant Training School Kazipur","address":{"@type":"PostalAddress","addressLocality":"Kazipur","addressRegion":"Sirajganj","addressCountry":"BD"},"description":"Healthcare education institute offering the Medical Assistant Training Course (MATS).","sameAs":["https://www.facebook.com/share/1APiJeyPFZ/"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -958,12 +958,189 @@ footer{padding:28px 0 16px}
   background:linear-gradient(135deg,var(--mint),#5fd4be);color:#04131a;cursor:pointer;border:0;
 }
 
+
+/* Responsive fix for longer school name in header & banner */
+.identity{min-width:0}
+.identity>span:last-child{min-width:0}
+.identity b{line-height:1.25;white-space:normal;overflow-wrap:break-word}
+.announce .container span:first-child{line-height:1.35}
+@media(max-width:680px){
+  header{height:auto;min-height:70px;padding:8px 0}
+  .nav{gap:10px}
+  .identity{gap:10px}
+  .identity b{font-size:11px;line-height:1.22}
+  .identity small{font-size:7.5px;margin-top:2px}
+  .announce .container{padding:5px 0;text-align:center}
+  .links.open{top:100%}
+  .nav-right .links.open{top:72px}
+}
+
+
+/* Pro Horizontal Slide Rail for Notice Categories */
+.notice-filters{
+  position:relative;
+  display:flex !important;
+  flex-wrap:nowrap !important;
+  align-items:center;
+  gap:8px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:4px 28px 6px 2px;
+  scroll-snap-type:x proximity;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+  mask-image:linear-gradient(90deg, #000 0%, #000 91%, transparent 100%);
+  -webkit-mask-image:linear-gradient(90deg, #000 0%, #000 91%, transparent 100%);
+}
+.notice-filters::-webkit-scrollbar{display:none}
+.notice-filters .filter-btn{
+  flex:0 0 auto;
+  scroll-snap-align:start;
+  white-space:nowrap;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:8px 14px;
+  border-radius:999px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(163,235,217,.22);
+  color:#e4f4f0;
+  font:700 11px Manrope,sans-serif;
+  backdrop-filter:blur(10px);
+  transition:transform .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.notice-filters .filter-btn:hover{
+  background:rgba(163,235,217,.16);
+  border-color:rgba(163,235,217,.48);
+  transform:translateY(-1px);
+}
+.notice-filters .filter-btn.active{
+  background:linear-gradient(135deg,#b7f0e2,#69d8c3);
+  color:#061b25;
+  border-color:transparent;
+  box-shadow:0 8px 20px rgba(105,216,195,.28);
+}
+.notice-filters .filter-btn.archive-btn{
+  margin-left:2px !important;
+  border-style:dashed;
+  border-color:rgba(223,185,109,.45);
+  color:#f6dfab;
+  background:rgba(223,185,109,.08);
+}
+.notice-filters .filter-btn.archive-btn.active{
+  background:linear-gradient(135deg,#dfb96d,#f2d594);
+  color:#061b25;
+  border-style:solid;
+  border-color:transparent;
+}
+.notice-filters .filter-count{
+  margin-left:0;
+  font-variant-numeric:tabular-nums;
+  background:rgba(4,19,26,.35);
+  color:#eefaf7;
+}
+.notice-filters .filter-btn.active .filter-count{
+  background:rgba(6,27,37,.16);
+  color:#061b25;
+}
+
+
+/* Overlay Caption Banner — compact height & full-width framing */
+.campus-banner-box{
+  position:relative;
+  max-width:760px;
+  margin:0 auto;
+  border-radius:14px;
+  overflow:hidden;
+  background:#04131a;
+  border:1px solid rgba(163,235,217,.26);
+  box-shadow:0 18px 44px rgba(0,0,0,.28);
+}
+.campus-banner-img{
+  width:100%;
+  height:auto !important;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  object-position:center 35%;
+  display:block;
+}
+.campus-banner-box::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg, rgba(4,19,27,0) 42%, rgba(4,19,27,.88) 100%);
+  pointer-events:none;
+  z-index:1;
+}
+.campus-banner-box .image-caption{
+  position:absolute !important;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:2;
+  padding:14px 16px !important;
+  background:transparent !important;
+  backdrop-filter:none !important;
+  border:0 !important;
+  box-shadow:none !important;
+  color:#fff !important;
+  display:flex;
+  align-items:center;
+  gap:11px;
+}
+.campus-banner-box .image-caption .cross{
+  width:34px;
+  height:34px;
+  flex:0 0 34px;
+  border-radius:9px;
+  background:rgba(163,235,217,.22);
+  border:1px solid rgba(163,235,217,.4);
+  color:#b7f0e2;
+  font-size:16px;
+}
+.campus-banner-box .image-caption b{
+  color:#fff !important;
+  font-size:13px;
+  line-height:1.25;
+  text-shadow:0 2px 8px rgba(0,0,0,.6);
+}
+.campus-banner-box .image-caption small{
+  color:#d0e7e2 !important;
+  font-size:9px;
+  line-height:1.3;
+  letter-spacing:.07em;
+  text-shadow:0 1px 6px rgba(0,0,0,.65);
+}
+@media(max-width:680px){
+  .campus-banner-img{
+    aspect-ratio:16/10;
+    object-position:center 35%;
+  }
+  .campus-banner-box .image-caption{
+    padding:10px 12px !important;
+    gap:9px;
+  }
+  .campus-banner-box .image-caption .cross{
+    width:30px;
+    height:30px;
+    flex:0 0 30px;
+    font-size:14px;
+  }
+  .campus-banner-box .image-caption b{
+    font-size:11.5px;
+  }
+  .campus-banner-box .image-caption small{
+    font-size:8px;
+  }
+}
+
 </style>
-<meta name="application-name" content="Government Medical Institute Kazipur">
+<meta name="application-name" content="Government Medical Assistant Training School Kazipur">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a><div class="reading-progress" aria-hidden="true"></div>
-<div class="announce"><div class="container"><span><strong>GOVT. MEDICAL INSTITUTE KAZIPUR</strong> &nbsp; / &nbsp; KAZIPUR, SIRAJGANJ, BANGLADESH</span><span>Healthcare education · Knowledge · Compassion</span></div></div>
+<div class="announce"><div class="container"><span><strong>GOVT. MEDICAL ASSISTANT TRAINING SCHOOL KAZIPUR</strong> &nbsp; / &nbsp; KAZIPUR, SIRAJGANJ, BANGLADESH</span><span>Healthcare education · Knowledge · Compassion</span></div></div>
 
 <div id="breakingTicker" class="ticker-bar">
   <div class="container ticker-wrap">
@@ -975,7 +1152,7 @@ footer{padding:28px 0 16px}
 </div>
 
 <header><div class="container nav">
-<a class="identity" href="#main-content"><span class="crest" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="10.2" y="3.5" width="3.6" height="17" rx="1.4" fill="#a3ebd9"/><rect x="3.5" y="10.2" width="17" height="3.6" rx="1.4" fill="#a3ebd9"/><circle cx="12" cy="12" r="2.2" fill="#dfb96d"/></svg></span><span><b>Medical Institute Kazipur</b><small>Healthcare Education</small></span></a>
+<a class="identity" href="#main-content"><span class="crest" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="10.2" y="3.5" width="3.6" height="17" rx="1.4" fill="#a3ebd9"/><rect x="3.5" y="10.2" width="17" height="3.6" rx="1.4" fill="#a3ebd9"/><circle cx="12" cy="12" r="2.2" fill="#dfb96d"/></svg></span><span><b>Medical Assistant Training School Kazipur</b><small>Healthcare Education</small></span></a>
 <div class="mobile-controls">
   <a class="admin-icon-btn" href="./admin.html" aria-label="Admin Login" title="Admin Login"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><path d="M17 11l1.5 1.5L21 10"/></svg></a>
   <button class="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
@@ -997,8 +1174,8 @@ footer{padding:28px 0 16px}
 <main id="main-content">
 <section class="hero campus-banner-only"><div class="container campus-banner-wrap">
 <div class="campus-banner-box reveal">
-  <img class="campus-banner-img" src="https://i.postimg.cc/mk4GDRFB/IMG-20250501-213354-957.jpg" alt="Government Medical Institute Kazipur campus banner">
-  <div class="image-caption"><span class="cross">✚</span><span><b>Government Medical Institute Kazipur</b><small>KAZIPUR, SIRAJGANJ · MEDICAL ASSISTANT TRAINING COURSE</small></span></div>
+  <img class="campus-banner-img" src="https://raw.githubusercontent.com/Neo045/Pictures/refs/heads/main/1798611867773.jpg" alt="Government Medical Assistant Training School Kazipur campus banner">
+  <div class="image-caption"><span class="cross">✚</span><span><b>Government Medical Assistant Training School Kazipur</b><small>KAZIPUR, SIRAJGANJ · MEDICAL ASSISTANT TRAINING COURSE</small></span></div>
 </div>
 <div class="world-cta-strip reveal">
   <a class="world-cta-btn" href="./world.html">
@@ -1054,11 +1231,11 @@ footer{padding:28px 0 16px}
 </div></div>
 
 <section class="section" id="about"><div class="container about-grid">
-<div class="about-image-wrap reveal"><img class="about-image" loading="lazy" decoding="async" src="https://i.postimg.cc/MG2mc1BS/Photo-4.webp" alt="Medical Institute Kazipur campus"><div class="image-accent"></div><div class="established"><b>2017</b><small>Established</small></div></div>
-<div class="about-copy reveal"><span class="section-tag">About the institute</span><h2 class="section-title">Education with a purpose. Care with compassion.</h2><p class="section-lead">Govt. Medical Institute Kazipur is a well-known healthcare education center situated in Kazipur, Sirajganj.</p>
+<div class="about-image-wrap reveal"><img class="about-image" loading="lazy" decoding="async" src="https://i.postimg.cc/MG2mc1BS/Photo-4.webp" alt="Medical Assistant Training School Kazipur campus"><div class="image-accent"></div><div class="established"><b>2017</b><small>Established</small></div></div>
+<div class="about-copy reveal"><span class="section-tag">About the institute</span><h2 class="section-title">Education with a purpose. Care with compassion.</h2><p class="section-lead">Govt. Medical Assistant Training School Kazipur is a well-known healthcare education center situated in Kazipur, Sirajganj.</p>
 <p>Since its establishment in 2017, the institute has been committed to producing skilled and compassionate healthcare professionals to serve the community and the nation.</p>
 <p>The institute currently offers the Medical Assistant Training Course (MATS), designed to provide students with both theoretical knowledge and practical skills necessary to succeed in the medical field. Our experienced faculty members and well-structured academic programs ensure quality education and hands-on clinical training for every student.</p>
-<p>One of the highlights of Govt. Medical Institute Kazipur is its friendly and supportive campus environment.</p>
+<p>One of the highlights of Govt. Medical Assistant Training School Kazipur is its friendly and supportive campus environment.</p>
 <div class="mission">Our mission is to build responsible, capable, and caring healthcare providers who will contribute to a healthier, better society.</div></div>
 </div></section>
 
@@ -1070,7 +1247,7 @@ footer{padding:28px 0 16px}
 <div class="duration-card reveal"><div><small>Course structure</small><h3>Programme duration &amp; internship</h3></div><div class="duration-number">4 Years + 6 Months</div></div>
 </div></div></section>
 
-<section class="section" id="gallery"><div class="container"><div class="gallery-head"><div><span class="section-tag">Campus &amp; community</span><h2 class="section-title">A closer look at institute life.</h2><p class="section-lead">Moments and views from Government Medical Institute Kazipur.</p></div></div>
+<section class="section" id="gallery"><div class="container"><div class="gallery-head"><div><span class="section-tag">Campus &amp; community</span><h2 class="section-title">A closer look at institute life.</h2><p class="section-lead">Moments and views from Government Medical Assistant Training School Kazipur.</p></div></div>
 <div class="gallery-grid reveal">
 <div class="gallery-item"><img loading="lazy" decoding="async" src="https://i.postimg.cc/mk4GDRFB/IMG-20250501-213354-957.jpg" alt="Institute campus"><span class="gallery-label">Our institute</span></div>
 <div class="gallery-item"><img loading="lazy" decoding="async" src="https://i.postimg.cc/MG2mc1BS/Photo-4.webp" alt="Campus view"><span class="gallery-label">Campus view</span></div>
@@ -1084,7 +1261,7 @@ footer{padding:28px 0 16px}
 
 <section class="section leadership" id="principal"><div class="container leader-grid">
 <img class="principal-photo reveal" loading="lazy" decoding="async" src="https://i.postimg.cc/nrPLXYCY/FB-IMG-1746127663511.jpg" alt="Dr. Amaat Ul Hasin Jhimlee, Principal">
-<div class="leader-copy reveal"><span class="section-tag">Institute leadership</span><h2 class="section-title">Leadership that inspires learning.</h2><p>Strong educational leadership helps create an environment where students can develop their knowledge, strengthen their skills and prepare for meaningful service in healthcare.</p><div class="leader-name">Dr. Amaat Ul Hasin Jhimlee · Principal, Govt. Medical Institute Kazipur</div></div>
+<div class="leader-copy reveal"><span class="section-tag">Institute leadership</span><h2 class="section-title">Leadership that inspires learning.</h2><p>Strong educational leadership helps create an environment where students can develop their knowledge, strengthen their skills and prepare for meaningful service in healthcare.</p><div class="leader-name">Dr. Amaat Ul Hasin Jhimlee · Principal, Govt. Medical Assistant Training School Kazipur</div></div>
 </div></section>
 
 <section class="section" id="admission"><div class="container">
@@ -1093,8 +1270,8 @@ footer{padding:28px 0 16px}
 </div></section>
 
 <section class="section info-section" id="faculty"><div class="container">
-<div class="module-heading"><div><span class="section-tag">Principal</span><h2 class="section-title">Principal</h2><p class="section-lead">Head of Government Medical Institute Kazipur.</p></div></div>
-<div class="faculty-feature reveal"><img src="https://i.postimg.cc/nrPLXYCY/FB-IMG-1746127663511.jpg" alt="Dr. Amaat Ul Hasin Jhimlee"><div><h3>Dr. Amaat Ul Hasin Jhimlee</h3><p>Principal · Government Medical Institute Kazipur</p></div></div>
+<div class="module-heading"><div><span class="section-tag">Principal</span><h2 class="section-title">Principal</h2><p class="section-lead">Head of Government Medical Assistant Training School Kazipur.</p></div></div>
+<div class="faculty-feature reveal"><img src="https://i.postimg.cc/nrPLXYCY/FB-IMG-1746127663511.jpg" alt="Dr. Amaat Ul Hasin Jhimlee"><div><h3>Dr. Amaat Ul Hasin Jhimlee</h3><p>Principal · Government Medical Assistant Training School Kazipur</p></div></div>
 </div></section>
 
 <section class="section" id="resources"><div class="container">
@@ -1132,11 +1309,11 @@ footer{padding:28px 0 16px}
 <div class="faq-list">
 <details class="faq-item"><summary>Which course does the institute offer?</summary><p>The institute offers the Medical Assistant Training Course (MATS).</p></details>
 <details class="faq-item"><summary>What is the programme duration?</summary><p>The course information provided by the institute lists 4 years of study and a 6-month internship.</p></details>
-<details class="faq-item"><summary>Where is the institute located?</summary><p>Government Medical Institute Kazipur is situated in Kazipur, Sirajganj, Bangladesh.</p></details>
+<details class="faq-item"><summary>Where is the institute located?</summary><p>Government Medical Assistant Training School Kazipur is situated in Kazipur, Sirajganj, Bangladesh.</p></details>
 <details class="faq-item"><summary>How can I ask about admission or course details?</summary><p>Contact the institute through its listed Facebook page or WhatsApp/phone number for current information.</p></details>
 </div></div></section>
 
-<section class="contact" id="contact"><div class="container"><div class="contact-panel reveal"><div><span class="section-tag">Connect with us</span><h2>Start a conversation.</h2><p>Get in touch with Govt. Medical Institute Kazipur.</p></div><div class="contact-actions"><a href="https://www.facebook.com/share/1APiJeyPFZ/" target="_blank" rel="noopener">Facebook ↗</a><a href="https://wa.me/+8801763279954" target="_blank" rel="noopener">WhatsApp ↗</a><a href="tel:+8801763279954">Call us ↗</a><a href="https://www.google.com/maps/search/?api=1&query=Government+Medical+Institute+Kazipur+Sirajganj+Bangladesh" target="_blank" rel="noopener">Find us ↗</a></div></div></div></section>
+<section class="contact" id="contact"><div class="container"><div class="contact-panel reveal"><div><span class="section-tag">Connect with us</span><h2>Start a conversation.</h2><p>Get in touch with Govt. Medical Assistant Training School Kazipur.</p></div><div class="contact-actions"><a href="https://www.facebook.com/share/1APiJeyPFZ/" target="_blank" rel="noopener">Facebook ↗</a><a href="https://wa.me/+8801763279954" target="_blank" rel="noopener">WhatsApp ↗</a><a href="tel:+8801763279954">Call us ↗</a><a href="https://maps.app.goo.gl/6o5CgyAom2mGb4E9A" target="_blank" rel="noopener">Find us ↗</a></div></div></div></section>
 </main>
 
 
@@ -1172,7 +1349,7 @@ footer{padding:28px 0 16px}
 
 <div class="lightbox" role="dialog" aria-modal="true" aria-label="Campus photo viewer" aria-hidden="true"><button class="lightbox-close" aria-label="Close image viewer">×</button><button class="lightbox-prev" aria-label="Previous image">‹</button><img alt=""><button class="lightbox-next" aria-label="Next image">›</button><div class="lightbox-caption"></div></div><button class="back-top" aria-label="Back to top">↑</button>
 
-<footer><div class="container"><div class="footer-main"><div><div class="footer-title">Government Medical Institute Kazipur</div><p>Kazipur, Sirajganj, Bangladesh. Committed to producing skilled and compassionate healthcare professionals to serve the community and the nation.</p></div></div><div class="footer-bottom"><span>© <span id="year">2026</span> Govt. Medical Institute Kazipur. All rights reserved.</span><span class="dev-credit">Developed by <strong>Shihab Rahman</strong> · <span class="dev-links" aria-label="Developer social links"><a href="https://www.facebook.com/ShihabRahman.056" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H6.1v3.2h2.8V22h4.6z"/></svg></a><a href="https://www.instagram.com/shihabrahman.056/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://twitter.com/ShihabRahman056" target="_blank" rel="noopener" aria-label="X" title="X"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.2 3h3.1l-6.8 7.8L22.5 21h-6.3l-4.9-6.4L5.7 21H2.6l7.3-8.4L2 3h6.4l4.4 5.8L18.2 3zm-1.1 16.1h1.7L7.5 4.8H5.7l11.4 14.3z"/></svg></a><a href="https://t.me/ShihabRahman04" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M21.2 4.4L2.8 11.5c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 10.9-6.9c.5-.3 1-.1.6.2l-8.8 8-.3 4.8c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.5-1.7-1.9-1.1z"/></svg></a></span></span></div></div></footer>
+<footer><div class="container"><div class="footer-main"><div><div class="footer-title">Government Medical Assistant Training School Kazipur</div><p>Kazipur, Sirajganj, Bangladesh. Committed to producing skilled and compassionate healthcare professionals to serve the community and the nation.</p></div></div><div class="footer-bottom"><span>© <span id="year">2026</span> Govt. Medical Assistant Training School Kazipur. All rights reserved.</span><span class="dev-credit">Developed by <strong>Shihab Rahman</strong> · <span class="dev-links" aria-label="Developer social links"><a href="https://www.facebook.com/ShihabRahman.056" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H6.1v3.2h2.8V22h4.6z"/></svg></a><a href="https://www.instagram.com/shihabrahman.056/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://twitter.com/ShihabRahman056" target="_blank" rel="noopener" aria-label="X" title="X"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.2 3h3.1l-6.8 7.8L22.5 21h-6.3l-4.9-6.4L5.7 21H2.6l7.3-8.4L2 3h6.4l4.4 5.8L18.2 3zm-1.1 16.1h1.7L7.5 4.8H5.7l11.4 14.3z"/></svg></a><a href="https://t.me/ShihabRahman04" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M21.2 4.4L2.8 11.5c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 10.9-6.9c.5-.3 1-.1.6.2l-8.8 8-.3 4.8c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.5-1.7-1.9-1.1z"/></svg></a></span></span></div></div></footer>
 
 <script>
 const menu=document.querySelector('.menu'),nav=document.querySelector('.links');
@@ -1264,16 +1441,19 @@ function renderNotices(){
 }
 
 searchInput.addEventListener('input',renderNotices);
+
 catBtns.forEach(btn=>btn.addEventListener('click',()=>{
   catBtns.forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
   selectedCat=btn.dataset.cat;
   renderNotices();
+  btn.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
 }));
 archiveBtn.addEventListener('click',()=>{
   showArchived=!showArchived;
   archiveBtn.classList.toggle('active',showArchived);
   renderNotices();
+  if(showArchived)archiveBtn.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
 });
 document.getElementById('resetNoticeFilters').addEventListener('click',()=>{
   searchInput.value='';selectedCat='All';showArchived=false;
@@ -1330,7 +1510,7 @@ target.addEventListener('click',async e=>{
     const n=allNotices.find(x=>String(x.id)===String(id));
     if(!n)return;
     const w=window.open('','','width=820,height=680');
-    w.document.write(`<!doctype html><html><head><title>${safe(n.title)}</title><style>body{font-family:Arial,sans-serif;padding:40px;color:#102d39;line-height:1.7}.header{border-bottom:2px solid #071f2b;padding-bottom:14px;margin-bottom:22px}.header h2{margin:0;color:#071f2b}.header small{color:#555;display:block;margin-top:4px}.meta{font-size:12px;color:#555;margin-bottom:18px}h1{font-size:20px;margin-bottom:14px}.body{white-space:pre-wrap;font-size:14px}.foot{margin-top:32px;padding-top:12px;border-top:1px solid #ddd;font-size:11px;color:#666}</style></head><body><div class="header"><h2>Government Medical Institute Kazipur</h2><small>Kazipur, Sirajganj, Bangladesh · Contact: +8801763279954</small></div><div class="meta">Category: <strong>${safe(n.category)}</strong> | Published: <strong>${safe(n.notice_date)}</strong>${n.expires_at?` | Valid until: <strong>${safe(n.expires_at)}</strong>`:''}</div><h1>${safe(n.title)}</h1><div class="body">${safe(n.body||'')}</div><div class="foot">Official Notice Bulletin · Government Medical Institute Kazipur</div><script>window.onload=()=>{window.print();window.close();}<\/script></body></html>`);
+    w.document.write(`<!doctype html><html><head><title>${safe(n.title)}</title><style>body{font-family:Arial,sans-serif;padding:40px;color:#102d39;line-height:1.7}.header{border-bottom:2px solid #071f2b;padding-bottom:14px;margin-bottom:22px}.header h2{margin:0;color:#071f2b}.header small{color:#555;display:block;margin-top:4px}.meta{font-size:12px;color:#555;margin-bottom:18px}h1{font-size:20px;margin-bottom:14px}.body{white-space:pre-wrap;font-size:14px}.foot{margin-top:32px;padding-top:12px;border-top:1px solid #ddd;font-size:11px;color:#666}</style></head><body><div class="header"><h2>Government Medical Assistant Training School Kazipur</h2><small>Kazipur, Sirajganj, Bangladesh · Contact: +8801763279954</small></div><div class="meta">Category: <strong>${safe(n.category)}</strong> | Published: <strong>${safe(n.notice_date)}</strong>${n.expires_at?` | Valid until: <strong>${safe(n.expires_at)}</strong>`:''}</div><h1>${safe(n.title)}</h1><div class="body">${safe(n.body||'')}</div><div class="foot">Official Notice Bulletin · Government Medical Assistant Training School Kazipur</div><script>window.onload=()=>{window.print();window.close();}<\/script></body></html>`);
     w.document.close();
   }
 });
@@ -1461,7 +1641,7 @@ function openArticleReader(id){
   });
   articleFootEl.querySelector('#artPrintBtn').addEventListener('click',()=>{
     const w=window.open('','','width=820,height=680');
-    w.document.write(`<!doctype html><html><head><title>${safe(n.title)}</title><style>body{font-family:Arial,sans-serif;padding:40px;color:#102d39;line-height:1.7}.header{border-bottom:2px solid #071f2b;padding-bottom:14px;margin-bottom:22px}.header h2{margin:0;color:#071f2b}.header small{color:#555;display:block;margin-top:4px}.meta{font-size:12px;color:#555;margin-bottom:18px}h1{font-size:20px;margin-bottom:14px}.body{white-space:pre-wrap;font-size:14px}.foot{margin-top:32px;padding-top:12px;border-top:1px solid #ddd;font-size:11px;color:#666}</style></head><body><div class="header"><h2>Government Medical Institute Kazipur</h2><small>Kazipur, Sirajganj, Bangladesh · Contact: +8801763279954</small></div><div class="meta">Category: <strong>${safe(n.category)}</strong> | Published: <strong>${safe(n.notice_date)}</strong>${n.expires_at?` | Valid until: <strong>${safe(n.expires_at)}</strong>`:''}</div><h1>${safe(n.title)}</h1><div class="body">${safe(n.body||'')}</div><div class="foot">Official Notice Bulletin · Government Medical Institute Kazipur</div><script>window.onload=()=>{window.print();window.close();}<\/script></body></html>`);
+    w.document.write(`<!doctype html><html><head><title>${safe(n.title)}</title><style>body{font-family:Arial,sans-serif;padding:40px;color:#102d39;line-height:1.7}.header{border-bottom:2px solid #071f2b;padding-bottom:14px;margin-bottom:22px}.header h2{margin:0;color:#071f2b}.header small{color:#555;display:block;margin-top:4px}.meta{font-size:12px;color:#555;margin-bottom:18px}h1{font-size:20px;margin-bottom:14px}.body{white-space:pre-wrap;font-size:14px}.foot{margin-top:32px;padding-top:12px;border-top:1px solid #ddd;font-size:11px;color:#666}</style></head><body><div class="header"><h2>Government Medical Assistant Training School Kazipur</h2><small>Kazipur, Sirajganj, Bangladesh · Contact: +8801763279954</small></div><div class="meta">Category: <strong>${safe(n.category)}</strong> | Published: <strong>${safe(n.notice_date)}</strong>${n.expires_at?` | Valid until: <strong>${safe(n.expires_at)}</strong>`:''}</div><h1>${safe(n.title)}</h1><div class="body">${safe(n.body||'')}</div><div class="foot">Official Notice Bulletin · Government Medical Assistant Training School Kazipur</div><script>window.onload=()=>{window.print();window.close();}<\/script></body></html>`);
     w.document.close();
   });
   const artViewPdf=articleFootEl.querySelector('#artViewPdf');
@@ -1518,7 +1698,7 @@ async function initSitePromoBanner(){
     imgEl.onerror=()=>{console.warn('promo banner image failed:',rawImg);};
     imgEl.src=rawImg;
 
-    const closeModal=()=>{modal.classList.remove('open');modal.setAttribute('aria-hidden','true');};
+    const closeModal=()=>{modal.classList.remove('open');modal.setAttribute('aria-hidden','true');if(!box.classList.contains('open')&&!pdfModal.classList.contains('open')&&!articleModal.classList.contains('open'))document.body.style.overflow='';};
     document.getElementById('promoClose').onclick=closeModal;
     modal.onclick=e=>{if(e.target===modal)closeModal();};
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeModal();});
@@ -1526,6 +1706,7 @@ async function initSitePromoBanner(){
     setTimeout(()=>{
       modal.classList.add('open');
       modal.setAttribute('aria-hidden','false');
+      document.body.style.overflow='hidden';
     },500);
   }catch(e){console.warn('initSitePromoBanner:',e);}
 }
