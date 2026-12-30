@@ -146,6 +146,120 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(22,169,158,.10),transpa
 .banner-preview-box{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:9px;background:#f5faf8;border:1px solid #dce8e4;margin-bottom:12px}
 .banner-preview-box img{width:76px;height:50px;object-fit:cover;border-radius:7px;border:1px solid #d5e6df;flex:none;background:#071f2b}
 
+
+/* MX Player Style Admin Guide Modal */
+.guide-btn{
+  width:100%;margin-top:9px;
+  background:linear-gradient(135deg,#0c67d8,#1389ff) !important;
+  color:#fff !important;border:1px solid rgba(163,235,217,.35) !important;
+  box-shadow:0 8px 20px rgba(19,137,255,.22) !important;
+  gap:8px;
+}
+.guide-btn:hover{filter:brightness(1.06)}
+.mx-backdrop{
+  position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;
+  padding:14px;background:rgba(2,10,16,.90);backdrop-filter:blur(10px);
+}
+.mx-backdrop.open{display:flex}
+.mx-player{
+  position:relative;width:min(920px,100%);border-radius:16px;overflow:hidden;
+  background:#05080d;border:1px solid rgba(79,169,255,.32);
+  box-shadow:0 28px 80px rgba(0,0,0,.72);color:#fff;
+  display:flex;flex-direction:column;
+}
+.mx-top{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 14px;background:linear-gradient(90deg,#0b2240,#0a3b6e);
+  border-bottom:1px solid rgba(255,255,255,.10);
+}
+.mx-brand{display:flex;align-items:center;gap:9px;min-width:0}
+.mx-pill{
+  padding:3px 8px;border-radius:6px;background:#1d8cff;color:#fff;
+  font:800 10.5px Manrope,sans-serif;letter-spacing:.06em;flex-shrink:0;
+}
+.mx-title{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mx-top-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.mx-icon-btn{
+  border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);
+  color:#fff;border-radius:8px;padding:6px 10px;font-size:11.5px;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+}
+.mx-icon-btn:hover{background:rgba(29,140,255,.32);border-color:#5bb2ff}
+.mx-stage{
+  position:relative;background:#000;aspect-ratio:16/9;width:100%;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.mx-stage video{width:100%;height:100%;object-fit:contain;display:block;transition:object-fit .2s}
+.mx-stage.fit-cover video{object-fit:cover}
+.mx-seek-zones{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1.2fr 1fr;z-index:2}
+.mx-zone{display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none}
+.mx-ripple{
+  padding:8px 14px;border-radius:999px;background:rgba(29,140,255,.82);
+  color:#fff;font:800 12px Manrope,sans-serif;opacity:0;transform:scale(.85);
+  transition:opacity .22s,transform .22s;pointer-events:none;
+}
+.mx-ripple.show{opacity:1;transform:scale(1)}
+.mx-center-play{
+  position:absolute;z-index:3;width:64px;height:64px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.4);background:rgba(13,110,253,.82);
+  color:#fff;font-size:24px;display:grid;place-items:center;
+  box-shadow:0 12px 32px rgba(0,0,0,.45);transition:opacity .2s,transform .2s;
+}
+.mx-center-play.hide{opacity:0;pointer-events:none;transform:scale(.9)}
+.mx-controls{
+  padding:10px 14px 13px;background:linear-gradient(180deg,rgba(8,16,26,.92),#050a11);
+  border-top:1px solid rgba(255,255,255,.08);z-index:4;
+}
+.mx-progress-row{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.mx-time{font:700 11px Manrope,sans-serif;color:#b9d4ea;min-width:42px;text-align:center;font-variant-numeric:tabular-nums}
+.mx-slider{
+  flex:1;accent-color:#1d8cff;height:5px;cursor:pointer;
+}
+.mx-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.mx-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.mx-select{
+  background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.18);
+  border-radius:8px;padding:5px 8px;font-size:11.5px;font-weight:700;
+}
+.mx-select option{background:#091826;color:#fff}
+.mx-vol{width:76px;accent-color:#1d8cff;cursor:pointer}
+@media(max-width:600px){
+  .mx-vol{display:none}
+  .mx-title{font-size:12px}
+}
+
+
+/* Portrait-Friendly MX Player Modal + Clean Fullscreen */
+.mx-player{
+  position:relative;width:min(540px,100%);max-height:92dvh;border-radius:16px;overflow:hidden;
+  background:#05080d;border:1px solid rgba(79,169,255,.32);
+  box-shadow:0 28px 80px rgba(0,0,0,.72);color:#fff;
+  display:flex;flex-direction:column;
+}
+.mx-stage{
+  position:relative;background:#000;flex:1;min-height:58dvh;max-height:74dvh;width:100%;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.mx-stage video{width:100%;height:100%;object-fit:contain;display:block;transition:object-fit .2s}
+.mx-stage.fit-cover video{object-fit:cover}
+.mx-player:fullscreen,
+.mx-player:-webkit-full-screen{
+  width:100vw !important;height:100dvh !important;max-width:none !important;max-height:none !important;
+  border-radius:0 !important;border:0 !important;justify-content:space-between;background:#000;
+}
+.mx-player:fullscreen .mx-stage,
+.mx-player:-webkit-full-screen .mx-stage{
+  flex:1;min-height:0;max-height:none;height:100%;
+}
+.mx-player.pseudo-fs{
+  position:fixed !important;inset:0 !important;z-index:9999 !important;
+  width:100vw !important;height:100dvh !important;max-width:none !important;max-height:none !important;
+  border-radius:0 !important;border:0 !important;justify-content:space-between;background:#000;
+}
+.mx-player.pseudo-fs .mx-stage{
+  flex:1;min-height:0;max-height:none;height:100%;
+}
+
 </style></head>
 <body>
 <div id="authView" class="auth-wrap">
@@ -154,6 +268,7 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(22,169,158,.10),transpa
     <div id="loginPanel"><span class="eyebrow">Administrator access</span><h1>Welcome back.</h1><p>Sign in with your authorized institute administrator account.</p><div id="authMessage" class="message"></div>
       <form id="loginForm"><div class="field"><label for="email">ADMIN EMAIL</label><input id="email" type="email" value="" placeholder="Input your Gmail address" autocomplete="username" required></div><div class="field"><label for="password">PASSWORD</label><input id="password" type="password" autocomplete="current-password" required></div><button class="btn" id="loginBtn" type="submit" style="width:100%;padding:13px">Sign in securely</button></form>
       <button id="resetBtn" class="btn secondary" style="width:100%;margin-top:9px" type="button">Set / reset password by email</button>
+      <button id="adminGuideBtn" class="btn guide-btn" type="button">▶ এডমিন গাইড</button>
     </div>
     <div id="passwordPanel" class="hidden"><span class="eyebrow">Account security</span><h1>Set your password.</h1><p>Choose a strong password for your administrator account.</p><div id="passwordMessage" class="message"></div><form id="passwordForm"><div class="field"><label for="newPassword">NEW PASSWORD</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" required></div><div class="field"><label for="confirmPassword">CONFIRM PASSWORD</label><input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" required></div><button class="btn" type="submit" style="width:100%">Save password</button></form></div>
     <a class="back" href="./">← Back to institute website</a>
@@ -1254,4 +1369,272 @@ $('wgEditForm')?.addEventListener('submit',async e=>{
 loadWorldAdmin();
 
 </script>
+<div id="mxPlayerModal" class="mx-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-label="MX Player Admin Guide">
+  <div class="mx-player">
+    <div class="mx-top">
+      <div class="mx-brand">
+        <span class="mx-pill">MX PLAYER</span>
+        <span class="mx-title">এডমিন গাইড · Admin Tutorial (1080P HD)</span>
+      </div>
+      <div class="mx-top-actions">
+        <button type="button" class="mx-icon-btn" id="mxRatioBtn" title="Aspect ratio">Fit</button>
+        <button type="button" class="mx-icon-btn" id="mxPipBtn" title="Picture in Picture">PiP</button>
+        <button type="button" class="mx-icon-btn" id="mxFullscreenBtn" title="Fullscreen">⛶</button>
+        <button type="button" class="mx-icon-btn" id="mxCloseBtn" aria-label="Close player">✕</button>
+      </div>
+    </div>
+    <div class="mx-stage" id="mxStage">
+      <video id="mxVideo" preload="metadata" playsinline controlsList="nodownload"></video>
+      <div id="mxStatus" style="position:absolute;top:10px;left:10px;z-index:5;padding:4px 10px;border-radius:999px;background:rgba(4,19,26,.82);color:#9fe4d6;font:700 11px Manrope,sans-serif;display:none;"></div>
+      <div class="mx-seek-zones">
+        <div class="mx-zone" id="mxBackZone" title="Double tap -10s"><span class="mx-ripple" id="mxBackRipple">-10s</span></div>
+        <div class="mx-zone" id="mxMidZone"></div>
+        <div class="mx-zone" id="mxFwdZone" title="Double tap +10s"><span class="mx-ripple" id="mxFwdRipple">+10s</span></div>
+      </div>
+      <button type="button" class="mx-center-play" id="mxCenterPlay" aria-label="Play video">▶</button>
+    </div>
+    <div class="mx-controls">
+      <div class="mx-progress-row">
+        <span class="mx-time" id="mxCurTime">00:00</span>
+        <input type="range" id="mxSeek" class="mx-slider" min="0" max="100" step="0.1" value="0" aria-label="Seek video">
+        <span class="mx-time" id="mxDurTime">00:00</span>
+      </div>
+      <div class="mx-bar">
+        <div class="mx-group">
+          <button type="button" class="mx-icon-btn" id="mxPlayBtn">▶ Play</button>
+          <button type="button" class="mx-icon-btn" id="mxRewindBtn">↺ 10s</button>
+          <button type="button" class="mx-icon-btn" id="mxForwardBtn">10s ↻</button>
+          <button type="button" class="mx-icon-btn" id="mxMuteBtn">🔊</button>
+          <input type="range" id="mxVolume" class="mx-vol" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+        </div>
+        <div class="mx-group">
+          <select id="mxSpeed" class="mx-select" aria-label="Playback speed">
+            <option value="0.75">0.75x</option>
+            <option value="1" selected>1.0x</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2.0x</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+(() => {
+  const GUIDE_VIDEO_URLS = [
+    'https://github.com/Neo045/Pictures/raw/refs/heads/main/Admin_Tutorial_1080P_HD.mp4',
+    'https://raw.githubusercontent.com/Neo045/Pictures/refs/heads/main/Admin_Tutorial_1080P_HD.mp4'
+  ];
+  let urlIdx = 0;
+  const statusEl = document.getElementById('mxStatus');
+  const setStatus = (msg, isErr = false) => {
+    if (!statusEl) return;
+    if (!msg) { statusEl.style.display = 'none'; statusEl.textContent = ''; return; }
+    statusEl.style.display = 'inline-block';
+    statusEl.style.color = isErr ? '#ffb4b4' : '#9fe4d6';
+    statusEl.textContent = msg;
+  };
+  const openBtn = document.getElementById('adminGuideBtn');
+  const modal = document.getElementById('mxPlayerModal');
+  const video = document.getElementById('mxVideo');
+  const stage = document.getElementById('mxStage');
+  const playBtn = document.getElementById('mxPlayBtn');
+  const centerPlay = document.getElementById('mxCenterPlay');
+  const seek = document.getElementById('mxSeek');
+  const curTime = document.getElementById('mxCurTime');
+  const durTime = document.getElementById('mxDurTime');
+  const muteBtn = document.getElementById('mxMuteBtn');
+  const volume = document.getElementById('mxVolume');
+  const speed = document.getElementById('mxSpeed');
+  const ratioBtn = document.getElementById('mxRatioBtn');
+  const pipBtn = document.getElementById('mxPipBtn');
+  const fsBtn = document.getElementById('mxFullscreenBtn');
+  const closeBtn = document.getElementById('mxCloseBtn');
+  const backZone = document.getElementById('mxBackZone');
+  const fwdZone = document.getElementById('mxFwdZone');
+  const midZone = document.getElementById('mxMidZone');
+  const backRipple = document.getElementById('mxBackRipple');
+  const fwdRipple = document.getElementById('mxFwdRipple');
+
+  if (!openBtn || !modal || !video) return;
+
+  const fmt = s => {
+    if (!Number.isFinite(s) || s < 0) return '00:00';
+    const m = Math.floor(s / 60);
+    const sec = Math.floor(s % 60);
+    return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+  };
+
+  const syncPlayUI = () => {
+    const paused = video.paused;
+    playBtn.textContent = paused ? '▶ Play' : '❚❚ Pause';
+    centerPlay.textContent = paused ? '▶' : '❚❚';
+    centerPlay.classList.toggle('hide', !paused);
+  };
+
+  const openModal = () => {
+    urlIdx = 0;
+    video.src = GUIDE_VIDEO_URLS[urlIdx];
+    video.load();
+    setStatus('Loading video…');
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    video.play().catch(() => {});
+    syncPlayUI();
+  };
+
+  const closeModal = () => {
+    video.pause();
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    syncPlayUI();
+  };
+
+  const togglePlay = () => {
+    if (video.paused) video.play().catch(() => {});
+    else video.pause();
+    syncPlayUI();
+  };
+
+  const flashRipple = el => {
+    el.classList.add('show');
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.remove('show'), 450);
+  };
+
+  openBtn.addEventListener('click', openModal);
+  closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+
+  playBtn.addEventListener('click', togglePlay);
+  centerPlay.addEventListener('click', togglePlay);
+  midZone.addEventListener('click', togglePlay);
+
+  let lastBackTap = 0, lastFwdTap = 0;
+  backZone.addEventListener('click', () => {
+    const now = Date.now();
+    if (now - lastBackTap < 350) {
+      video.currentTime = Math.max(0, video.currentTime - 10);
+      flashRipple(backRipple);
+    } else {
+      togglePlay();
+    }
+    lastBackTap = now;
+  });
+  fwdZone.addEventListener('click', () => {
+    const now = Date.now();
+    if (now - lastFwdTap < 350) {
+      video.currentTime = Math.min(video.duration || 0, video.currentTime + 10);
+      flashRipple(fwdRipple);
+    } else {
+      togglePlay();
+    }
+    lastFwdTap = now;
+  });
+
+  document.getElementById('mxRewindBtn').addEventListener('click', () => {
+    video.currentTime = Math.max(0, video.currentTime - 10);
+    flashRipple(backRipple);
+  });
+  document.getElementById('mxForwardBtn').addEventListener('click', () => {
+    video.currentTime = Math.min(video.duration || 0, video.currentTime + 10);
+    flashRipple(fwdRipple);
+  });
+
+  video.addEventListener('loadedmetadata', () => {
+    setStatus('');
+    seek.max = video.duration || 100;
+    durTime.textContent = fmt(video.duration);
+  });
+  video.addEventListener('canplay', () => setStatus(''));
+  video.addEventListener('waiting', () => setStatus('Buffering…'));
+  video.addEventListener('error', () => {
+    if (urlIdx + 1 < GUIDE_VIDEO_URLS.length) {
+      urlIdx += 1;
+      setStatus('Retrying mirror…');
+      video.src = GUIDE_VIDEO_URLS[urlIdx];
+      video.load();
+      video.play().catch(() => {});
+    } else {
+      setStatus('Video load failed (CORS/WebView/Network)', true);
+    }
+  });
+  video.addEventListener('timeupdate', () => {
+    seek.value = video.currentTime || 0;
+    curTime.textContent = fmt(video.currentTime);
+  });
+  video.addEventListener('play', syncPlayUI);
+  video.addEventListener('pause', syncPlayUI);
+
+  seek.addEventListener('input', () => { video.currentTime = Number(seek.value); });
+  muteBtn.addEventListener('click', () => {
+    video.muted = !video.muted;
+    muteBtn.textContent = video.muted ? '🔇' : '🔊';
+  });
+  volume.addEventListener('input', () => {
+    video.volume = Number(volume.value);
+    video.muted = video.volume === 0;
+    muteBtn.textContent = video.muted ? '🔇' : '🔊';
+  });
+  speed.addEventListener('change', () => { video.playbackRate = Number(speed.value); });
+
+  let fillMode = false;
+  ratioBtn.addEventListener('click', () => {
+    fillMode = !fillMode;
+    stage.classList.toggle('fit-cover', fillMode);
+    ratioBtn.textContent = fillMode ? 'Fill' : 'Fit';
+  });
+
+  pipBtn.addEventListener('click', async () => {
+    try {
+      if (document.pictureInPictureElement) await document.exitPictureInPicture();
+      else if (video.requestPictureInPicture) await video.requestPictureInPicture();
+    } catch {}
+  });
+
+  const playerEl = modal.querySelector('.mx-player');
+  const exitAnyFullscreen = async () => {
+    const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+    try {
+      if (fsEl && document.exitFullscreen) await document.exitFullscreen();
+      else if (fsEl && document.webkitExitFullscreen) await document.webkitExitFullscreen();
+    } catch {}
+    playerEl.classList.remove('pseudo-fs');
+  };
+  fsBtn.addEventListener('click', async () => {
+    const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+    const isPseudo = playerEl.classList.contains('pseudo-fs');
+    if (fsEl || isPseudo) {
+      await exitAnyFullscreen();
+      return;
+    }
+    let entered = false;
+    try {
+      if (playerEl.requestFullscreen) {
+        await playerEl.requestFullscreen({ navigationUI: 'hide' });
+        entered = true;
+      } else if (playerEl.webkitRequestFullscreen) {
+        playerEl.webkitRequestFullscreen();
+        entered = true;
+      }
+    } catch {}
+    if (!entered) {
+      playerEl.classList.add('pseudo-fs');
+    }
+  });
+  const origClose = closeModal;
+  closeBtn.removeEventListener('click', origClose);
+  closeBtn.addEventListener('click', async () => {
+    await exitAnyFullscreen();
+    origClose();
+  });
+})();
+</script>
+
 </body></html>
